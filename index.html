@@ -1,0 +1,640 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>박기정 · 검증된 AI·마케팅·BM 실전 강사</title>
+<meta name="description" content="서울대 창업센터·CJ 주강사·강원창경·TIPS·3M — 검증된 AI·마케팅·BM 실전 강사 박기정. 서울대 캠퍼스타운 AI Market Fit·AI Growth Lab, 3M, LG유플러스, CJ K-뉴딜 AX Native 1기 실증 사례와 PM 품의·공모용 복붙 문구.">
+<meta name="theme-color" content="#F2F4F6">
+<meta property="og:type" content="website">
+<meta property="og:title" content="박기정 · 검증된 AI·마케팅·BM 실전 강사">
+<meta property="og:description" content="서울대 창업센터·CJ 주강사·강원창경·TIPS·3M — 검증된 AI·마케팅·BM 실전 강사 박기정.">
+<meta property="og:locale" content="ko_KR">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%233182F6'/%3E%3Ccircle cx='32' cy='32' r='13' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#F2F4F6; --card:#FFFFFF; --blue:#3182F6; --blue-soft:#E8F3FF; --blue-deep:#1B64DA;
+    --green-soft:#E7F7EF; --green:#00A362; --ink:#191F28; --sub:#4E5968; --mute:#8B95A1;
+    --line:#E5E8EB; --soft:#F2F4F6; --red:#F04452;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html{margin:0; padding:0; scroll-behavior:smooth; -webkit-text-size-adjust:100%;}
+  body{
+    margin:0; padding:0; background:var(--bg); color:var(--ink); font-size:16px;
+    font-family:Pretendard,"Apple SD Gothic Neo",-apple-system,BlinkMacSystemFont,"Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+    line-height:1.55; word-break:keep-all; overflow-wrap:anywhere; -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;}
+  .wrap{max-width:1120px; margin:0 auto; padding:0 20px;}
+
+  /* top bar */
+  .topbar{position:sticky; top:0; z-index:20; background:rgba(242,244,246,.88); backdrop-filter:saturate(1.4) blur(12px); -webkit-backdrop-filter:saturate(1.4) blur(12px); border-bottom:1px solid rgba(229,232,235,.9);}
+  .topbar-inner{max-width:1120px; margin:0 auto; padding:12px 20px; display:flex; align-items:center; justify-content:space-between; gap:12px;}
+  .brand{display:flex; align-items:baseline; gap:8px; text-decoration:none; color:var(--ink); white-space:nowrap;}
+  .brand b{font-size:18px; font-weight:800; letter-spacing:-.03em;}
+  .brand span{font-size:12px; color:var(--mute); font-weight:600;}
+  .nav{display:flex; align-items:center; gap:4px;}
+  .nav a{color:var(--sub); text-decoration:none; font-size:14px; font-weight:700; padding:8px 12px; border-radius:10px; white-space:nowrap;}
+  .nav a:hover{background:#E5E8EB; color:var(--ink);}
+  .nav a.nav-cta{background:var(--blue); color:#fff;}
+  .nav a.nav-cta:hover{background:var(--blue-deep);}
+
+  /* hero */
+  .card{background:var(--card); border-radius:28px; padding:40px; box-shadow:0 1px 2px rgba(25,31,40,.04);}
+  .hero{margin-top:20px; padding:56px 48px 44px;}
+  .eyebrow{display:inline-flex; align-items:center; gap:8px; background:var(--blue-soft); color:var(--blue); font-size:13.5px; font-weight:800; padding:8px 14px; border-radius:999px; letter-spacing:-.01em;}
+  .eyebrow .dot{width:7px; height:7px; border-radius:50%; background:var(--blue); flex:none;}
+  .hero-h1{margin:22px 0 0; font-size:clamp(28px,4.2vw,54px); line-height:1.22; letter-spacing:-.045em; font-weight:800; max-width:980px;}
+  .h1-anchor{display:block; font-size:.47em; line-height:1.4; letter-spacing:-.025em; color:var(--sub); font-weight:700; margin:0 0 12px;}
+  .h1-main{display:block;}
+  .h1-name{color:var(--blue); white-space:nowrap;}
+  .hero-lead{margin:20px 0 0; font-size:18px; line-height:1.6; color:var(--sub); font-weight:500; max-width:740px;}
+  .actions{display:flex; flex-wrap:wrap; gap:10px; margin-top:26px;}
+  .btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; text-decoration:none; font-size:16px; font-weight:800; padding:16px 22px; border-radius:16px; border:0; font-family:inherit; cursor:pointer; line-height:1.2;}
+  .btn svg{flex:none;}
+  .btn-primary{background:var(--blue); color:#fff;}
+  .btn-primary:hover{background:var(--blue-deep);}
+  .btn-ghost{background:var(--soft); color:var(--ink);}
+  .btn-ghost:hover{background:#E5E8EB;}
+  .tiles{display:grid; grid-template-columns:repeat(6,1fr); gap:10px; margin-top:36px;}
+  .tile{background:var(--bg); border-radius:20px; padding:18px 16px 16px; min-width:0;}
+  .tile .v{display:block; font-size:clamp(20px,1.9vw,25px); font-weight:800; letter-spacing:-.04em; line-height:1.15; white-space:nowrap;}
+  .tile .v.blue{color:var(--blue);}
+  .tile .l{display:block; font-size:12.5px; color:var(--sub); font-weight:600; margin-top:7px; line-height:1.42;}
+
+  /* section head */
+  .sec{margin-top:20px;}
+  .sec-head{display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; margin-bottom:22px;}
+  .sec-num{font-size:15px; font-weight:800; color:var(--blue); font-variant-numeric:tabular-nums;}
+  .sec-title{font-size:clamp(22px,2.5vw,30px); font-weight:800; letter-spacing:-.035em; margin:0; line-height:1.28;}
+  .sec-hint{font-size:14px; color:var(--mute); font-weight:600; margin-left:auto;}
+  .sec-head.floating{padding:0 6px; align-items:baseline; margin-bottom:14px;}
+
+  /* institutions */
+  .tier + .tier{margin-top:22px; padding-top:22px; border-top:1px solid var(--line);}
+  .tier-head{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:12px;}
+  .tier-badge{font-size:12.5px; font-weight:800; padding:6px 11px; border-radius:9px; letter-spacing:-.01em;}
+  .tier-badge.verified{background:var(--blue-soft); color:var(--blue);}
+  .tier-badge.partner{background:#EDEFF2; color:var(--sub);}
+  .tier-desc{font-size:13.5px; color:var(--mute); font-weight:600;}
+  .org-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:8px; list-style:none; margin:0; padding:0;}
+  .org{background:var(--bg); border-radius:16px; padding:14px 16px; min-width:0;}
+  .org b{display:block; font-size:15px; font-weight:800; letter-spacing:-.02em; line-height:1.35;}
+  .org span{display:block; font-size:12.5px; color:var(--sub); margin-top:3px; line-height:1.45;}
+  .pills{display:flex; flex-wrap:wrap; gap:8px; list-style:none; margin:0; padding:0;}
+  .pills li{background:var(--bg); border-radius:999px; padding:9px 15px; font-size:14px; font-weight:700; color:var(--ink);}
+  .note{font-size:12.5px; color:var(--mute); margin:12px 0 0; line-height:1.5;}
+
+  /* evidence cards */
+  .ev-grid{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+  .ev{background:var(--card); border-radius:26px; padding:30px 28px 26px; box-shadow:0 1px 2px rgba(25,31,40,.04); min-width:0; display:flex; flex-direction:column;}
+  .ev-tag{align-self:flex-start; display:inline-block; font-size:12px; font-weight:800; letter-spacing:-.01em; color:var(--blue); background:var(--blue-soft); padding:6px 11px; border-radius:9px;}
+  .ev-tag.green{color:var(--green); background:var(--green-soft);}
+  .ev-tag.navy{color:#fff; background:var(--ink);}
+  .ev h3{margin:13px 0 0; font-size:21px; font-weight:800; letter-spacing:-.035em; line-height:1.32;}
+  .ev h3 small{display:block; font-size:14px; color:var(--sub); font-weight:700; letter-spacing:-.015em; margin-top:5px;}
+  .bul{list-style:none; margin:16px 0 0; padding:0;}
+  .bul li{position:relative; padding-left:16px; font-size:14.5px; line-height:1.62; color:var(--sub);}
+  .bul li + li{margin-top:8px;}
+  .bul li::before{content:""; position:absolute; left:0; top:9px; width:5px; height:5px; border-radius:50%; background:var(--blue);}
+  .bul li b{color:var(--ink); font-weight:800;}
+  .split{margin-top:18px; padding-top:16px; border-top:1px dashed var(--line);}
+  .part-label{display:inline-block; font-size:12px; font-weight:800; letter-spacing:-.01em; padding:5px 10px; border-radius:8px; margin-bottom:2px;}
+  .part-label.a{background:var(--green-soft); color:var(--green);}
+  .part-label.b{background:var(--blue-soft); color:var(--blue);}
+  .ev-kpis{display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin-top:auto; padding-top:20px;}
+  .kpi{background:var(--bg); border-radius:14px; padding:11px 10px; min-width:0;}
+  .kpi b{display:block; font-size:18px; font-weight:800; letter-spacing:-.035em; line-height:1.15; white-space:nowrap;}
+  .kpi b.blue{color:var(--blue);}
+  .kpi span{display:block; font-size:11px; color:var(--sub); font-weight:600; margin-top:4px; line-height:1.35;}
+  .ev-note{font-size:12px; color:var(--mute); margin:12px 0 0; line-height:1.5;}
+  .top3{list-style:none; margin:14px 0 0; padding:0; display:flex; flex-direction:column; gap:8px;}
+  .top3 li{background:var(--bg); border-radius:16px; padding:12px 14px;}
+  .top3 .rank{display:inline-block; font-size:11px; font-weight:800; color:var(--blue); background:var(--blue-soft); padding:3px 8px; border-radius:7px; margin-right:5px; vertical-align:1px;}
+  .top3 .rank.gold{color:#B26A00; background:#FFF1D6;}
+  .top3 .rank.silver{color:#5B6573; background:#E5E8EB;}
+  .top3 b{font-size:14.5px; font-weight:800; letter-spacing:-.02em;}
+  .top3 p{margin:4px 0 0; font-size:13px; color:var(--sub); line-height:1.52;}
+  .top3 a{color:var(--blue); font-weight:800; text-decoration:none; white-space:nowrap;}
+  .top3 a:hover{text-decoration:underline;}
+
+  /* capability strip */
+  .cap-strip{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:16px;}
+  .cap{background:var(--card); border-radius:22px; padding:22px 22px 20px; box-shadow:0 1px 2px rgba(25,31,40,.04); min-width:0;}
+  .cap .cap-ico{width:34px; height:34px; border-radius:11px; background:var(--blue-soft); color:var(--blue); display:flex; align-items:center; justify-content:center; margin-bottom:12px;}
+  .cap h4{margin:0; font-size:15.5px; font-weight:800; letter-spacing:-.025em;}
+  .cap p{margin:6px 0 0; font-size:13.5px; color:var(--sub); line-height:1.58;}
+
+  /* performance */
+  .pf-grid{display:grid; grid-template-columns:1fr 1fr; gap:10px;}
+  .pf{background:var(--bg); border-radius:18px; padding:18px 20px; min-width:0;}
+  .pf .h{display:block; font-size:17px; font-weight:800; letter-spacing:-.025em; line-height:1.35;}
+  .pf .h em{font-style:normal; color:var(--blue);}
+  .pf p{margin:5px 0 0; font-size:13.5px; color:var(--sub); line-height:1.56;}
+
+  /* copy boxes */
+  .copybox{background:var(--bg); border-radius:20px; padding:20px 22px 22px 24px; border-left:5px solid var(--blue);}
+  .copybox + .copybox{margin-top:12px;}
+  .copybox-head{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px; flex-wrap:wrap;}
+  .copybox-title{font-size:15px; font-weight:800; letter-spacing:-.02em;}
+  .copy-btn{display:inline-flex; align-items:center; justify-content:center; gap:6px; border:0; background:var(--blue); color:#fff; font-family:inherit; font-size:13.5px; font-weight:800; padding:10px 15px; border-radius:12px; cursor:pointer; white-space:nowrap; line-height:1.2; transition:transform .08s ease, filter .15s ease, background .15s ease;}
+  .copy-btn:hover{filter:brightness(.95);}
+  .copy-btn:active{transform:scale(.97);}
+  .copy-btn.done{background:var(--ink);}
+  .copybox pre{margin:0; white-space:pre-wrap; word-break:keep-all; overflow-wrap:anywhere; font-family:inherit; font-size:14px; line-height:1.66; color:var(--ink);}
+
+  /* CTA */
+  .cta{background:var(--ink); color:#fff; border-radius:28px; padding:46px 44px 42px; margin-top:20px;}
+  .cta .sec-num{color:#6FA8FF;}
+  .cta h2{margin:0; font-size:clamp(24px,3vw,36px); font-weight:800; letter-spacing:-.04em; line-height:1.25;}
+  .cta-lead{margin:12px 0 0; font-size:16px; line-height:1.62; color:#B0B8C1; max-width:700px;}
+  .cta-actions{display:flex; flex-wrap:wrap; gap:10px; margin-top:24px;}
+  .btn-mail{display:inline-flex; align-items:center; gap:8px; background:#fff; color:var(--ink); text-decoration:none; font-weight:800; font-size:16px; padding:16px 22px; border-radius:16px; line-height:1.2;}
+  .btn-mail:hover{background:#E8EBEE;}
+  .reqbox{margin-top:26px; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.13); border-radius:20px; padding:20px 22px 22px;}
+  .reqbox-head{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px; flex-wrap:wrap;}
+  .reqbox-title{font-size:15px; font-weight:800; letter-spacing:-.02em; color:#fff;}
+  .reqbox pre{margin:0; white-space:pre-wrap; word-break:keep-all; overflow-wrap:anywhere; font-family:inherit; font-size:14px; line-height:1.7; color:#E5E8EB;}
+  .cta-note{margin:16px 0 0; font-size:12.5px; color:#8B95A1; line-height:1.55;}
+
+  /* appendix */
+  details.appendix{background:var(--card); border-radius:24px; margin-top:20px; box-shadow:0 1px 2px rgba(25,31,40,.04);}
+  details.appendix summary{list-style:none; cursor:pointer; display:flex; align-items:center; gap:10px; padding:22px 28px; font-size:15px; font-weight:800; letter-spacing:-.02em; flex-wrap:wrap;}
+  details.appendix summary::-webkit-details-marker{display:none;}
+  details.appendix summary .ap-badge{font-size:11.5px; font-weight:800; color:var(--mute); background:var(--bg); padding:4px 9px; border-radius:7px;}
+  details.appendix summary .ap-sub{font-size:13px; color:var(--mute); font-weight:600;}
+  details.appendix summary .chev{margin-left:auto; color:var(--mute); transition:transform .18s ease;}
+  details.appendix[open] summary .chev{transform:rotate(180deg);}
+  .ap-body{padding:0 28px 24px; border-top:1px solid var(--line); padding-top:18px;}
+  .ap-body .bul li{font-size:14px;}
+
+  footer{max-width:1120px; margin:0 auto; padding:26px 20px 60px; color:var(--mute); font-size:12.5px; display:flex; justify-content:space-between; gap:8px 18px; flex-wrap:wrap; line-height:1.6;}
+  footer b{color:var(--sub);}
+
+  /* toast */
+  #toast{position:fixed; left:50%; bottom:26px; transform:translate(-50%,16px); opacity:0; pointer-events:none; background:var(--ink); color:#fff; font-size:14px; font-weight:800; padding:12px 18px; border-radius:14px; transition:opacity .16s ease, transform .16s ease; z-index:50; box-shadow:0 8px 24px rgba(0,0,0,.2); max-width:calc(100vw - 32px); text-align:center;}
+  #toast.show{opacity:1; transform:translate(-50%,0);}
+
+  @media (max-width:980px){
+    .tiles{grid-template-columns:repeat(3,1fr);}
+    .ev-grid{grid-template-columns:1fr;}
+    .cap-strip{grid-template-columns:1fr;}
+  }
+  @media (max-width:760px){
+    .card{padding:26px 20px; border-radius:22px;}
+    .hero{padding:34px 20px 28px;}
+    .hero-lead{font-size:16px;}
+    .sec-hint{margin-left:0;}
+    .nav a:not(.nav-cta){display:none;}
+    .brand span{display:none;}
+    .ev{padding:24px 20px 22px; border-radius:22px;}
+    .pf-grid{grid-template-columns:1fr;}
+    .cta{padding:32px 20px 28px; border-radius:22px;}
+    .topbar-inner{padding:10px 16px;}
+    .wrap{padding:0 14px;}
+    .sec-head.floating{padding:0 4px;}
+    details.appendix summary{padding:18px 20px;}
+    .ap-body{padding:0 20px 20px; padding-top:16px;}
+  }
+  @media (max-width:560px){
+    .tiles{grid-template-columns:repeat(2,1fr); gap:8px;}
+    .tile{padding:14px 13px 13px; border-radius:16px;}
+    .ev-kpis{grid-template-columns:repeat(2,1fr);}
+    .copybox{padding:16px 16px 18px 18px;}
+    .copybox pre{font-size:13px;}
+    .reqbox{padding:16px 16px 18px;}
+    .reqbox pre{font-size:13px;}
+    .actions .btn{flex:1 1 100%;}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#top"><b>박기정</b><span>AI·마케팅·BM 실전 강사</span></a>
+    <nav class="nav" aria-label="섹션 이동">
+      <a href="#institutions">검증 기관</a>
+      <a href="#cases">대표 실증</a>
+      <a href="#approval">품의·공모 문구</a>
+      <a href="#contact" class="nav-cta">15분 핏 체크 콜</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top" class="wrap">
+
+  <!-- HERO -->
+  <section class="card hero" aria-labelledby="hero-title">
+    <span class="eyebrow"><span class="dot"></span>AI · 마케팅 · BM 실전 강사 · 2026. 12</span>
+    <h1 class="hero-h1" id="hero-title">
+      <span class="h1-anchor">서울대 창업센터·CJ 주강사·강원창경·TIPS·3M —</span>
+      <span class="h1-main">검증된 AI·마케팅·BM 실전 강사 <span class="h1-name">박기정</span></span>
+    </h1>
+    <p class="hero-lead">현장 투입형 그로스 마케터(FDGM) · 그로스 해커(FDGH). 강의·컨설팅·멘토링 3층 구조로, 전략 설계부터 AI 에이전트·데이터 프로젝트 구축까지 직접 해 본 것만 증명합니다.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="#contact">15분 핏 체크 콜 요청
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a class="btn btn-ghost" href="mailto:kj.park4673@gmail.com?subject=%5B%EA%B0%95%EC%9D%98%20%EB%AC%B8%EC%9D%98%5D%2015%EB%B6%84%20%ED%95%8F%20%EC%B2%B4%ED%81%AC%20%EC%BD%9C%20%EC%9A%94%EC%B2%AD">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></svg>
+        이메일 문의
+      </a>
+    </div>
+
+    <div class="tiles" role="list" aria-label="3초 요약 지표">
+      <div class="tile" role="listitem"><span class="v blue">52일·415h</span><span class="l">CJ K-뉴딜 AX Native 1기 주강사</span></div>
+      <div class="tile" role="listitem"><span class="v">10개사</span><span class="l">서울대 AI Growth Lab 운영 총괄 (2천만 원)</span></div>
+      <div class="tile" role="listitem"><span class="v">3.2배</span><span class="l">3M 현우세이프티 VIP 재구매 매출</span></div>
+      <div class="tile" role="listitem"><span class="v blue">92/92</span><span class="l">3M AI 데이터 프로젝트 테스트</span></div>
+      <div class="tile" role="listitem"><span class="v">3일·23h</span><span class="l">LG유플러스 3개 사업단 워크숍</span></div>
+      <div class="tile" role="listitem"><span class="v">6개 팀</span><span class="l">비개발자 실전 프로젝트 27명</span></div>
+    </div>
+  </section>
+
+  <!-- 01 INSTITUTIONS -->
+  <section class="card sec" id="institutions" aria-labelledby="inst-title">
+    <div class="sec-head">
+      <span class="sec-num">01</span>
+      <h2 class="sec-title" id="inst-title">검증 기관 레퍼런스</h2>
+      <span class="sec-hint">계약·메일·산출물로 확인된 기관을 앞줄에</span>
+    </div>
+
+    <div class="tier">
+      <div class="tier-head">
+        <span class="tier-badge verified">실측 확인</span>
+        <span class="tier-desc">계약·메일·산출물로 확인된 대표 레퍼런스</span>
+      </div>
+      <ul class="org-grid">
+        <li class="org"><b>서울대학교 캠퍼스타운 (RISE 사업단)</b><span>AI Market Fit · AI Growth Lab 운영 총괄 (2천만 원 · 10개사)</span></li>
+        <li class="org"><b>㈜에이아이에코젠랩</b><span>서울대 백명기 교수 창업회사 · BM·KPI·수익성 컨설팅</span></li>
+        <li class="org"><b>강원창조경제혁신센터</b><span>발표평가 외부 심사위원 (2026)</span></li>
+        <li class="org"><b>인포뱅크 홍릉 (TIPS 운영사)</b><span>초기스타트업 수익성 검증·AI 비즈니스모델 특강 (2026)</span></li>
+        <li class="org"><b>홍릉 AI바이오센터</b><span>AI·비즈니스 특강 (2026)</span></li>
+        <li class="org"><b>TBZ 파트너스 (구 머스트액셀러레이터)</b><span>B2C 바이럴 마케팅 전략 자문 (2026)</span></li>
+        <li class="org"><b>서울창조혁신센터</b><span>그로스모델링 특강 · 애프터 코칭</span></li>
+      </ul>
+    </div>
+
+    <div class="tier">
+      <div class="tier-head">
+        <span class="tier-badge partner">추가 협력 · 멘토</span>
+        <span class="tier-desc">협력·멘토 이력</span>
+      </div>
+      <ul class="pills">
+        <li>신한퓨처스랩</li>
+        <li>오렌지플래닛</li>
+        <li>D.CAMP (은행연합회)</li>
+        <li>블루포인트파트너스</li>
+        <li>퓨처플레이</li>
+        <li>모건스탠리 PE</li>
+        <li>신한벤처투자</li>
+      </ul>
+      <p class="note">※ 추가 협력·멘토 라인은 본인 이력 기재 항목을 포함합니다.</p>
+    </div>
+  </section>
+
+  <!-- 02 EVIDENCE CARDS -->
+  <section class="sec" id="cases" aria-labelledby="cases-title">
+    <div class="sec-head floating">
+      <span class="sec-num">02</span>
+      <h2 class="sec-title" id="cases-title">대표 실증 4카드</h2>
+      <span class="sec-hint">5초 안에 읽히는 순서: 서울대 → 3M → LG유플러스 → CJ</span>
+    </div>
+
+    <div class="ev-grid">
+
+      <!-- CARD 1 -->
+      <article class="ev">
+        <span class="ev-tag">01 · 서울대 창업센터</span>
+        <h3>서울대 캠퍼스타운 &amp; 백명기 교수님 ㈜에이아이에코젠랩
+          <small>AI Market Fit · AI Growth Lab 운영 총괄</small>
+        </h3>
+        <ul class="bul">
+          <li><b>서울대학교 캠퍼스타운(RISE 사업단)</b> — AI Market Fit·AI Growth Lab 운영 총괄. 계약 <b>2천만 원 · 창업 10개사</b>, 그룹 워크숍 3회 · 1:1 컨설팅 6회(2026) · 수료 기업 공개 후기 확인.</li>
+          <li><b>2025 오피스아워 멘토 → 2026 운영 총괄</b> — 서울대 캠퍼스타운과 2년 연속.</li>
+          <li><b>㈜에이아이에코젠랩</b> (서울대 농생대 백명기 교수 창업회사) — BM·KPI·수익성 컨설팅(2025.07~09), ‘숨겨진 자산 50’ 분석, B2B 사료회사 제안서, 2026-08 오피스아워 멘토 재선정.</li>
+        </ul>
+        <div class="ev-kpis">
+          <div class="kpi"><b class="blue">2천만 원</b><span>운영 용역 계약</span></div>
+          <div class="kpi"><b>10개사</b><span>육성 창업팀</span></div>
+          <div class="kpi"><b>컨설팅 6회</b><span>1:1 코칭</span></div>
+          <div class="kpi"><b>자산 50</b><span>‘숨겨진 자산’ 분석</span></div>
+        </div>
+      </article>
+
+      <!-- CARD 2 -->
+      <article class="ev">
+        <span class="ev-tag green">02 · 3M — 2025 컨설팅 / 2026-12 자체 구축 완전 분리</span>
+        <h3>3M 공식대리점 — 33개 중 11개 육성, 그리고 실데이터 AI 프로젝트</h3>
+
+        <div class="split" style="border-top:0; padding-top:0; margin-top:16px;">
+          <span class="part-label a">2025 · 컨설팅</span>
+          <ul class="bul" style="margin-top:10px;">
+            <li><b>3M 코리아 공식 온라인 대리점 33개 중 11개 선발</b>(2025-07) → 4개월 컨설팅 → 2025-11-03 최종 보고.</li>
+            <li><b>현우세이프티 VIP 재구매 매출 3.2배</b> — 6월 7.46 → 9월 23.85백만 원, 월 매출 2배(6천→1.2억).</li>
+            <li>11곳 결과: 3배 이상 1곳 · 2배 3곳 · 1.1~1.5배 5곳 · 최종보고 기준 AOV +33%.</li>
+          </ul>
+        </div>
+
+        <div class="split">
+          <span class="part-label b">2026-12 · 자체 구축 AI 데이터 프로젝트 (2025 컨설팅과 별도)</span>
+          <ul class="bul" style="margin-top:10px;">
+            <li><b>3M 공식대리점 실데이터로 직접 구축</b> — 거래일지 731건 · 거래처 490 · 월간 KPI 47 · 상품 리뷰 12,366건 → ETL·표준 스키마 → 하이브리드 검색·RAG → API 6종 → 대시보드.</li>
+            <li><b>검증치</b> — 테스트 92/92 · 교차 테넌트 403 차단 10/10 · Hit@5 11/11 · 거절 7/7 · PII 0 · p95 6.55ms.</li>
+          </ul>
+          <p class="ev-note">비고: 자체 구축 프로토타입 · Docker 빌드·기동 및 외부 LLM 연동은 미검증.</p>
+        </div>
+
+        <div class="ev-kpis">
+          <div class="kpi"><b class="blue">3.2배</b><span>VIP 재구매 매출</span></div>
+          <div class="kpi"><b>731건</b><span>거래일지</span></div>
+          <div class="kpi"><b>12,366건</b><span>상품 리뷰</span></div>
+          <div class="kpi"><b>92/92</b><span>테스트 통과</span></div>
+        </div>
+      </article>
+
+      <!-- CARD 3 -->
+      <article class="ev">
+        <span class="ev-tag">03 · LG유플러스 (2026-05 강의)</span>
+        <h3>LG유플러스 미디어·AI·디지털 3개 사업단 — 3일·23시간 워크숍 총괄</h3>
+        <ul class="bul">
+          <li><b>3일</b> — 5/15 미디어 · 5/18 AI · 5/20 디지털 사업단 BO/PO 대상, 8·8·7시간 <b>총 23시간</b>.</li>
+          <li><b>세금계산서 3건 920만 원</b>(VAT 별도) · 용역계약 서명 완료.</li>
+          <li><b>Copilot · Gemini · Claude</b> 3종 생성형 AI 실습.</li>
+          <li><b>주관부서 후기</b> — “3번의 BO 과정을 잘 운영해주셔서 감사합니다” (새로운 관점과 방법).</li>
+        </ul>
+        <div class="ev-kpis">
+          <div class="kpi"><b class="blue">3일</b><span>5/15·18·20</span></div>
+          <div class="kpi"><b>23h</b><span>8·8·7시간</span></div>
+          <div class="kpi"><b>3개 사업단</b><span>미디어·AI·디지털</span></div>
+          <div class="kpi"><b>920만 원</b><span>세금계산서 3건</span></div>
+        </div>
+      </article>
+
+      <!-- CARD 4 -->
+      <article class="ev">
+        <span class="ev-tag navy">04 · CJ올리브네트웍스 K-뉴딜 아카데미</span>
+        <h3>AX Native 1기(대전) 주강사 — 52일·415시간
+          <small>2026-10-26 ~ 2027-01-07 · 데이원컴퍼니 발주</small>
+        </h3>
+        <ul class="bul">
+          <li><b>52일·415시간 과정 주강사</b>(실전 프로젝트 멘토·피드백 총괄, 6개 팀).</li>
+          <li>6주(240h) Local·Lifestyle·Modeling 모듈 강의 → 실전 프로젝트 10일(80h) 멘토 → 성과공유회·취창업 12일.</li>
+          <li><b>비개발자 6개 팀 27명</b>(현원 26명) — 12/18 최종 발표 완료 · 2027-01-04 인사이트 트립·우수팀 발표.</li>
+        </ul>
+
+        <ol class="top3">
+          <li><span class="rank gold">공식 1등</span><b>2조 「챙겼슈?」</b>
+            <p>온통대전 캐시백 AI 비서 · 골든셋 43/43 · 비용 97%↓ · <a href="https://chaenggyeosyu.vercel.app/assistant" target="_blank" rel="noopener noreferrer">라이브 열기 →</a></p>
+          </li>
+          <li><span class="rank">6조</span><b>「오늘 오정」</b>
+            <p>청과 중도매인 정산·시세 도구 · 실제 외상판매내역서 정산 검증 · 배포 · <a href="https://ojeong-merchant-tools.vercel.app" target="_blank" rel="noopener noreferrer">라이브 열기 →</a></p>
+          </li>
+          <li><span class="rank silver">공식 2등</span><b>1조 「오늘의 노포」</b>
+            <p>인허가 30년 이상 대전 노포 431곳 추천 · 236커밋 · <a href="https://nopo.onrender.com" target="_blank" rel="noopener noreferrer">라이브 열기 →</a></p>
+          </li>
+        </ol>
+
+        <div class="ev-kpis">
+          <div class="kpi"><b class="blue">52일</b><span>2026-10-26~2027-01-07</span></div>
+          <div class="kpi"><b>415h</b><span>전체 시수</span></div>
+          <div class="kpi"><b>6개 팀</b><span>실전 프로젝트</span></div>
+          <div class="kpi"><b>27명</b><span>현원 26명</span></div>
+        </div>
+      </article>
+
+    </div>
+
+    <!-- capability strip -->
+    <div class="cap-strip">
+      <div class="cap">
+        <div class="cap-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></div>
+        <h4>보고서·제안서 자동화</h4>
+        <p>이력서·강의 카탈로그·트랙별 제안서·PM 품의 모듈을 HTML/PDF로 자동 빌드하고, 자동 QA(금지어 0·겹침 0) 통과 후 산출합니다.</p>
+      </div>
+      <div class="cap">
+        <div class="cap-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></div>
+        <h4>리서치 에이전트 구축</h4>
+        <p>공모·선정 선행신호 레이더(평일 4회)와 강사기회 탐색(하루 3회)을 시트에 누적하고, 요약 메일을 자동으로 보냅니다.</p>
+      </div>
+      <div class="cap">
+        <div class="cap-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M8 9h8M8 13h5M8 17h3"/></svg></div>
+        <h4>콘텐츠 마케팅·콘텐츠 자동화</h4>
+        <p>프롬프트·카피·옵션명·블로그 SEO·카드뉴스 실습 덱과 CJ 수강생 산출물(입고 숏폼 자동 생성·카드뉴스 봇·카피 검수기).</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 PERFORMANCE -->
+  <section class="card sec" id="performance" aria-labelledby="perf-title">
+    <div class="sec-head">
+      <span class="sec-num">03</span>
+      <h2 class="sec-title" id="perf-title">실무 성과 · 자격 · 투입 조건</h2>
+      <span class="sec-hint">15년 커머스·뷰티·D2C</span>
+    </div>
+    <div class="pf-grid">
+      <div class="pf">
+        <span class="h"><em>ROAS 150% → 300%</em></span>
+        <p>모건스탠리 PE 포트폴리오 자문 · 주력 채널 ROAS 두 배 개선 · 50개+ 기업 분석·수익성 검토.</p>
+      </div>
+      <div class="pf">
+        <span class="h">월 매출 <em>15배 성장</em> (월 15억·연 100억)</span>
+        <p>대표적인 이커머스 회사의 신사업 건기식 프로젝트 — 마케팅 총괄 본부장(2017.04~2018.10), 건기식 카테고리 1위.</p>
+      </div>
+      <div class="pf">
+        <span class="h">의사결정 리드타임 <em>60%↓</em></span>
+        <p>LG유플러스 3개 사업단 워크숍 — 기획·분석·보고 전 과정.</p>
+      </div>
+      <div class="pf">
+        <span class="h">기업·기관 자문 <em>200개+</em> · 누적 강의 <em>200회+</em> · 수강생 <em>2,000명+</em></span>
+        <p>SBA 새싹(SeSAC) 전임강사 누적 500명+ · 2011년 그루폰코리아 MD부터 15년 커머스·뷰티·D2C.</p>
+      </div>
+      <div class="pf">
+        <span class="h">NCS 확인강사 <em>020103(마케팅)</em> 승인</span>
+        <p>고용24 등록·승인 완료 — 능력단위 기반 모듈·산출물·평가 루브릭 설계.</p>
+      </div>
+      <div class="pf">
+        <span class="h">3대 키워드 — <em>FDGM · FDGH · 우로보로스</em></span>
+        <p>현장 투입형 그로스 마케터(FDGM) · 그로스 해커(FDGH) · 우로보로스(자가진화 루프, 오픈소스 Q00/ouroboros 방법론 도입·적용).</p>
+      </div>
+      <div class="pf" style="grid-column:1 / -1;">
+        <span class="h">투입 조건</span>
+        <p>2027-02-13 이후 평일 주간 풀타임 투입 가능(장기·핵심 과정은 사전 협의) · 토요일 주말 과정(1/23 제외) 즉시 협의 · 강사료는 기관 기준을 존중해 과정 범위·시간·일정 확정 후 협의.</p>
+      </div>
+    </div>
+    <p class="note">※ 실무 성과 일부(ROAS·리드타임·누적 자문·강의·수강생 수)는 본인 이력 기재 기준입니다. 실측 확인 항목과 구분해 정리했습니다.</p>
+  </section>
+
+  <!-- 04 COPY BOXES -->
+  <section class="card sec" id="approval" aria-labelledby="approval-title">
+    <div class="sec-head">
+      <span class="sec-num">04</span>
+      <h2 class="sec-title" id="approval-title">PM 품의·공모 문구 복붙 박스</h2>
+      <span class="sec-hint">버튼 한 번으로 복사 → 품의서·공모서에 그대로 붙이기</span>
+    </div>
+
+    <div class="copybox">
+      <div class="copybox-head">
+        <span class="copybox-title">A. 내부 품의용 — ‘강사 선정 사유’에 그대로 붙이기</span>
+        <button class="copy-btn" type="button" data-target="approvalText" data-label="내부 품의용 문구">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+          <span class="copy-label">복사</span>
+        </button>
+      </div>
+      <pre id="approvalText">[강사 선정 사유 — 박기정, 케이마케팅컴퍼니 대표]
+
+· 현직 주강사 — CJ올리브네트웍스 K-뉴딜 아카데미 AX Native 1기(대전) 주강사. 52일·415시간 과정 주강사(실전 프로젝트 멘토·피드백 총괄, 6개 팀). 2026-10-26~2027-01-07, 비개발자 6개 팀 27명(현원 26명) 12/18 최종 발표 완료.
+· 기관 검증 레퍼런스 — 서울대학교 캠퍼스타운(RISE 사업단) AI Market Fit·AI Growth Lab 운영 총괄(2천만 원·10개사), 서울대 농생대 백명기 교수 창업회사 ㈜에이아이에코젠랩 BM·KPI 컨설팅, 강원창조경제혁신센터 심사위원(2026.06), 인포뱅크 홍릉(TIPS 운영사)·홍릉 AI바이오센터 특강, TBZ 파트너스 자문.
+· 실전 프로젝트 산출물 — 비개발자 6개 팀 GitHub 저장소·MVP. TOP 3: 2조 「챙겼슈?」(공식 1등·골든셋 43/43·비용 97%↓), 6조 「오늘 오정」(실제 외상판매내역서 정산 검증·배포), 1조 「오늘의 노포」(공식 2등·431곳·236커밋). 보고서·제안서 자동화, 리서치 에이전트 구축, 콘텐츠 마케팅·콘텐츠 자동화 작업물.
+· 기업 프로젝트 — 3M 공식대리점 33개 중 11개 선발(2025, 4개월·최종 보고): 현우세이프티 VIP 재구매 매출 3.2배(6→9월 7.46→23.85백만 원). 3M 실데이터 기반 AI 데이터 파이프라인·RAG·대시보드 자체 구축(2026-12): 거래일지 731건·리뷰 12,366건, 테스트 92/92·교차 테넌트 차단 10/10·Hit@5 11/11. LG유플러스 미디어·AI·디지털 3개 사업단 3일 워크숍 총괄(2026-05, 23시간, Copilot·Gemini·Claude).
+· 자격·경력 — NCS 확인강사 020103(마케팅) 승인. 15년 커머스·뷰티·D2C 실무. 주력 채널 ROAS 150%→300% 개선, 기업·기관 자문 200개+·누적 강의 200회+·수강생 2,000명+.
+· 투입 조건 — 2027-02-13 이후 평일 주간 풀타임 투입 가능(장기·핵심 과정은 사전 협의), 토요일 주말 과정(1/23 제외) 즉시 협의. 강사료는 기관 기준을 존중해 과정 범위·시간·일정 확정 후 협의.</pre>
+    </div>
+
+    <div class="copybox">
+      <div class="copybox-head">
+        <span class="copybox-title">B. 사업계획서·공모용 — ‘교육 운영 계획’에 그대로 붙이기</span>
+        <button class="copy-btn" type="button" data-target="planText" data-label="사업계획서·공모용 문구">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+          <span class="copy-label">복사</span>
+        </button>
+      </div>
+      <pre id="planText">[교육 운영 계획 — 박기정]
+
+· 강사 — 박기정, 케이마케팅컴퍼니 대표. 현장 투입형 그로스 마케터(FDGM)·그로스 해커(FDGH). NCS 확인강사 020103(마케팅) 승인.
+· 교육 목표 — 비전공자도 AI 에이전트와 웹 MVP를 직접 설계·구현·배포하는 실무형 인재 양성.
+· 훈련 내용 — 문제 정의 → 프롬프트·에이전트 설계(Function Calling·MCP) → RAG → 웹 MVP·배포·데모 / AARRR·CVR·ROAS → 유닛 이코노믹스·BEP·LTV/CAC → 프라이싱·PMF·GTM.
+· 훈련 방법 — 프로젝트 기반 팀 스프린트(6개 팀), Day별 GitHub 수업 가이드, 팀별 코드 검수·최종 발표.
+· 산출물·평가 — 팀별 서비스 기획안·MVP·GitHub 저장소·개인 포트폴리오, 평가 루브릭·최종 발표.
+· 기대효과 — 업무 자동화로 의사결정 리드타임 60% 단축(LG유플러스 워크숍), 주력 채널 ROAS 150%→300% 개선 사례.
+· 운영 실적 — CJ K-뉴딜 AX Native 1기(대전) 주강사 52일·415시간(6개 팀 27명), 서울대 캠퍼스타운 AI Market Fit·AI Growth Lab 운영 총괄(10개사), LG유플러스 3개 사업단 3일 워크숍(23시간).</pre>
+    </div>
+  </section>
+
+  <!-- 05 CTA -->
+  <section class="cta" id="contact" aria-labelledby="cta-title">
+    <span class="sec-num">05</span>
+    <h2 id="cta-title">15분 핏 체크 콜 — 이 과정에 맞는 강사인지 15분이면 확인합니다</h2>
+    <p class="cta-lead">기관·과정명만 있으면 충분합니다. 아래 이메일 버튼을 누르거나 요청 양식을 복사해 보내주세요. 평일 점심·오후 또는 저녁 7~10시 Zoom·유선 통화로 맞춰 드립니다.</p>
+
+    <div class="cta-actions">
+      <a class="btn-mail" href="mailto:kj.park4673@gmail.com?subject=%5B%EA%B0%95%EC%9D%98%20%EB%AC%B8%EC%9D%98%5D%2015%EB%B6%84%20%ED%95%8F%20%EC%B2%B4%ED%81%AC%20%EC%BD%9C%20%EC%9A%94%EC%B2%AD">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></svg>
+        kj.park4673@gmail.com
+      </a>
+      <button class="copy-btn" type="button" data-target="requestText" data-label="15분 핏 체크 콜 요청 양식" style="padding:16px 22px; font-size:15px; border-radius:16px; background:rgba(255,255,255,.14);">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+        <span class="copy-label">요청 양식 복사</span>
+      </button>
+    </div>
+
+    <div class="reqbox">
+      <div class="reqbox-head">
+        <span class="reqbox-title">15분 핏 체크 콜 요청 양식 (복붙)</span>
+        <button class="copy-btn" type="button" data-target="requestText" data-label="15분 핏 체크 콜 요청 양식">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+          <span class="copy-label">복사</span>
+        </button>
+      </div>
+      <pre id="requestText">[15분 핏 체크 콜 요청]
+· 기관/회사명 :
+· 담당자 성함·직책 :
+· 회신 이메일 :
+· 과정명·교육 대상 :
+· 희망 시기·기간(일수·시간) :
+· 방식(대면/비대면, 지역) :
+· 예상 인원 :
+· 편하신 통화 시간(평일 점심·오후 / 저녁 7~10시) :
+
+위 내용을 kj.park4673@gmail.com 으로 보내주시면 확인 후 순차 회신드립니다.</pre>
+    </div>
+    <p class="cta-note">※ 개인 전화번호·집주소는 공개하지 않습니다. 모든 문의는 이메일로만 받습니다.</p>
+  </section>
+
+  <!-- APPENDIX -->
+  <details class="appendix" id="appendix">
+    <summary>
+      <span class="ap-badge">부록</span>
+      오정청과 보드 — 청과 중도매인 모바일 미니앱 (예시 데이터 프로토타입)
+      <span class="ap-sub">접어 둠 · 펼쳐 보기</span>
+      <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+    </summary>
+    <div class="ap-body">
+      <ul class="bul">
+        <li><b>출발</b> — 2026-12-11 청과 중도매인 현장 인터뷰(점포 4곳 운영 사장) 기반 모바일 미니앱 프로토타입.</li>
+        <li><b>기능</b> — 점포 4곳 전환 · 거래처 모드 경매가 마스킹 · 목표 마진율 슬라이더 기반 권장 판매가 · 상차·입금 확인 체크리스트 · 카톡 영수증 복사.</li>
+        <li><b>실증은 별도</b> — 같은 현장에서 출발한 CJ 6조 「오늘 오정」이 실제 공판장 외상판매내역서로 정산을 검증하고 배포되었습니다.</li>
+      </ul>
+      <p class="note">비고: 수치는 회의록 구조를 본뜬 예시 데이터(프로토타입)입니다.</p>
+    </div>
+  </details>
+
+</main>
+
+<footer>
+  <span><b>© 2026 케이마케팅컴퍼니 · 박기정</b> — AI·마케팅·BM 실전 강사</span>
+  <span>실측·확인된 사실만 기재 · 미검증·본인 이력 기재 항목은 비고에 명시</span>
+</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  var toast = document.getElementById('toast');
+  var timer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(timer);
+    timer = setTimeout(function(){ toast.classList.remove('show'); }, 1800);
+  }
+  function legacyCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch(e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+  function copyText(text){
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).then(function(){ return true; }, function(){ return legacyCopy(text); });
+    }
+    return Promise.resolve(legacyCopy(text));
+  }
+  var buttons = document.querySelectorAll('.copy-btn');
+  for (var i = 0; i < buttons.length; i++) {
+    buttons[i].addEventListener('click', function(){
+      var btn = this;
+      var target = document.getElementById(btn.getAttribute('data-target'));
+      var label = btn.getAttribute('data-label') || '문구';
+      if (!target) return;
+      var lbl = btn.querySelector('.copy-label');
+      var text = (target.innerText || target.textContent || '').replace(/\r\n/g, '\n').trim();
+      copyText(text).then(function(ok){
+        if (ok) {
+          var orig = lbl ? lbl.textContent : '';
+          btn.classList.add('done');
+          if (lbl) lbl.textContent = '복사됨 ✓';
+          showToast(label + ' 복사 완료');
+          setTimeout(function(){
+            btn.classList.remove('done');
+            if (lbl && orig) lbl.textContent = orig;
+          }, 1500);
+        } else {
+          showToast('복사하지 못했어요 — 본문을 직접 선택해 주세요');
+        }
+      });
+    });
+  }
+})();
+</script>
+</body>
+</html>
