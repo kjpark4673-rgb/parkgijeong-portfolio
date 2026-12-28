@@ -13,7 +13,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%233182F6'/%3E%3Ccircle cx='32' cy='32' r='13' fill='%23fff'/%3E%3C/svg%3E">
 <style>
   :root{
-    --bg:#F5F5F5; --card:#FFFFFF; --blue:#CC0000; --blue-soft:#FDF2F2; --blue-deep:#990000;
+    --bg:#F5F5F5; --card:#FFFFFF; --blue:#CC0000; --blue-soft:#FDF2F2; --blue-deep:#9D1B22;
     --green-soft:#F5F5F5; --green:#111111; --ink:#111111; --sub:#333333; --mute:#666666;
     --line:#E0E0E0; --soft:#F5F5F5; --red:#CC0000;
   }
@@ -310,9 +310,434 @@
     .org-modal-title{font-size:20px; margin-right:40px;}
     .org-modal-short{font-size:14px;}
   }
+  /* ============================================================
+     2026-12-28 MOTION + INFOGRAPHIC UPGRADE
+     Palette tokens measured from https://www.bain.com/ (1차 실측)
+     - #CC0000 : bain.com 라이브 홈페이지 computed background/color rgb(204,0,0)
+                 (hero__slide-nav-progress, .textlink--cta, .btn, .card__tag 등 35개 요소 실측)
+     - #9D1B22 : bain.com style.css .textlink--cta:hover / :focus color
+     - #BB271A : bain.com style.css .textlink--careers border-bottom / color
+     - #902928 : bain.com style.css .textlink--careers:hover color
+     - #FEDE00 : bain.com style.css .hero--frwd-brand .hero__title-wrap{border-top:3px solid #fede00},
+                 .hero--frwd-brand .hero__data-item [class^=icon]{color:#fede00},
+                 .bain-angle--frwd-brand .bain-angle__slash{background:#fede00} — 베인 레드와 대비되는 공식 포인트 컬러(형광펜)
+     - #FCE3E3 : bain.com style.css .form-error / .site-message__db-error soft red tint
+     - #D8D8D8 : bain.com style.css 최다 사용 보더 그레이
+     - #424242 : bain.com style.css 본문 그레이
+     ============================================================ */
+  :root{
+    --bain-red:#CC0000;
+    --bain-red-deep:#9D1B22;
+    --bain-crimson:#BB271A;
+    --bain-wine:#902928;
+    --bain-yellow:#FEDE00;
+    --bain-tint:#FCE3E3;
+    --bain-line:#D8D8D8;
+    --bain-gray:#424242;
+    --ease-expo:cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  section[id], details[id], div[id]{scroll-margin-top:74px;}
+
+  /* ---------- global scroll progress bar ---------- */
+  .scroll-progress{position:fixed; left:0; right:0; top:0; height:3px; z-index:70; pointer-events:none; background:rgba(204,0,0,.08);}
+  .scroll-progress span{display:block; height:100%; width:100%; transform-origin:0 50%; transform:scaleX(0);
+    background:linear-gradient(90deg, var(--bain-red) 0%, var(--bain-red) 82%, var(--bain-yellow) 100%); will-change:transform;}
+
+  /* ---------- highlighter sweep (scroll-linked, 1~3 per section) ---------- */
+  .hl{
+    --hl-color:var(--bain-yellow);
+    background-image:linear-gradient(180deg, transparent 0%, transparent 28%, var(--hl-color) 28%, var(--hl-color) 94%, transparent 94%, transparent 100%);
+    background-repeat:no-repeat;
+    background-position:0 50%;
+    background-size:0% 100%;
+    -webkit-box-decoration-break:clone;
+    box-decoration-break:clone;
+    padding:0 .1em;
+    margin:0 -.1em;
+    border-radius:.1em;
+    transition:background-size .8s var(--ease-expo);
+  }
+  .hl.hl-in{background-size:100% 100%;}
+  .hl-dark{--hl-color:rgba(254,222,0,.36);}
+  .guide-line .hl{color:#fff;}
+  .cta .hl{color:#fff;}
+
+  /* ---------- scroll reveal (IntersectionObserver) ---------- */
+  .motion-ready .rv{opacity:0; transform:translate3d(0,22px,0);
+    transition:opacity .72s var(--ease-expo), transform .72s var(--ease-expo);
+    transition-delay:var(--d,0ms);}
+  .motion-ready .rv.rv-in{opacity:1; transform:none;}
+  .motion-ready .rv.rv-l{transform:translate3d(-16px,0,0);}
+  .motion-ready .rv.rv-l.rv-in{transform:none;}
+
+  /* ---------- hero motion ---------- */
+  .hero{position:relative; overflow:hidden;}
+  .hero > :not(.hero-bg){position:relative; z-index:1;}
+  .hero-bg{position:absolute; inset:0; z-index:0; pointer-events:none; overflow:hidden; border-radius:inherit; will-change:transform;}
+  .hero-bg svg{position:absolute; right:-6%; top:-12%; width:min(760px, 68%); height:128%; opacity:.92;}
+  .hero-bg .hb-line{stroke:#CC0000; stroke-width:1.1; fill:none; stroke-dasharray:5 9; opacity:.22; animation:hbDash 22s linear infinite;}
+  .hero-bg .hb-line.d2{animation-duration:30s; animation-direction:reverse; opacity:.16;}
+  .hero-bg .hb-node{fill:#fff; stroke:#CC0000; stroke-width:2;}
+  .hero-bg .hb-core{fill:#CC0000;}
+  .hero-bg .hb-pulse{fill:none; stroke:#CC0000; stroke-width:1.4; opacity:.35; transform-box:fill-box; transform-origin:center; animation:hbPulse 4.2s var(--ease-expo) infinite;}
+  .hero-bg .hb-pulse.p2{animation-delay:1.4s;}
+  .hero-bg .hb-pulse.p3{animation-delay:2.8s;}
+  .hero-bg .hb-ring{fill:none; stroke:#CC0000; stroke-width:1; opacity:.14; stroke-dasharray:2 7; transform-box:fill-box; transform-origin:center; animation:hbRotate 56s linear infinite;}
+  .hero-bg .hb-ring.r2{transform-origin:center; animation-duration:84s; animation-direction:reverse; opacity:.1;}
+  .hero-bg .hb-arc{fill:none; stroke:#FEDE00; stroke-width:7; stroke-linecap:round; opacity:.95; transform-box:fill-box; transform-origin:center; animation:hbRotate 34s linear infinite;}
+  .hero-bg .hb-dot{fill:#FEDE00; stroke:none;}
+  @keyframes hbDash{to{stroke-dashoffset:-280;}}
+  @keyframes hbPulse{0%{transform:scale(.55); opacity:.55;} 70%{transform:scale(2.1); opacity:0;} 100%{transform:scale(2.1); opacity:0;}}
+  @keyframes hbRotate{to{transform:rotate(360deg);}}
+
+  .hero-anim{opacity:0; transform:translate3d(0,18px,0); animation:heroUp .85s var(--ease-expo) both; animation-delay:calc(var(--i,0) * 95ms + 60ms);}
+  @keyframes heroUp{to{opacity:1; transform:none;}}
+
+  .hero-kpis{display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:8px; margin-top:20px; padding-top:18px; border-top:1px solid var(--line);}
+  .hero-kpis .hk{background:var(--bg); border-radius:14px; padding:12px 12px 11px; min-width:0; position:relative; overflow:hidden; transition:transform .3s var(--ease-expo), box-shadow .3s var(--ease-expo), background .3s ease;}
+  .hero-kpis .hk::before{content:""; position:absolute; left:0; top:0; width:100%; height:2px; background:linear-gradient(90deg,var(--bain-red),var(--bain-yellow)); transform:scaleX(0); transform-origin:0 50%; transition:transform .5s var(--ease-expo);}
+  .hero-kpis .hk:hover{transform:translateY(-3px); background:#fff; box-shadow:0 8px 22px rgba(17,17,17,.08);}
+  .hero-kpis .hk:hover::before{transform:scaleX(1);}
+  .hero-kpis .hk b{display:block; font-size:clamp(19px,1.85vw,25px); font-weight:800; letter-spacing:-.04em; line-height:1.1; color:var(--ink); font-variant-numeric:tabular-nums; white-space:nowrap;}
+  .hero-kpis .hk b .kc-sym{color:var(--bain-red);}
+  .hero-kpis .hk span{display:block; margin-top:5px; font-size:11.5px; line-height:1.35; color:var(--sub); font-weight:600;}
+
+  /* ---------- shared infographic block ---------- */
+  .ig-block{margin-top:26px; padding-top:24px; border-top:1px solid var(--line);}
+  .ig-head{margin-bottom:14px;}
+  .ig-kicker{display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:800; letter-spacing:.09em; color:var(--bain-red-deep); background:var(--blue-soft); padding:5px 10px; border-radius:7px; text-transform:uppercase;}
+  .ig-kicker::before{content:""; width:6px; height:6px; border-radius:50%; background:var(--bain-red); flex:none;}
+  .ig-title{margin:10px 0 0; font-size:clamp(19px,2vw,25px); font-weight:800; letter-spacing:-.035em; line-height:1.3;}
+  .ig-sub{margin:7px 0 0; font-size:14px; color:var(--sub); line-height:1.6; font-weight:500; max-width:860px;}
+  .ig-cap{margin:12px 0 0; font-size:12px; color:var(--mute); line-height:1.5;}
+
+  /* ---------- ① SB7 journey flow ---------- */
+  .journey{position:relative;}
+  .journey-svg-h{display:block; width:100%; height:74px; margin-bottom:-6px; overflow:visible;}
+  .journey-svg-v{display:none;}
+  .j-path{stroke:var(--bain-red); stroke-width:2.2; fill:none; vector-effect:non-scaling-stroke; stroke-dasharray:100; stroke-dashoffset:100; transition:stroke-dashoffset 1.7s var(--ease-expo) .1s;}
+  .j-path-soft{stroke:#E7C5CB; stroke-width:1.4; fill:none; vector-effect:non-scaling-stroke; stroke-dasharray:3 6;}
+  .j-dot{fill:#fff; stroke:var(--bain-red); stroke-width:2.4; vector-effect:non-scaling-stroke; transform-box:fill-box; transform-origin:center; transform:scale(0); transition:transform .55s var(--ease-expo);}
+  .j-dot.d1{transition-delay:.15s;} .j-dot.d2{transition-delay:.55s;} .j-dot.d3{transition-delay:.95s;} .j-dot.d4{transition-delay:1.35s;}
+  .j-dot-core{fill:var(--bain-red); stroke:#fff; stroke-width:2; vector-effect:non-scaling-stroke; transform-box:fill-box; transform-origin:center; transform:scale(0); transition:transform .55s var(--ease-expo);}
+  .j-dot-core.d1{transition-delay:.2s;} .j-dot-core.d2{transition-delay:.6s;} .j-dot-core.d3{transition-delay:1s;} .j-dot-core.d4{transition-delay:1.4s;}
+  .ig-in .j-path{stroke-dashoffset:0;}
+  .ig-in .j-dot, .ig-in .j-dot-core{transform:scale(1);}
+  .journey-grid{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; list-style:none; margin:0; padding:0;}
+  .journey-node{position:relative; min-width:0;}
+  .journey-node::before{content:""; position:absolute; left:50%; top:-32px; width:2px; height:32px; background:linear-gradient(180deg,var(--bain-red), #E7C5CB); transform:translateX(-50%); opacity:0; transition:opacity .4s ease .35s;}
+  .ig-in .journey-node::before{opacity:1;}
+  .journey-node:nth-child(2)::before{transition-delay:.75s;} .journey-node:nth-child(3)::before{transition-delay:1.15s;} .journey-node:nth-child(4)::before{transition-delay:1.55s;}
+  .jn-link{display:flex; flex-direction:column; height:100%; text-decoration:none; background:var(--bg); border:1px solid transparent; border-radius:18px; padding:16px 16px 14px; transition:transform .35s var(--ease-expo), box-shadow .35s var(--ease-expo), border-color .25s ease, background .25s ease;}
+  .jn-link:hover, .jn-link:focus-visible{transform:translateY(-4px); background:#fff; border-color:var(--bain-red); box-shadow:0 12px 28px rgba(204,0,0,.12); outline:none;}
+  .jn-link:focus-visible{box-shadow:0 0 0 3px var(--bain-yellow), 0 12px 28px rgba(204,0,0,.12);}
+  .jn-step{font-size:10.5px; font-weight:800; letter-spacing:.08em; color:var(--bain-red);}
+  .jn-title{margin-top:6px; font-size:19px; font-weight:800; letter-spacing:-.03em; line-height:1.25;}
+  .jn-link p{margin:6px 0 0; font-size:13px; color:var(--sub); line-height:1.55; flex:1;}
+  .jn-go{margin-top:10px; font-size:11.5px; font-weight:800; color:var(--bain-red-deep); display:inline-flex; align-items:center; gap:4px;}
+  .jn-link:hover .jn-go{text-decoration:underline;}
+  .jn-dot{display:none;}
+  .journey-node{opacity:0; transform:translate3d(0,18px,0); transition:opacity .65s var(--ease-expo), transform .65s var(--ease-expo);}
+  .journey-node:nth-child(1){transition-delay:.15s;} .journey-node:nth-child(2){transition-delay:.55s;} .journey-node:nth-child(3){transition-delay:.95s;} .journey-node:nth-child(4){transition-delay:1.35s;}
+  .ig-in .journey-node{opacity:1; transform:none;}
+
+  /* ---------- ⑦ collaboration loop ---------- */
+  .loop-wrap{display:grid; grid-template-columns:minmax(0, 420px) minmax(0, 1fr); gap:24px; align-items:center; margin-top:18px; background:var(--bg); border-radius:22px; padding:20px 22px;}
+  .loop-svg-box{position:relative; max-width:420px; width:100%; margin:0 auto;}
+  .loop-svg{display:block; width:100%; height:auto; overflow:visible;}
+  .loop-ring{fill:none; stroke:var(--bain-line); stroke-width:1.6; stroke-dasharray:2 9; transform-box:fill-box; transform-origin:center; animation:loopSpin 46s linear infinite;}
+  @keyframes loopSpin{to{transform:rotate(360deg);}}
+  .loop-halo{fill:none; stroke:var(--bain-red); stroke-width:1.4; opacity:.3; transform-box:fill-box; transform-origin:center; animation:loopHalo 3.6s var(--ease-expo) infinite;}
+  @keyframes loopHalo{0%{transform:scale(.82); opacity:.42;} 75%{transform:scale(1.22); opacity:0;} 100%{transform:scale(1.22); opacity:0;}}
+  .loop-seg{fill:none; stroke:var(--bain-red); stroke-width:2.6; stroke-linecap:round; stroke-dasharray:100; stroke-dashoffset:100; transition:stroke-dashoffset 1.05s var(--ease-expo); transition-delay:var(--d,0ms);}
+  .ig-in .loop-seg{stroke-dashoffset:0;}
+  .loop-node{transform-box:fill-box; transform-origin:center; opacity:0; transform:scale(.5); transition:opacity .5s var(--ease-expo), transform .6s var(--ease-expo); transition-delay:var(--d,0ms);}
+  .ig-in .loop-node{opacity:1; transform:scale(1);}
+  .loop-node circle{fill:var(--bain-red);}
+  .loop-node text{fill:#fff; font-weight:800; font-size:17px; font-family:inherit;}
+  .loop-center-title{fill:var(--ink); font-weight:800; font-size:17px; letter-spacing:-.03em; font-family:inherit;}
+  .loop-center-sub{fill:var(--bain-red-deep); font-weight:800; font-size:11.5px; font-family:inherit;}
+  .loop-center-small{fill:var(--mute); font-weight:700; font-size:9.5px; letter-spacing:.12em; font-family:inherit;}
+  .loop-steps{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:8px;}
+  .loop-steps li{display:grid; grid-template-columns:28px minmax(0,1fr); gap:10px; align-items:start; background:#fff; border-radius:14px; padding:10px 13px; border:1px solid transparent; transition:border-color .25s ease, transform .3s var(--ease-expo), box-shadow .3s var(--ease-expo);}
+  .loop-steps li:hover{border-color:var(--bain-red); transform:translateX(3px); box-shadow:0 8px 18px rgba(204,0,0,.08);}
+  .ls-num{display:inline-flex; align-items:center; justify-content:center; width:26px; height:26px; border-radius:50%; background:var(--bain-red); color:#fff; font-size:12.5px; font-weight:800;}
+  .loop-steps b{display:block; font-size:14px; font-weight:800; letter-spacing:-.02em;}
+  .loop-steps p{margin:2px 0 0; font-size:12.5px; color:var(--sub); line-height:1.5;}
+  .loop-proof{display:flex; flex-wrap:wrap; gap:6px; list-style:none; margin:10px 0 0; padding:0;}
+  .loop-proof li{font-size:11.5px; font-weight:800; color:var(--bain-red-deep); background:#fff; border:1px solid #F0D2D6; border-radius:999px; padding:5px 10px; line-height:1.3;}
+  .loop-proof-label{font-size:11.5px; font-weight:800; color:var(--mute); margin:12px 0 0; letter-spacing:.02em;}
+
+  /* ---------- ⑥ ecosystem hub ---------- */
+  .eco-stage{position:relative; display:grid; grid-template-columns:210px minmax(0,1fr); gap:22px; align-items:center; padding:18px 18px; background:var(--bg); border-radius:22px;}
+  .eco-lines{position:absolute; inset:0; width:100%; height:100%; z-index:0; pointer-events:none; overflow:visible;}
+  .eco-lines path{fill:none; stroke:var(--bain-red); stroke-width:1.3; opacity:.34; stroke-dasharray:100; stroke-dashoffset:100; transition:stroke-dashoffset .95s var(--ease-expo); transition-delay:var(--d,0ms);}
+  .ig-in .eco-lines path{stroke-dashoffset:0;}
+  .eco-core{position:relative; z-index:1; justify-self:center; align-self:center; width:172px; height:172px; border-radius:50%; background:var(--ink); color:#fff; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:14px; box-shadow:0 14px 34px rgba(17,17,17,.22);}
+  .eco-core::before, .eco-core::after{content:""; position:absolute; inset:-10px; border-radius:50%; border:1.5px solid var(--bain-red); opacity:.35; animation:ecoHalo 3.8s var(--ease-expo) infinite; pointer-events:none;}
+  .eco-core::after{animation-delay:1.9s;}
+  @keyframes ecoHalo{0%{transform:scale(.94); opacity:.45;} 80%{transform:scale(1.16); opacity:0;} 100%{transform:scale(1.16); opacity:0;}}
+  .eco-core-tag{font-size:9.5px; font-weight:800; letter-spacing:.16em; color:var(--bain-yellow);}
+  .eco-core b{font-size:24px; font-weight:800; letter-spacing:-.04em; margin-top:4px; line-height:1.1;}
+  .eco-core span{font-size:11.5px; font-weight:700; color:#E0E0E0; margin-top:5px; line-height:1.4;}
+  .eco-core em{font-size:10.5px; font-style:normal; font-weight:800; color:var(--ink); background:var(--bain-yellow); border-radius:999px; padding:3px 8px; margin-top:8px;}
+  .eco-nodes{position:relative; z-index:1; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; list-style:none; margin:0; padding:0;}
+  .eco-nodes li{min-width:0; opacity:0; transform:translate3d(0,12px,0); transition:opacity .55s var(--ease-expo), transform .55s var(--ease-expo); transition-delay:var(--d,0ms);}
+  .ig-in .eco-nodes li{opacity:1; transform:none;}
+  .eco-node{position:relative; display:block; width:100%; text-align:left; border:1px solid transparent; background:#fff; border-radius:13px; padding:10px 26px 10px 12px; cursor:pointer; font-family:inherit; color:inherit; transition:transform .3s var(--ease-expo), box-shadow .3s var(--ease-expo), border-color .25s ease;}
+  .eco-node b{display:block; font-size:13px; font-weight:800; letter-spacing:-.02em; line-height:1.32; color:var(--ink); transition:color .2s ease;}
+  .eco-node em{display:block; font-style:normal; font-size:11px; font-weight:600; color:var(--sub); margin-top:3px; line-height:1.4;}
+  .eco-node:hover, .eco-node:focus-visible{transform:translateY(-2px); border-color:var(--bain-red); box-shadow:0 10px 22px rgba(204,0,0,.14); outline:none;}
+  .eco-node:focus-visible{box-shadow:0 0 0 3px var(--bain-yellow), 0 10px 22px rgba(204,0,0,.14);}
+  .eco-node:hover b{color:var(--bain-red-deep);}
+  .eco-pulse{position:absolute; right:10px; top:10px; width:7px; height:7px; border-radius:50%; background:var(--bain-red);}
+  .eco-pulse::after{content:""; position:absolute; inset:-4px; border-radius:50%; border:1.5px solid var(--bain-red); opacity:.5; animation:ecoPulse 2.8s var(--ease-expo) infinite; animation-delay:var(--pd,0ms);}
+  @keyframes ecoPulse{0%{transform:scale(.6); opacity:.6;} 75%{transform:scale(1.9); opacity:0;} 100%{transform:scale(1.9); opacity:0;}}
+  .eco-node[data-cat="vc"] .eco-pulse{background:var(--bain-wine);}
+  .eco-node[data-cat="vc"] .eco-pulse::after{border-color:var(--bain-wine);}
+  .eco-legend{display:flex; flex-wrap:wrap; gap:14px; margin:12px 0 0; font-size:11.5px; color:var(--sub); font-weight:700;}
+  .eco-legend span{display:inline-flex; align-items:center; gap:6px;}
+  .eco-legend i{width:8px; height:8px; border-radius:50%; background:var(--bain-red); display:inline-block;}
+  .eco-legend i.vc{background:var(--bain-wine);}
+
+  /* ---------- ④ track architecture ---------- */
+  .trk-list{display:flex; flex-direction:column; gap:10px; margin-top:16px;}
+  .trk{background:var(--bg); border:1px solid transparent; border-radius:20px; padding:16px 18px; transition:transform .35s var(--ease-expo), border-color .25s ease, box-shadow .35s var(--ease-expo), background .25s ease;}
+  .trk:hover, .trk:focus-within{transform:translateY(-3px); background:#fff; border-color:var(--bain-red); box-shadow:0 14px 32px rgba(204,0,0,.10);}
+  .trk-head{display:flex; align-items:center; gap:12px; flex-wrap:wrap;}
+  .trk-num{display:inline-flex; align-items:center; justify-content:center; min-width:52px; height:30px; padding:0 9px; border-radius:9px; background:var(--bain-red); color:#fff; font-size:12.5px; font-weight:800; letter-spacing:.06em; transition:background .25s ease, color .25s ease, transform .3s var(--ease-expo);}
+  .trk:hover .trk-num{background:var(--bain-yellow); color:var(--ink); transform:scale(1.04);}
+  .trk-head b{font-size:16.5px; font-weight:800; letter-spacing:-.03em; line-height:1.3;}
+  .trk-meta{font-size:12px; color:var(--mute); font-weight:700; margin-left:auto;}
+  .trk-stages{display:grid; grid-template-columns:minmax(0,1fr) 22px minmax(0,1fr) 22px minmax(0,1fr) 22px minmax(0,1fr); align-items:stretch; list-style:none; margin:12px 0 0; padding:0;}
+  .trk-stage{background:#fff; border:1px solid var(--line); border-radius:13px; padding:11px 12px 12px; min-width:0; transition:border-color .25s ease, box-shadow .3s ease, transform .3s var(--ease-expo);}
+  .trk:hover .trk-stage{border-color:#E7C5CB;}
+  .trk-stage .ts-k{display:inline-block; font-size:10.5px; font-weight:800; letter-spacing:.04em; color:var(--bain-red-deep); background:var(--blue-soft); padding:3px 7px; border-radius:6px;}
+  .trk-stage b{display:block; font-size:13px; font-weight:800; letter-spacing:-.02em; line-height:1.35; margin-top:6px;}
+  .trk-stage p{margin:4px 0 0; font-size:11.5px; color:var(--sub); line-height:1.5;}
+  .trk-arrow{display:flex; align-items:center; justify-content:center; min-width:0;}
+  .trk-arrow svg{width:22px; height:12px; overflow:visible;}
+  .trk-draw{stroke:var(--bain-red); stroke-width:1.8; fill:none; stroke-linecap:round; stroke-dasharray:100; stroke-dashoffset:100; transition:stroke-dashoffset .7s var(--ease-expo);}
+  .trk-head-a{stroke:var(--bain-red); stroke-width:1.8; fill:none; stroke-linecap:round; stroke-linejoin:round; opacity:0; transition:opacity .3s ease .45s;}
+  .ig-in .trk-draw{stroke-dashoffset:0;}
+  .ig-in .trk-head-a{opacity:1;}
+  .trk-arrow:nth-child(2) .trk-draw{transition-delay:.05s;} .trk-arrow:nth-child(4) .trk-draw{transition-delay:.15s;} .trk-arrow:nth-child(6) .trk-draw{transition-delay:.25s;}
+  .trk:hover .trk-draw{stroke-dashoffset:0;}
+
+  /* ---------- ② capability matrix + verified hours bars ---------- */
+  .capm{margin-top:14px; border:1px solid var(--line); border-radius:20px; overflow:hidden; background:#fff;}
+  .capm-row{display:grid; grid-template-columns:190px minmax(0,1.25fr) minmax(0,1.4fr) 128px; gap:12px; align-items:start; padding:14px 16px; border-top:1px solid var(--line); transition:background .25s ease;}
+  .capm-row:first-child{border-top:0;}
+  .capm-headrow{background:var(--bg); padding:10px 16px; border-top:0;}
+  .capm-h{font-size:11px; font-weight:800; letter-spacing:.05em; color:var(--mute);}
+  .capm-body-row{position:relative;}
+  .capm-body-row::before{content:""; position:absolute; left:0; top:0; bottom:0; width:3px; background:linear-gradient(180deg,var(--bain-red),var(--bain-yellow)); transform:scaleY(0); transform-origin:50% 0; transition:transform .55s var(--ease-expo); transition-delay:calc(var(--d,0ms) + 120ms);}
+  .capm-body-row:hover{background:#FFFBF0;}
+  .capm-body-row:hover::before{transform:scaleY(1);}
+  .ig-in .capm-body-row::before{transform:scaleY(1);}
+  .capm-axis{display:flex; flex-wrap:wrap; align-items:center; gap:6px; min-width:0;}
+  .capm-axis b{font-size:14px; font-weight:800; letter-spacing:-.025em; line-height:1.35;}
+  .capm-tr{font-size:10px; font-weight:800; letter-spacing:.05em; color:#fff; background:var(--bain-red); border-radius:6px; padding:2px 6px;}
+  .capm-cell{font-size:12.5px; color:var(--sub); line-height:1.55; min-width:0;}
+  .capm-cell b{color:var(--ink); font-weight:800;}
+  .capm-metric{background:var(--bg); border-radius:12px; padding:8px 10px; text-align:center;}
+  .capm-metric b{display:block; font-size:17px; font-weight:800; letter-spacing:-.035em; color:var(--bain-red); line-height:1.15; font-variant-numeric:tabular-nums;}
+  .capm-metric span{display:block; margin-top:3px; font-size:10.5px; color:var(--sub); font-weight:700; line-height:1.35;}
+  .capm-chart{margin-top:16px; background:var(--bg); border-radius:18px; padding:16px 18px 14px;}
+  .capm-chart h4{margin:0; font-size:14px; font-weight:800; letter-spacing:-.02em;}
+  .capm-chart h4 span{font-weight:600; color:var(--mute); font-size:12px; margin-left:6px;}
+  .bar-list{list-style:none; margin:12px 0 0; padding:0; display:flex; flex-direction:column; gap:10px;}
+  .bar-label{display:flex; align-items:baseline; gap:8px; font-size:12.5px; margin-bottom:4px;}
+  .bar-label b{font-weight:800; color:var(--ink); letter-spacing:-.015em;}
+  .bar-label span{color:var(--mute); font-weight:600; font-size:11.5px;}
+  .bar-label em{margin-left:auto; font-style:normal; font-weight:800; color:var(--bain-red-deep); font-size:13.5px; font-variant-numeric:tabular-nums; white-space:nowrap;}
+  .bar-track{height:10px; background:#fff; border-radius:999px; overflow:hidden; border:1px solid var(--line);}
+  .bar-fill{display:block; height:100%; width:var(--w,0%); border-radius:999px; background:linear-gradient(90deg, var(--bain-red), var(--bain-crimson)); transform-origin:0 50%; transform:scaleX(0); transition:transform 1s var(--ease-expo); transition-delay:var(--d,0ms);}
+  .bar-fill.gold{background:linear-gradient(90deg, var(--bain-red-deep), var(--bain-yellow));}
+  .ig-in .bar-fill{transform:scaleX(1);}
+
+  /* ---------- ③ career timeline rail ---------- */
+  .tl{position:relative; padding-left:46px; margin-top:16px;}
+  .tl-rail{position:absolute; left:7px; top:4px; width:24px; height:calc(100% - 8px); overflow:visible;}
+  .tl-rail-base{stroke:var(--bain-line); stroke-width:2; fill:none; vector-effect:non-scaling-stroke; stroke-dasharray:2 5;}
+  .tl-path{stroke:var(--bain-red); stroke-width:2.6; fill:none; vector-effect:non-scaling-stroke; stroke-linecap:round; stroke-dasharray:100; stroke-dashoffset:100;}
+  .tl-list{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:14px;}
+  .tl-item{position:relative; background:var(--bg); border:1px solid transparent; border-radius:18px; padding:14px 16px 15px; transition:transform .35s var(--ease-expo), border-color .25s ease, box-shadow .35s var(--ease-expo), background .25s ease;}
+  .tl-item:hover{transform:translateX(4px); background:#fff; border-color:var(--bain-red); box-shadow:0 12px 26px rgba(204,0,0,.09);}
+  .tl-item::before{content:""; position:absolute; left:-40px; top:22px; width:12px; height:12px; border-radius:50%; background:#fff; border:2.5px solid var(--bain-line); transition:transform .45s var(--ease-expo), border-color .35s ease, background .35s ease;}
+  .tl-item.tl-in::before{transform:scale(1.2); border-color:var(--bain-red); background:var(--bain-red); box-shadow:0 0 0 5px rgba(204,0,0,.12);}
+  .tl-head{display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px;}
+  .tl-year{display:inline-block; font-size:12px; font-weight:800; letter-spacing:.04em; color:#fff; background:var(--ink); border-radius:8px; padding:4px 9px; font-variant-numeric:tabular-nums;}
+  .tl-item.tl-in .tl-year{background:var(--bain-red);}
+  .tl-tag{font-size:11.5px; font-weight:800; color:var(--bain-red-deep);}
+  .tl-card b{display:block; font-size:14.5px; font-weight:800; letter-spacing:-.02em; line-height:1.4;}
+  .tl-card ul{list-style:none; margin:5px 0 0; padding:0;}
+  .tl-card li{position:relative; padding-left:12px; font-size:12.5px; color:var(--sub); line-height:1.58;}
+  .tl-card li + li{margin-top:3px;}
+  .tl-card li::before{content:""; position:absolute; left:0; top:8px; width:4px; height:4px; border-radius:50%; background:var(--bain-red);}
+
+  /* ---------- ⑤ audience pyramid ---------- */
+  .pyr-layout{display:grid; grid-template-columns:minmax(0, 340px) minmax(0, 1fr); gap:24px; align-items:center; margin-top:16px;}
+  .pyr-svg{display:block; width:100%; max-width:340px; height:auto; margin:0 auto; overflow:visible;}
+  .pyr-outline{fill:none; stroke:var(--bain-red); stroke-width:2; stroke-dasharray:100; stroke-dashoffset:100; transition:stroke-dashoffset 1.6s var(--ease-expo);}
+  .ig-in .pyr-outline{stroke-dashoffset:0;}
+  .pyr-band{opacity:0; transform:translate3d(0,12px,0); transition:opacity .55s var(--ease-expo), transform .55s var(--ease-expo); transition-delay:var(--d,0ms);}
+  .ig-in .pyr-band{opacity:1; transform:none;}
+  .pyr-band text{font-family:inherit; font-weight:800; letter-spacing:-.02em;}
+  .pyr-list{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:8px;}
+  .pyr-item{background:var(--bg); border:1px solid transparent; border-radius:16px; padding:12px 14px; transition:transform .3s var(--ease-expo), border-color .25s ease, background .25s ease;}
+  .pyr-item:hover{transform:translateX(4px); background:#fff; border-color:var(--bain-red);}
+  .pyr-lv{display:inline-block; font-size:10.5px; font-weight:800; letter-spacing:.07em; color:var(--bain-red); margin-right:6px;}
+  .pyr-item b{font-size:14.5px; font-weight:800; letter-spacing:-.02em;}
+  .pyr-item p{margin:4px 0 0; font-size:12.5px; color:var(--sub); line-height:1.55;}
+
+  /* ---------- micro interactions ---------- */
+  .btn svg{transition:transform .3s var(--ease-expo);}
+  .btn-primary:hover svg, .btn-mail:hover svg{transform:translateX(3px);}
+  .prob, .step, .cap, .ev, .quote{transition:transform .35s var(--ease-expo), box-shadow .35s var(--ease-expo);}
+  .prob:hover, .step:hover, .cap:hover{transform:translateY(-3px); box-shadow:0 12px 28px rgba(17,17,17,.07);}
+  .ev:hover{box-shadow:0 14px 34px rgba(17,17,17,.08);}
+  .trust-item{transition:transform .25s var(--ease-expo), box-shadow .25s ease;}
+  .trust-item:hover{transform:translateY(-2px);}
+  .pills li{transition:transform .25s var(--ease-expo);}
+  .pills li:hover{transform:translateY(-2px);}
+  .org.clickable{transition:background .15s ease, box-shadow .3s var(--ease-expo), transform .3s var(--ease-expo);}
+  .org.clickable:hover{box-shadow:0 8px 20px rgba(204,0,0,.10); transform:translateY(-2px);}
+
+  /* ---------- responsive: infographics & motion ---------- */
+  @media (max-width:1080px){
+    .hero-kpis{grid-template-columns:repeat(3,minmax(0,1fr));}
+    .capm-row{grid-template-columns:160px minmax(0,1.15fr) minmax(0,1.25fr) 108px; gap:10px; padding:12px 12px;}
+    .eco-nodes{grid-template-columns:repeat(3,minmax(0,1fr));}
+  }
+  @media (max-width:900px){
+    .loop-wrap{grid-template-columns:1fr;}
+    .loop-svg-box{max-width:360px;}
+    .pyr-layout{grid-template-columns:1fr;}
+    .pyr-svg{max-width:300px;}
+    .eco-stage{grid-template-columns:1fr; gap:14px;}
+    .eco-core{width:146px; height:146px;}
+    .eco-nodes{grid-template-columns:repeat(2,minmax(0,1fr));}
+    .capm-headrow{display:none;}
+    .capm-row{grid-template-columns:1fr 1fr;}
+    .capm-axis{grid-column:1 / -1;}
+    .capm-cell::before{content:attr(data-label); display:block; font-size:10.5px; font-weight:800; color:var(--mute); letter-spacing:.03em; margin-bottom:3px;}
+    .capm-metric{grid-column:1 / -1; display:flex; align-items:baseline; justify-content:center; gap:8px; text-align:left;}
+    .capm-metric b{display:inline;}
+    .capm-metric span{display:inline; margin-top:0;}
+  }
+  @media (max-width:760px){
+    .hero-bg svg{width:118%; right:-34%; top:-4%; height:100%; opacity:.5;}
+    .hero-kpis{grid-template-columns:repeat(2,minmax(0,1fr));}
+    .journey-svg-h{display:none;}
+    .journey-svg-v{display:block; position:absolute; left:0; top:8px; width:24px; height:calc(100% - 16px); overflow:visible;}
+    .journey-grid{grid-template-columns:1fr; gap:12px; padding-left:40px;}
+    .journey-node::before{display:none;}
+    .journey-node{opacity:0; transform:translate3d(10px,0,0);}
+    .jn-dot{display:block; position:absolute; left:-40px; top:20px; width:14px; height:14px; border-radius:50%; background:#fff; border:2.5px solid var(--bain-red); transform:scale(0); transition:transform .5s var(--ease-expo); transition-delay:inherit;}
+    .ig-in .jn-dot{transform:scale(1);}
+    .trk-stages{grid-template-columns:1fr;}
+    .trk-arrow{width:100%; height:20px; transform:rotate(90deg);}
+    .trk-arrow svg{width:20px; height:11px;}
+    .trk-meta{margin-left:0; flex-basis:100%;}
+    .tl{padding-left:34px;}
+    .tl-rail{left:1px;}
+    .tl-item::before{left:-31px; top:20px;}
+    .eco-nodes{grid-template-columns:repeat(2,minmax(0,1fr));}
+    .capm-row{grid-template-columns:1fr; gap:8px;}
+    .capm-metric{grid-column:auto; justify-content:flex-start;}
+    .loop-wrap{padding:16px 14px;}
+    .bar-label{flex-wrap:wrap;}
+  }
+  @media (max-width:420px){
+    .eco-nodes{grid-template-columns:1fr;}
+    .hero-kpis{grid-template-columns:repeat(2,minmax(0,1fr));}
+  }
+
+  /* ---------- student outcomes archive (CJ AX Native 1기) ---------- */
+  .stu-featured{list-style:none; margin:14px 0 0; padding:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px;}
+  .stu-feat{min-width:0; opacity:0; transform:translate3d(0,16px,0); transition:opacity .6s var(--ease-expo) var(--d,0ms), transform .6s var(--ease-expo) var(--d,0ms);}
+  .ig-in .stu-feat{opacity:1; transform:none;}
+  .stu-card{height:100%; background:var(--bg); border:1px solid transparent; border-radius:18px; padding:15px 15px 13px; display:flex; flex-direction:column; min-width:0; transition:transform .3s var(--ease-expo), border-color .25s ease, box-shadow .3s var(--ease-expo), background .25s ease;}
+  .stu-card:hover{transform:translateY(-3px); border-color:var(--bain-red); background:#fff; box-shadow:0 12px 28px rgba(204,0,0,.10);}
+  .stu-top{display:flex; align-items:center; gap:6px; flex-wrap:wrap;}
+  .stu-who{font-size:12.5px; font-weight:800; color:#fff; background:var(--bain-red); border-radius:7px; padding:3px 8px; line-height:1.3;}
+  .stu-sub{font-size:11.5px; font-weight:700; color:var(--mute);}
+  .stu-title{margin:9px 0 0; font-size:16px; font-weight:800; letter-spacing:-.03em; line-height:1.32;}
+  .stu-desc{margin:6px 0 10px; font-size:12.5px; color:var(--sub); line-height:1.56; flex:1;}
+  .stu-links{display:flex; flex-wrap:wrap; gap:6px;}
+  .stu-links a{display:inline-flex; align-items:center; gap:4px; font-size:11.5px; font-weight:800; color:var(--bain-red-deep); background:#fff; border:1px solid #F0D2D6; border-radius:999px; padding:5px 10px; text-decoration:none; line-height:1.3; max-width:100%; transition:background .2s ease, color .2s ease, border-color .2s ease, transform .25s var(--ease-expo);}
+  .stu-links a:hover{background:var(--bain-red); color:#fff; border-color:var(--bain-red); transform:translateY(-1px);}
+  .stu-links a:focus-visible{outline:2px solid var(--bain-yellow); outline-offset:2px;}
+  .stu-h{margin:20px 0 0; font-size:14px; font-weight:800; letter-spacing:-.02em;}
+  .stu-team-list{list-style:none; margin:10px 0 0; padding:0; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:8px;}
+  .stu-team-item{background:var(--bg); border-radius:14px; padding:11px 12px; min-width:0;}
+  .stu-team-item b{display:block; font-size:13px; font-weight:800; letter-spacing:-.02em; line-height:1.35;}
+  .stu-team-item span{display:block; font-size:11px; color:var(--sub); margin:2px 0 7px; line-height:1.45;}
+  .stu-archive{margin-top:20px; border:1px solid var(--line); border-radius:18px; background:#fff; overflow:hidden;}
+  .stu-archive summary{list-style:none; cursor:pointer; display:flex; align-items:center; gap:8px; flex-wrap:wrap; padding:15px 18px; font-size:14px; font-weight:800; letter-spacing:-.02em;}
+  .stu-archive summary::-webkit-details-marker{display:none;}
+  .stu-archive summary:hover{background:var(--bg);}
+  .stu-arch-badge{font-size:10.5px; font-weight:800; letter-spacing:.05em; color:var(--bain-red); background:var(--blue-soft); border-radius:6px; padding:4px 8px;}
+  .stu-arch-sub{font-size:12px; color:var(--mute); font-weight:600;}
+  .stu-archive summary .chev{margin-left:auto; color:var(--mute); transition:transform .2s ease;}
+  .stu-archive[open] summary .chev{transform:rotate(180deg);}
+  .stu-arch-body{padding:4px 18px 18px; border-top:1px solid var(--line);}
+  .stu-member-list{list-style:none; margin:0; padding:14px 0 0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px;}
+  .stu-member{background:var(--bg); border-radius:14px; padding:11px 12px; min-width:0;}
+  .stu-m-head{display:flex; align-items:center; gap:6px; flex-wrap:wrap;}
+  .stu-m-head b{font-size:13.5px; font-weight:800;}
+  .stu-handle{font-size:11px; color:var(--mute); font-weight:700; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; overflow-wrap:anywhere;}
+  .stu-team-tag{font-size:10px; font-weight:800; color:var(--bain-red-deep); background:#fff; border:1px solid #F0D2D6; border-radius:5px; padding:2px 5px; line-height:1.3;}
+  .stu-member .stu-links{margin-top:7px;}
+
+  /* student archive responsive (must follow base rules) */
+  @media (max-width:980px){
+    .stu-featured{grid-template-columns:repeat(2,minmax(0,1fr));}
+    .stu-team-list{grid-template-columns:repeat(2,minmax(0,1fr));}
+  }
+  @media (max-width:760px){
+    .stu-featured{grid-template-columns:1fr;}
+    .stu-member-list{grid-template-columns:1fr;}
+    .stu-team-list{grid-template-columns:1fr;}
+  }
+
+  /* ---------- prefers-reduced-motion: reduce ---------- */
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *, *::before, *::after{animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important; transition-delay:0ms !important;}
+    .motion-ready .rv{opacity:1 !important; transform:none !important;}
+    .hl{background-size:100% 100% !important;}
+    .hero-anim{opacity:1 !important; transform:none !important; animation:none !important;}
+    .hero-bg{transform:none !important;}
+    .hero-bg .hb-pulse, .hero-bg .hb-ring, .hero-bg .hb-arc{animation:none !important;}
+    .hero-bg .hb-line{animation:none !important; stroke-dashoffset:0 !important;}
+    .journey-node{opacity:1 !important; transform:none !important;}
+    .journey .j-path{stroke-dashoffset:0 !important;}
+    .journey .j-dot, .journey .j-dot-core, .journey .jn-dot{transform:scale(1) !important;}
+    .journey-node::before{opacity:1 !important;}
+    .loop-seg{stroke-dashoffset:0 !important;}
+    .loop-node{opacity:1 !important; transform:none !important;}
+    .loop-ring, .loop-halo{animation:none !important;}
+    .eco-lines path{stroke-dashoffset:0 !important;}
+    .eco-core::before, .eco-core::after, .eco-pulse::after{animation:none !important; opacity:.25 !important;}
+    .eco-nodes li{opacity:1 !important; transform:none !important;}
+    .ig-in .trk-draw, .trk-draw{stroke-dashoffset:0 !important;}
+    .trk-head-a{opacity:1 !important;}
+    .bar-fill{transform:scaleX(1) !important;}
+    .capm-body-row::before{transform:scaleY(1) !important;}
+    .tl-path{stroke-dashoffset:0 !important;}
+    .tl-item::before{transform:scale(1.2); border-color:var(--bain-red); background:var(--bain-red);}
+    .pyr-outline{stroke-dashoffset:0 !important;}
+    .pyr-band{opacity:1 !important; transform:none !important;}
+    .stu-feat{opacity:1 !important; transform:none !important;}
+  }
+
 </style>
 </head>
 <body>
+
+<div class="scroll-progress" aria-hidden="true"><span id="scrollProgressBar"></span></div>
 
 <header class="topbar">
   <div class="topbar-inner">
@@ -332,13 +757,45 @@
 
   <!-- HERO (SB7: 주인공 = 교육 담당자·PM) -->
   <section class="card hero" aria-labelledby="hero-title">
-    <span class="eyebrow"><span class="dot"></span>교육 담당자·PM을 위한 실전 강사 제안 · 2026. 12</span>
-    <h1 class="hero-h1" id="hero-title">
+    <div class="hero-bg" aria-hidden="true">
+      <svg viewBox="0 0 700 540" preserveAspectRatio="xMidYMid slice" role="presentation" focusable="false">
+        <g transform="translate(430 270)">
+          <circle class="hb-ring" r="240"/>
+          <circle class="hb-ring r2" r="184"/>
+          <path class="hb-arc" d="M 0 -184 A 184 184 0 0 1 130.1 -130.1"/>
+        </g>
+        <g>
+          <path class="hb-line" d="M430 270 L289 152 M430 270 L462 89 M430 270 L603 207 M430 270 L571 388 M430 270 L398 451"/>
+          <path class="hb-line d2" d="M289 152 L205 188 M289 152 L348 45 M462 89 L348 45 M462 89 L550 62 M603 207 L550 62 M603 207 L656 352 M571 388 L656 352 M571 388 L512 496 M398 451 L512 496 M398 451 L310 478 M205 188 L310 478 M348 45 L550 62 M656 352 L512 496"/>
+        </g>
+        <circle class="hb-pulse" cx="430" cy="270" r="38"/>
+        <circle class="hb-pulse p2" cx="603" cy="207" r="25"/>
+        <circle class="hb-pulse p3" cx="398" cy="451" r="25"/>
+        <circle class="hb-pulse p2" cx="205" cy="188" r="19"/>
+        <circle class="hb-core" cx="430" cy="270" r="15"/>
+        <circle class="hb-node" cx="289" cy="152" r="10"/>
+        <circle class="hb-node" cx="462" cy="89" r="10"/>
+        <circle class="hb-node" cx="603" cy="207" r="10"/>
+        <circle class="hb-node" cx="571" cy="388" r="10"/>
+        <circle class="hb-node" cx="398" cy="451" r="10"/>
+        <circle class="hb-node" cx="205" cy="188" r="7"/>
+        <circle class="hb-node" cx="348" cy="45" r="7"/>
+        <circle class="hb-node" cx="550" cy="62" r="7"/>
+        <circle class="hb-node" cx="656" cy="352" r="7"/>
+        <circle class="hb-node" cx="512" cy="496" r="7"/>
+        <circle class="hb-node" cx="310" cy="478" r="7"/>
+        <circle class="hb-dot" cx="430" cy="270" r="5"/>
+        <circle class="hb-dot" cx="603" cy="207" r="3.4"/>
+        <circle class="hb-dot" cx="398" cy="451" r="3.4"/>
+      </svg>
+    </div>
+    <span class="eyebrow hero-anim" style="--i:0"><span class="dot"></span>교육 담당자·PM을 위한 실전 강사 제안 · 2026. 12</span>
+    <h1 class="hero-h1 hero-anim" id="hero-title" style="--i:1">
       <span class="h1-anchor">글로벌 투자사 모건스탠리 PE 포트폴리오 자문 · IGM세계경영연구원 2회 초청 · 서울대 창업지원센터 · CJ 주강사 · 3M · LG유플러스</span>
-      <span class="h1-main">강사 한 명 잘못 골랐다가<br>내가 자료 다 고치는 악몽, 겪어 보셨죠?</span>
+      <span class="h1-main">강사 한 명 잘못 골랐다가<br><span class="hl">내가 자료 다 고치는 악몽</span>, 겪어 보셨죠?</span>
     </h1>
-    <p class="hero-lead">이론만 떠드는 강사는 됐습니다. <b>실제 매출과 전환을 끌어올리는 퍼포먼스 마케팅·ROAS 개선·광고 효율 최적화 컨설팅</b>을 해 온 사람이, 첫날부터 수강생 손에 결과물이 남게 가르칩니다. 15분이면 이 과정에 맞는 강사인지 확인해 드립니다.</p>
-    <div class="actions">
+    <p class="hero-lead hero-anim" style="--i:2">이론만 떠드는 강사는 됐습니다. <b>실제 매출과 전환을 끌어올리는 퍼포먼스 마케팅·ROAS 개선·광고 효율 최적화 컨설팅</b>을 해 온 사람이, <span class="hl">첫날부터 수강생 손에 결과물이 남게</span> 가르칩니다. 15분이면 이 과정에 맞는 강사인지 확인해 드립니다.</p>
+    <div class="actions hero-anim" style="--i:3">
       <a class="btn btn-primary" href="#contact">15분 핏 체크 콜 요청
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </a>
@@ -348,7 +805,7 @@
       </a>
     </div>
 
-    <div class="trust-row" role="list" aria-label="권위 배지">
+    <div class="trust-row hero-anim" role="list" aria-label="권위 배지" style="--i:4">
       <span class="trust-label">권위 배지</span>
       <span class="trust-item lead" role="listitem">글로벌 투자사 모건스탠리 PE 포트폴리오 자문</span>
       <span class="trust-item" role="listitem">IGM세계경영연구원 2회 초청(Scale up CEO Club · 선진 Young MBA)</span>
@@ -358,6 +815,80 @@
       <span class="trust-item" role="listitem">LG유플러스 3개 사업단 워크숍</span>
       <span class="trust-item" role="listitem">고용24 NCS 확인강사 020103 승인·정보공개 ON</span>
       <span class="trust-item" role="listitem">OpenAI·카카오벤처스 후원 해커톤 1등 방법론 적용</span>
+    </div>
+
+    <div class="hero-kpis hero-anim" style="--i:5" role="list" aria-label="실측 핵심 지표">
+      <div class="hk" role="listitem"><b class="kpi-count" data-count="15" data-suffix="년+">15년+</b><span>커머스·뷰티·D2C 실무</span></div>
+      <div class="hk" role="listitem"><b class="kpi-count" data-count="1000" data-comma="1" data-suffix="명+">1,000명+</b><span>누적 강의 수강생</span></div>
+      <div class="hk" role="listitem"><b class="kpi-count" data-count="300" data-suffix="개사+">300개사+</b><span>컨설팅·자문 기업</span></div>
+      <div class="hk" role="listitem"><b class="kpi-count" data-count="6460" data-comma="1" data-prefix="★" data-suffix="+">★6,460+</b><span>오픈소스 방법론 GitHub</span></div>
+      <div class="hk" role="listitem"><b class="kpi-count" data-count="3.2" data-decimals="1" data-suffix="배">3.2배</b><span>VIP 재구매 매출 (3M)</span></div>
+      <div class="hk" role="listitem"><b class="kpi-count" data-count="12" data-suffix="곳">12곳</b><span>기관·액셀러레이터 상세</span></div>
+    </div>
+  </section>
+
+  <!-- INFOGRAPHIC 01 · SB7 STORY FLOW (2026-12-28) -->
+  <section class="card sec" id="journey" aria-labelledby="journey-title">
+    <div class="ig-head">
+      <span class="ig-kicker">INFOGRAPHIC 01 · SB7 STORY FLOW</span>
+      <h2 class="sec-title ig-title" id="journey-title">한눈에 보는 SB7 스토리 여정 — <span class="hl">문제 → 가이드 → 3단계 실행 계획 → 검증 결과</span>까지</h2>
+      <p class="ig-sub">스크롤하면 연결선이 그려지고 4개 장면이 순서대로 켜집니다. 각 카드를 누르면 해당 섹션으로 이동합니다.</p>
+    </div>
+    <div class="journey" data-ig="journey">
+      <svg class="journey-svg-h" viewBox="0 0 1000 68" preserveAspectRatio="none" aria-hidden="true">
+        <path class="j-path-soft" d="M24 34 H976"/>
+        <path class="j-path" d="M125 34 H875" pathLength="100"/>
+        <circle class="j-dot d1" cx="125" cy="34" r="9"/>
+        <circle class="j-dot d2" cx="375" cy="34" r="9"/>
+        <circle class="j-dot d3" cx="625" cy="34" r="9"/>
+        <circle class="j-dot d4" cx="875" cy="34" r="9"/>
+        <circle class="j-dot-core d1" cx="125" cy="34" r="4"/>
+        <circle class="j-dot-core d2" cx="375" cy="34" r="4"/>
+        <circle class="j-dot-core d3" cx="625" cy="34" r="4"/>
+        <circle class="j-dot-core d4" cx="875" cy="34" r="4"/>
+      </svg>
+      <svg class="journey-svg-v" viewBox="0 0 24 100" preserveAspectRatio="none" aria-hidden="true">
+        <path class="j-path-soft" d="M12 2 V98"/>
+        <path class="j-path" d="M12 2 V98" pathLength="100"/>
+      </svg>
+      <ol class="journey-grid">
+        <li class="journey-node">
+          <span class="jn-dot" aria-hidden="true"></span>
+          <a class="jn-link" href="#problem">
+            <span class="jn-step">01 · PROBLEM</span>
+            <b class="jn-title">문제</b>
+            <p>강사 한 명 잘못 고르면, 담당자의 3개월이 무너집니다.</p>
+            <span class="jn-go">01 문제 보기 ↓</span>
+          </a>
+        </li>
+        <li class="journey-node">
+          <span class="jn-dot" aria-hidden="true"></span>
+          <a class="jn-link" href="#guide">
+            <span class="jn-step">02 · GUIDE</span>
+            <b class="jn-title">가이드</b>
+            <p>운영 주최 측 기준·기관 양식 맞춤 — 이 사람, 진짜 내 편이네.</p>
+            <span class="jn-go">02 가이드 보기 ↓</span>
+          </a>
+        </li>
+        <li class="journey-node">
+          <span class="jn-dot" aria-hidden="true"></span>
+          <a class="jn-link" href="#plan">
+            <span class="jn-step">03 · PLAN</span>
+            <b class="jn-title">3단계 실행 계획</b>
+            <p>15분 핏 체크 콜 → 턴키 커리큘럼 → 첫날부터 현업 결과물.</p>
+            <span class="jn-go">03 계획 보기 ↓</span>
+          </a>
+        </li>
+        <li class="journey-node">
+          <span class="jn-dot" aria-hidden="true"></span>
+          <a class="jn-link" href="#success">
+            <span class="jn-step">04 · SUCCESS</span>
+            <b class="jn-title">검증 결과</b>
+            <p>서울대 창업지원센터 · 3M VIP 재구매 매출 3.2배 · LG유플러스 3일·23시간 · CJ 6개 팀.</p>
+            <span class="jn-go">04 성공 모습 보기 ↓</span>
+          </a>
+        </li>
+      </ol>
     </div>
   </section>
 
@@ -369,7 +900,7 @@
       <h2 class="sec-title" id="problem-title">문제 — 강사 한 명 잘못 고르면, 담당자의 3개월이 무너집니다</h2>
       <span class="sec-hint">주인공은 강사가 아니라, 교육 담당자·PM인 당신</span>
     </div>
-    <p class="lede">솔직히, 좋은 강사 한 명 구하는 일보다 무서운 게 뭘까요? <b>개강한 뒤에 터지는 수강생 불만</b>이죠. 그 순간부터 담당자님의 달력은 야근으로 채워집니다.</p>
+    <p class="lede">솔직히, 좋은 강사 한 명 구하는 일보다 무서운 게 뭘까요? <b><span class="hl">개강한 뒤에 터지는 수강생 불만</span></b>이죠. 그 순간부터 담당자님의 달력은 야근으로 채워집니다.</p>
     <div class="prob-grid">
       <div class="prob">
         <span class="n">01 · 이론만 떠드는 강사</span>
@@ -387,7 +918,7 @@
         <p>강사 자료가 기관 일정과 안 맞으면 결국 담당자가 밤새 고칩니다. 다음 날 민원 응대는 덤. 칼퇴는 또 멀어집니다.</p>
       </div>
     </div>
-    <p class="bridge">그래서 이 페이지는 강사 자랑이 아니라, 담당자님이 야근하지 않는 방법에 대한 이야기입니다.</p>
+    <p class="bridge">그래서 이 페이지는 강사 자랑이 아니라, 담당자님이 <span class="hl">야근하지 않는 방법</span>에 대한 이야기입니다.</p>
   </section>
 
   <!-- 02 GUIDE -->
@@ -398,9 +929,52 @@
       <h2 class="sec-title" id="guide-title">가이드 — 이 사람, 진짜 내 편이네</h2>
       <span class="sec-hint">공공·국책·대학이 반복적으로 다시 찾은 검증 강사</span>
     </div>
-    <p class="guide-empathy">저도 현장에서 수업을 만들고, 데이터를 다루고, 결과물이 안 나오는 밤을 수없이 봤습니다. 그래서 <b>‘잘 가르치는 법’보다 ‘수강생 손에 결과물이 남게 만드는 법’</b>만 파고들었습니다. 과정을 운영하는 담당자님의 입장도 압니다. <b>수업의 운영 기준은 강사가 아니라, 운영 주최 측이 정합니다.</b></p>
+    <p class="guide-empathy">저도 현장에서 수업을 만들고, 데이터를 다루고, 결과물이 안 나오는 밤을 수없이 봤습니다. 그래서 <b>‘잘 가르치는 법’보다 <span class="hl">‘수강생 손에 결과물이 남게 만드는 법’</span></b>만 파고들었습니다. 과정을 운영하는 담당자님의 입장도 압니다. <b><span class="hl">수업의 운영 기준은 강사가 아니라, 운영 주최 측이 정합니다.</span></b></p>
     <p class="guide-empathy">주최 측이 정한 <b>운영 가이드·일정·행정 절차를 정확히 지키고</b>, 기관이 원하는 <b>강의자료 양식과 교수법(이론·실습·프로젝트·코칭 비중)에 최대한 유연하게 맞춰 드립니다.</b> 제 커리큘럼만 고집하기보다 기관의 과정 운영을 먼저 이해하고, 그 틀 안에서 가장 좋은 결과가 나오도록 설계합니다. 그래서 공공·국책·대학·액셀러레이터 등 <b>다수의 기관이 다음 기수에도 강의와 멘토링을 반복적으로 다시 찾아 주십니다.</b> 한 번 쓰고 끝나는 강사가 아니라, 담당자님이 가장 편하고 믿음직하게 맡길 수 있는 실무 파트너로 남겠습니다. <b>퍼포먼스 마케팅·ROAS 개선·광고 효율 개선 컨설팅</b>도 같은 원칙으로 합니다.</p>
-    <div class="guide-line"><span class="g-first">글로벌 투자사 모건스탠리 PE가 선택한 마케터·비즈니스 실전 전문가</span> — IGM세계경영연구원 2회 초청(Scale up CEO Club · 선진 Young MBA) · 서울대 창업지원센터 · CJ 주강사 · 3M · LG유플러스 · OpenAI·카카오벤처스 후원 해커톤 1등 방법론 적용</div>
+    <div class="guide-line"><span class="g-first"><span class="hl hl-dark">글로벌 투자사 모건스탠리 PE가 선택한 마케터·비즈니스 실전 전문가</span></span> — IGM세계경영연구원 2회 초청(Scale up CEO Club · 선진 Young MBA) · 서울대 창업지원센터 · CJ 주강사 · 3M · LG유플러스 · OpenAI·카카오벤처스 후원 해커톤 1등 방법론 적용</div>
+
+    <div class="ig-block loop-block" data-ig="loop" aria-labelledby="loop-title">
+      <div class="ig-head">
+        <span class="ig-kicker">INFOGRAPHIC 07 · COLLABORATION LOOP</span>
+        <h3 class="ig-title" id="loop-title">운영 협업 사이클 — 한 번이 아니라, 재초청으로 이어지는 무한 순환</h3>
+        <p class="ig-sub">운영 주최 측의 기준을 먼저 이해하고 그 틀 안에서 설계합니다. 그래서 다음 기수에도 다시 찾아 주십니다.</p>
+      </div>
+      <div class="loop-wrap">
+        <div class="loop-svg-box">
+          <svg class="loop-svg" viewBox="0 0 520 520" role="img" aria-label="운영 협업 루프: 요구사항 분석 → 기관 양식 맞춤 설계 → 현장 강의·코칭 → 결과 리포트 → 재초청 순환">
+          <defs>
+            <marker id="loopArrow" viewBox="0 0 10 10" refX="7.2" refY="5" markerWidth="6.4" markerHeight="6.4" orient="auto-start-reverse">
+              <path d="M0 0 L10 5 L0 10 z" fill="#CC0000"/>
+            </marker>
+          </defs>
+          <circle class="loop-ring" cx="260" cy="260" r="196"/>
+          <path class="loop-seg" style="--d:0ms" d="M303.9 116.6 A 150 150 0 0 1 382.9 174.0" pathLength="100" marker-end="url(#loopArrow)"/><path class="loop-seg" style="--d:190ms" d="M410.0 257.4 A 150 150 0 0 1 379.8 350.3" pathLength="100" marker-end="url(#loopArrow)"/><path class="loop-seg" style="--d:380ms" d="M308.8 401.8 A 150 150 0 0 1 211.2 401.8" pathLength="100" marker-end="url(#loopArrow)"/><path class="loop-seg" style="--d:570ms" d="M140.2 350.3 A 150 150 0 0 1 110.0 257.4" pathLength="100" marker-end="url(#loopArrow)"/><path class="loop-seg" style="--d:760ms" d="M137.1 174.0 A 150 150 0 0 1 216.1 116.6" pathLength="100" marker-end="url(#loopArrow)"/>
+          <circle class="loop-halo" cx="260" cy="260" r="92"/>
+          <circle cx="260" cy="260" r="86" fill="#FFFFFF" stroke="#E0E0E0" stroke-width="1.2"/>
+          <text class="loop-center-small" x="260" y="236" text-anchor="middle">5-STEP LOOP</text>
+          <text class="loop-center-title" x="260" y="262" text-anchor="middle">운영 협업 루프</text>
+          <text class="loop-center-sub" x="260" y="284" text-anchor="middle">재초청으로 반복 검증</text>
+          <g class="loop-node" style="--d:320ms"><circle cx="260.0" cy="110.0" r="29"/><text x="260.0" y="116.0" text-anchor="middle">1</text></g><g class="loop-node" style="--d:490ms"><circle cx="402.7" cy="213.6" r="29"/><text x="402.7" y="219.6" text-anchor="middle">2</text></g><g class="loop-node" style="--d:660ms"><circle cx="348.2" cy="381.4" r="29"/><text x="348.2" y="387.4" text-anchor="middle">3</text></g><g class="loop-node" style="--d:830ms"><circle cx="171.8" cy="381.4" r="29"/><text x="171.8" y="387.4" text-anchor="middle">4</text></g><g class="loop-node" style="--d:1000ms"><circle cx="117.3" cy="213.6" r="29"/><text x="117.3" y="219.6" text-anchor="middle">5</text></g>
+        </svg>
+        </div>
+        <div class="loop-side">
+          <ol class="loop-steps">
+            <li><span class="ls-num">1</span><div><b>요구사항 분석</b><p>기관·과정명·대상·일정, 운영 주최 측 가이드와 행정 절차를 먼저 확인합니다.</p></div></li>
+            <li><span class="ls-num">2</span><div><b>기관 양식 맞춤 설계</b><p>강의자료 양식·교수법(이론·실습·프로젝트·코칭 비중)에 맞춰 커리큘럼을 설계합니다.</p></div></li>
+            <li><span class="ls-num">3</span><div><b>현장 강의·코칭</b><p>실습 중심 강의, 팀별 디버깅·1:1 코칭으로 수강생 손에 결과물이 남게 합니다.</p></div></li>
+            <li><span class="ls-num">4</span><div><b>결과 리포트</b><p>산출물·배포·GitHub 저장소, 결과 보고와 행정 서류까지 정리합니다.</p></div></li>
+            <li><span class="ls-num">5</span><div><b>재초청</b><p>다음 기수·추가 과정·멘토링으로 이어지는 반복 협업.</p></div></li>
+          </ol>
+          <p class="loop-proof-label">재초청으로 검증된 반복 협업</p>
+          <ul class="loop-proof">
+            <li>서울대 창업지원센터 2년 연속</li>
+            <li>서울창조경제혁신센터 3년+ 연속 협업</li>
+            <li>IGM세계경영연구원 2회 초청</li>
+            <li>(주)하이테커 5기수 이상 연속 협업</li>
+          </ul>
+        </div>
+      </div>
+    </div>
 
     <div class="tier">
       <div class="tier-head">
@@ -450,7 +1024,6 @@
       <ul class="pills">
         <li class="lead-badge"><button class="pill-btn" type="button" data-org="mspe" aria-haspopup="dialog">글로벌 투자사 모건스탠리 PE <span class="pm-arrow" aria-hidden="true">↗</span></button></li>
         <li><button class="pill-btn" type="button" data-org="dcamp" aria-haspopup="dialog">은행연합회 D.CAMP <span class="pm-arrow" aria-hidden="true">↗</span></button></li>
-        <li><button class="pill-btn" type="button" data-org="shinhanvc" aria-haspopup="dialog">신한벤처투자 <span class="pm-arrow" aria-hidden="true">↗</span></button></li>
         <li><button class="pill-btn" type="button" data-org="shinhanfl" aria-haspopup="dialog">신한퓨처스랩 <span class="pm-arrow" aria-hidden="true">↗</span></button></li>
         <li><button class="pill-btn" type="button" data-org="bluepoint" aria-haspopup="dialog">블루포인트파트너스 <span class="pm-arrow" aria-hidden="true">↗</span></button></li>
         <li><button class="pill-btn" type="button" data-org="futureplay" aria-haspopup="dialog">퓨처플레이 <span class="pm-arrow" aria-hidden="true">↗</span></button></li>
@@ -463,6 +1036,39 @@
     <div class="method-card">
       <h4>수업과 현업 자동화의 기본기 — 검증된 오픈소스 방법론을 그대로 적용합니다</h4>
       <p>OpenAI·카카오벤처스 후원 해커톤 1등 · GitHub ★6,460+ 한국발 오픈소스 방법론(우로보로스)을 비개발자 수업·현업 자동화에 적용하고 있습니다. AI가 먼저 질문해 목표를 명확히 잡고, 만들고, 스스로 검사하는 구조입니다.</p>
+    </div>
+
+    <div class="ig-block eco-hub" data-ig="eco" aria-labelledby="eco-title">
+      <div class="ig-head">
+        <span class="ig-kicker">INFOGRAPHIC 06 · ECOSYSTEM HUB</span>
+        <h3 class="ig-title" id="eco-title">기관·액셀러레이터 12곳 생태계 허브 — 노드를 누르면 상세가 열립니다</h3>
+        <p class="ig-sub">실측 확인 기관·액셀러레이터 6곳과 글로벌 투자사·VC·AC 멘토·자문 6곳, 총 12곳. 기존 기관 상세 모달과 바로 연결됩니다.</p>
+      </div>
+      <div class="eco-stage" id="ecoStage">
+        <svg class="eco-lines" id="ecoLines" aria-hidden="true"></svg>
+        <div class="eco-core">
+          <span class="eco-core-tag">HUB</span>
+          <b>박기정</b>
+          <span>운영 총괄 · 특강 · 멘토</span>
+          <em>12개 기관 연결</em>
+        </div>
+        <ul class="eco-nodes">
+          <li style="--d:120ms"><button class="eco-node" type="button" data-open-org="snu" data-cat="pub" aria-haspopup="dialog"><span class="eco-pulse" aria-hidden="true" style="--pd:0ms"></span><b>서울대 창업지원센터</b><em>AI Market Fit·Growth Lab</em></button></li>
+          <li style="--d:175ms"><button class="eco-node" type="button" data-open-org="seoulccei" data-cat="pub" aria-haspopup="dialog"><span class="eco-pulse" aria-hidden="true" style="--pd:210ms"></span><b>서울창조경제혁신센터</b><em>3년+ 연속 협업</em></button></li>
+          <li style="--d:230ms"><button class="eco-node" type="button" data-open-org="gangwonccei" data-cat="pub" aria-haspopup="dialog"><span class="eco-pulse" aria-hidden="true" style="--pd:420ms"></span><b>강원창조경제혁신센터</b><em>발표평가 심사위원</em></button></li>
+          <li style="--d:285ms"><button class="eco-node" type="button" data-open-org="iaccel" data-cat="pub" aria-haspopup="dialog"><span class="eco-pulse" aria-hidden="true" style="--pd:630ms"></span><b>인포뱅크 아이엑셀</b><em>TIPS 운영사</em></button></li>
+          <li style="--d:340ms"><button class="eco-node" type="button" data-open-org="tbz" data-cat="pub" aria-haspopup="dialog"><span class="eco-pulse" aria-hidden="true" style="--pd:840ms"></span><b>TBZ 파트너스</b><em>가격전략 코칭·자문</em></button></li>
+          <li style="--d:395ms"><button class="eco-node" type="button" data-open-org="hongneung" data-cat="pub" aria-haspopup="dialog"><span class="eco-pulse" aria-hidden="true" style="--pd:1050ms"></span><b>홍릉 AI바이오센터</b><em>강소연구개발특구</em></button></li>
+          <li style="--d:450ms"><button class="eco-node" type="button" data-open-org="mspe" data-cat="vc" aria-haspopup="dialog"><span class="eco-pulse" aria-hidden="true" style="--pd:1260ms"></span><b>모건스탠리 PE</b><em>포트폴리오 자문</em></button></li>
+          <li style="--d:505ms"><button class="eco-node" type="button" data-open-org="dcamp" data-cat="vc" aria-haspopup="dialog"><span class="eco-pulse" aria-hidden="true" style="--pd:1470ms"></span><b>은행연합회 D.CAMP</b><em>스마트 프라이싱</em></button></li>
+          <li style="--d:560ms"><button class="eco-node" type="button" data-open-org="shinhanfl" data-cat="vc" aria-haspopup="dialog"><span class="eco-pulse" aria-hidden="true" style="--pd:1680ms"></span><b>신한퓨처스랩</b><em>라카이브·아이이에스지·바이오리서치</em></button></li>
+          <li style="--d:615ms"><button class="eco-node" type="button" data-open-org="bluepoint" data-cat="vc" aria-haspopup="dialog"><span class="eco-pulse" aria-hidden="true" style="--pd:1890ms"></span><b>블루포인트파트너스</b><em>행동심리 퍼널전환 KPI 전략</em></button></li>
+          <li style="--d:670ms"><button class="eco-node" type="button" data-open-org="futureplay" data-cat="vc" aria-haspopup="dialog"><span class="eco-pulse" aria-hidden="true" style="--pd:2100ms"></span><b>퓨처플레이</b><em>테니지먼트 온라인 마케팅 컨설팅</em></button></li>
+          <li style="--d:725ms"><button class="eco-node" type="button" data-open-org="orangeplanet" data-cat="vc" aria-haspopup="dialog"><span class="eco-pulse" aria-hidden="true" style="--pd:2310ms"></span><b>오렌지플래닛</b><em>트리니오·리필리 비즈니스모델·KPI</em></button></li>
+        </ul>
+      </div>
+      <div class="eco-legend"><span><i></i>기관·액셀러레이터 6곳</span><span><i class="vc"></i>글로벌 투자사·VC·AC 6곳</span></div>
+      <p class="ig-cap">※ 노드를 누르거나 키보드 Enter로 상세 모달을 엽니다. ESC·배경 클릭·닫기 버튼으로 닫힙니다. 상세 내용은 실제 기록으로 확인된 범위만 표시합니다.</p>
     </div>
 
     <div class="voice-head">
@@ -487,7 +1093,7 @@
     <div class="sec-head floating">
       <span class="sb7-tag" style="margin-bottom:0;">SB7 · PLAN</span>
       <span class="sec-num">03</span>
-      <h2 class="sec-title" id="plan-title">단순한 3단계 계획 — 딱 세 걸음이면 충분합니다</h2>
+      <h2 class="sec-title" id="plan-title">단순한 3단계 계획 — <span class="hl">딱 세 걸음이면 충분합니다</span></h2>
       <span class="sec-hint">복잡한 계약서보다 단순한 순서가 낫습니다</span>
     </div>
     <div class="steps">
@@ -503,8 +1109,48 @@
       </div>
       <div class="step">
         <span class="sn">3</span>
-        <h3>첫날부터 현업 결과물 완성</h3>
+        <h3><span class="hl">첫날부터 현업 결과물 완성</span></h3>
         <p>비개발자도 첫날부터 손에 결과물이 남습니다. 마지막엔 배포 주소와 GitHub 저장소, 그리고 담당자 결재용 복붙 문구까지.</p>
+      </div>
+    </div>
+
+    <div class="ig-block trk-block" data-ig="tracks" aria-labelledby="trk-title">
+      <div class="ig-head">
+        <span class="ig-kicker">INFOGRAPHIC 04 · TRACK ARCHITECTURE</span>
+        <h3 class="ig-title" id="trk-title">강의 트랙 TR1–TR5 아키텍처 — <span class="hl">기초 → 실습 → 프로젝트 → 사업화·발표</span></h3>
+        <p class="ig-sub">다섯 트랙 모두 실제 운영한 과정과 현장 기록만으로 구성했습니다. 트랙에 마우스를 올리거나 포커스하면 흐름이 강조됩니다.</p>
+      </div>
+      <div class="trk-list">
+      <article class="trk">
+        <div class="trk-head"><span class="trk-num">TR1</span><b>AI 에이전트 · 바이브코딩</b><span class="trk-meta">CJ K-뉴딜 AX Native 1기(대전) · 52일·415시간</span></div>
+        <ol class="trk-stages">
+          <li class="trk-stage"><span class="ts-k">기초</span><b>서비스 기획·데이터 분석</b><p>비전공자도 문제 정의·데이터 분석부터</p></li><li class="trk-arrow" aria-hidden="true"><svg viewBox="0 0 28 12" focusable="false"><path class="trk-draw" d="M2 6 H23" pathLength="100"/><path class="trk-head-a" d="M19 1.5 L25 6 L19 10.5"/></svg></li><li class="trk-stage"><span class="ts-k">실습</span><b>바이브 코딩·AI 에이전트 구축</b><p>Day별 GitHub 가이드로 전 과정 실습</p></li><li class="trk-arrow" aria-hidden="true"><svg viewBox="0 0 28 12" focusable="false"><path class="trk-draw" d="M2 6 H23" pathLength="100"/><path class="trk-head-a" d="M19 1.5 L25 6 L19 10.5"/></svg></li><li class="trk-stage"><span class="ts-k">프로젝트</span><b>6개 팀 실전 프로젝트</b><p>10일 멘토 — 코드 검수·피드백 총괄</p></li><li class="trk-arrow" aria-hidden="true"><svg viewBox="0 0 28 12" focusable="false"><path class="trk-draw" d="M2 6 H23" pathLength="100"/><path class="trk-head-a" d="M19 1.5 L25 6 L19 10.5"/></svg></li><li class="trk-stage"><span class="ts-k">사업화/발표</span><b>6개 팀 모두 배포</b><p>GitHub 저장소·배포 서비스·12/18 최종 발표</p></li>
+        </ol>
+      </article>
+      <article class="trk">
+        <div class="trk-head"><span class="trk-num">TR2</span><b>실전 AX · 생성형 AI 워크숍</b><span class="trk-meta">LG유플러스 3개 사업단 BO/PO · 3일·23시간 (2026.05)</span></div>
+        <ol class="trk-stages">
+          <li class="trk-stage"><span class="ts-k">기초</span><b>업무 자동화 시나리오·프롬프트</b><p>미디어·AI·디지털 3개 사업단 맞춤</p></li><li class="trk-arrow" aria-hidden="true"><svg viewBox="0 0 28 12" focusable="false"><path class="trk-draw" d="M2 6 H23" pathLength="100"/><path class="trk-head-a" d="M19 1.5 L25 6 L19 10.5"/></svg></li><li class="trk-stage"><span class="ts-k">실습</span><b>Copilot · Gemini · Claude</b><p>3종 생성형 AI를 강의 중 바로 실습</p></li><li class="trk-arrow" aria-hidden="true"><svg viewBox="0 0 28 12" focusable="false"><path class="trk-draw" d="M2 6 H23" pathLength="100"/><path class="trk-head-a" d="M19 1.5 L25 6 L19 10.5"/></svg></li><li class="trk-stage"><span class="ts-k">프로젝트</span><b>8·8·7시간 — 총 23시간</b><p>사업단별 워크숍 운영·결과물 지참</p></li><li class="trk-arrow" aria-hidden="true"><svg viewBox="0 0 28 12" focusable="false"><path class="trk-draw" d="M2 6 H23" pathLength="100"/><path class="trk-head-a" d="M19 1.5 L25 6 L19 10.5"/></svg></li><li class="trk-stage"><span class="ts-k">사업화/발표</span><b>현업 적용·주관부서 후기</b><p>“3번의 BO 과정을 잘 운영해주셔서 감사합니다”</p></li>
+        </ol>
+      </article>
+      <article class="trk">
+        <div class="trk-head"><span class="trk-num">TR3</span><b>퍼포먼스 마케팅 · 그로스</b><span class="trk-meta">서울경제진흥원 (SBA, 구 서울산업진흥원) 새싹 성동·구로 · 모건스탠리 PE 자문 · 3M 33개 중 11개</span></div>
+        <ol class="trk-stages">
+          <li class="trk-stage"><span class="ts-k">기초</span><b>AARRR·CVR·ROAS 프레임</b><p>지표를 수익성 언어로 번역</p></li><li class="trk-arrow" aria-hidden="true"><svg viewBox="0 0 28 12" focusable="false"><path class="trk-draw" d="M2 6 H23" pathLength="100"/><path class="trk-head-a" d="M19 1.5 L25 6 L19 10.5"/></svg></li><li class="trk-stage"><span class="ts-k">실습</span><b>네이버 검색광고(SA)·SEO·CRM</b><p>유료 광고 실습 — 서울경제진흥원 (SBA, 구 서울산업진흥원) 새싹 성동·구로</p></li><li class="trk-arrow" aria-hidden="true"><svg viewBox="0 0 28 12" focusable="false"><path class="trk-draw" d="M2 6 H23" pathLength="100"/><path class="trk-head-a" d="M19 1.5 L25 6 L19 10.5"/></svg></li><li class="trk-stage"><span class="ts-k">프로젝트</span><b>광고 효율·ROAS 진단 자문</b><p>모건스탠리 PE 포트폴리오사 — 광고비율·채널 전략</p></li><li class="trk-arrow" aria-hidden="true"><svg viewBox="0 0 28 12" focusable="false"><path class="trk-draw" d="M2 6 H23" pathLength="100"/><path class="trk-head-a" d="M19 1.5 L25 6 L19 10.5"/></svg></li><li class="trk-stage"><span class="ts-k">사업화/발표</span><b>3M VIP 재구매 매출 3.2배</b><p>6월 7.46 → 9월 23.85백만 원 · 평균 구매가 +33%</p></li>
+        </ol>
+      </article>
+      <article class="trk">
+        <div class="trk-head"><span class="trk-num">TR4</span><b>비즈니스모델 캔버스 · 프라이싱 · PMF</b><span class="trk-meta">서울대 창업지원센터 · IGM세계경영연구원 2회 초청 · 창업 10개사</span></div>
+        <ol class="trk-stages">
+          <li class="trk-stage"><span class="ts-k">기초</span><b>비즈니스모델 캔버스·KPI 지표</b><p>매출 = 트래픽 × 구매전환율 × 건당 구매액 × 재구매율</p></li><li class="trk-arrow" aria-hidden="true"><svg viewBox="0 0 28 12" focusable="false"><path class="trk-draw" d="M2 6 H23" pathLength="100"/><path class="trk-head-a" d="M19 1.5 L25 6 L19 10.5"/></svg></li><li class="trk-stage"><span class="ts-k">실습</span><b>엑셀 20가지 KPI 시뮬레이션</b><p>가격 설계·재무 모델링·1년 영업이익 예측</p></li><li class="trk-arrow" aria-hidden="true"><svg viewBox="0 0 28 12" focusable="false"><path class="trk-draw" d="M2 6 H23" pathLength="100"/><path class="trk-head-a" d="M19 1.5 L25 6 L19 10.5"/></svg></li><li class="trk-stage"><span class="ts-k">프로젝트</span><b>AI Market Fit 운영 총괄</b><p>그룹 워크숍 3회 · 기업별 1:1 컨설팅 6회차 (창업 10개사)</p></li><li class="trk-arrow" aria-hidden="true"><svg viewBox="0 0 28 12" focusable="false"><path class="trk-draw" d="M2 6 H23" pathLength="100"/><path class="trk-head-a" d="M19 1.5 L25 6 L19 10.5"/></svg></li><li class="trk-stage"><span class="ts-k">사업화/발표</span><b>7/24 Closing Day · IGM CEO Club</b><p>「매출과 이익, 둘 다 잡을 수 있는 가격 전략」(2024.09)</p></li>
+        </ol>
+      </article>
+      <article class="trk">
+        <div class="trk-head"><span class="trk-num">TR5</span><b>데이터 · 실전 프로젝트</b><span class="trk-meta">3M 실데이터 AI 프로젝트 자체 구축 (2026-12)</span></div>
+        <ol class="trk-stages">
+          <li class="trk-stage"><span class="ts-k">기초</span><b>데이터 정리·검색 구조</b><p>거래일지 731건 · 거래처 490 · 월간 지표 47 · 상품 리뷰 12,366건</p></li><li class="trk-arrow" aria-hidden="true"><svg viewBox="0 0 28 12" focusable="false"><path class="trk-draw" d="M2 6 H23" pathLength="100"/><path class="trk-head-a" d="M19 1.5 L25 6 L19 10.5"/></svg></li><li class="trk-stage"><span class="ts-k">실습</span><b>사내 자료 근거 검색·대시보드</b><p>기능 6종 — 거래일지·리뷰를 바로 찾아 답하는 구조</p></li><li class="trk-arrow" aria-hidden="true"><svg viewBox="0 0 28 12" focusable="false"><path class="trk-draw" d="M2 6 H23" pathLength="100"/><path class="trk-head-a" d="M19 1.5 L25 6 L19 10.5"/></svg></li><li class="trk-stage"><span class="ts-k">프로젝트</span><b>자동 점검 92/92 통과</b><p>다른 거래처 자료 차단 10/10 · 정답 자료 검색 11/11 · 개인정보 0건</p></li><li class="trk-arrow" aria-hidden="true"><svg viewBox="0 0 28 12" focusable="false"><path class="trk-draw" d="M2 6 H23" pathLength="100"/><path class="trk-head-a" d="M19 1.5 L25 6 L19 10.5"/></svg></li><li class="trk-stage"><span class="ts-k">사업화/발표</span><b>자체 구축 시제품 · 평균 응답 6.55ms</b><p>외부 AI 서비스 연동은 미검증 — 맨 아래 세부 검증 데이터 참조</p></li>
+        </ol>
+      </article>
       </div>
     </div>
   </section>
@@ -514,7 +1160,7 @@
     <span class="sb7-tag">SB7 · SUCCESS</span>
     <div class="sec-head">
       <span class="sec-num">04</span>
-      <h2 class="sec-title" id="success-title">성공 모습 — 수강생은 결과물을 들고 나가고, 담당자는 복붙 품의 한 번으로 칼퇴 &amp; 칭찬</h2>
+      <h2 class="sec-title" id="success-title">성공 모습 — 수강생은 결과물을 들고 나가고, <span class="hl">담당자는 복붙 품의 한 번으로 칼퇴 &amp; 칭찬</span></h2>
       <span class="sec-hint">5초 안에 읽히는 순서: 서울대 → 3M → LG유플러스 → CJ → 현대홈쇼핑</span>
     </div>
     <p class="success-lead">품의서에 ‘강사 선정 사유’와 ‘교육 운영 계획’을 복붙하는 데 3분. 남는 시간은 민원 응대가 아니라 다음 과정 기획에 씁니다. 아래는 실제로 수강생 손에 남은 결과물과 현장 기록입니다.</p>
@@ -577,7 +1223,7 @@
           <span class="part-label a">2025 · 컨설팅</span>
           <ul class="bul" style="margin-top:10px;">
             <li><b>3M 코리아 공식 온라인 대리점 33개 중 11개 선발</b>(2025-07) → 4개월 컨설팅 → 2025-11-03 최종 보고.</li>
-            <li><b>3M 코리아(공식 대리점) 대표 개선 실적 — VIP 재구매 매출 3.2배</b>: 6월 7.46 → 9월 23.85백만 원. 11곳 결과: 3배 이상 1곳 · 2배 3곳 · 1.1~1.5배 5곳, 최종보고 기준 평균 구매가 +33%.</li>
+            <li><b><span class="hl">3M 코리아(공식 대리점) 대표 개선 실적 — VIP 재구매 매출 3.2배</span></b>: 6월 7.46 → 9월 23.85백만 원. 11곳 결과: 3배 이상 1곳 · 2배 3곳 · 1.1~1.5배 5곳, 최종보고 기준 평균 구매가 +33%.</li>
           </ul>
         </div>
 
@@ -624,7 +1270,7 @@
         <ul class="bul">
           <li><b>비전공자가 서비스 기획·데이터 분석·바이브 코딩·AI 에이전트 구축까지 직접 수행해 실제 서비스를 빠르게(퀵) 런칭하는 전 과정</b> — <b>CJ K-뉴딜 주강사</b>: 6주 모듈 강의 → 10일 실전 프로젝트 멘토 → 성과공유회·취창업.</li>
           <li><b>비개발자 6개 팀 27명</b>(현원 26명) — 12/18 최종 발표 완료 · 2027-01-04 인사이트 트립·우수팀 발표.</li>
-          <li>수업 자료는 <b>Day별 GitHub 가이드</b>로 쌓았고, 6개 팀 모두 GitHub 저장소와 배포된 서비스를 남겼습니다.</li>
+          <li>수업 자료는 <b>Day별 GitHub 가이드</b>로 쌓았고, 6개 팀 모두 GitHub 저장소와 배포된 서비스를 남겼습니다. <a href="#students">→ 수강생 공개 결과물 아카이브 보기</a></li>
         </ul>
 
         <ol class="top3">
@@ -668,6 +1314,61 @@
 
     </div>
 
+    <div class="ig-block capm-block" data-ig="capmatrix" aria-labelledby="capm-title">
+      <div class="ig-head">
+        <span class="ig-kicker">INFOGRAPHIC 02 · CAPABILITY MATRIX</span>
+        <h3 class="ig-title" id="capm-title">핵심 역량 <span class="hl">5개 축</span> — 커리큘럼과 실전 검증 매핑</h3>
+        <p class="ig-sub">점수·퍼센트 같은 임의 지표 없이, 실제 커리큘럼 키워드와 1차 기록으로 확인된 성과·시간만 매핑했습니다.</p>
+      </div>
+      <div class="capm" role="table" aria-label="핵심 역량 5개 축 매핑">
+        <div class="capm-row capm-headrow" role="row">
+          <span class="capm-h" role="columnheader">역량 축 · 연계 트랙</span>
+          <span class="capm-h" role="columnheader">커리큘럼</span>
+          <span class="capm-h" role="columnheader">실전 검증</span>
+          <span class="capm-h" role="columnheader">검증 지표</span>
+        </div>
+      <div class="capm-row capm-body-row" style="--d:0ms" role="row">
+        <div class="capm-axis" role="rowheader"><b>AI 에이전트·바이브코딩</b><span class="capm-tr">TR1</span></div>
+        <div class="capm-cell" role="cell" data-label="커리큘럼">문제 정의 → 프롬프트·에이전트 설계(도구 호출·MCP) → 검색 기반 답변 → 웹 MVP·배포·데모</div>
+        <div class="capm-cell" role="cell" data-label="실전 검증">CJ K-뉴딜 AX Native 1기(대전) 주강사 — 비개발자 6개 팀 27명, <b>6개 팀 모두 GitHub 저장소·배포 서비스</b></div>
+        <div class="capm-cell capm-metric" role="cell" data-label="검증 지표"><b>415시간</b><span>52일 과정</span></div>
+      </div>
+      <div class="capm-row capm-body-row" style="--d:90ms" role="row">
+        <div class="capm-axis" role="rowheader"><b>퍼포먼스 마케팅</b><span class="capm-tr">TR3</span></div>
+        <div class="capm-cell" role="cell" data-label="커리큘럼">AARRR·CVR·ROAS → 유닛 이코노믹스·BEP·LTV/CAC → 광고 효율·전환율 개선</div>
+        <div class="capm-cell" role="cell" data-label="실전 검증">모건스탠리 PE 포트폴리오사 광고 효율 자문 · 3M 공식대리점 33개 중 11개 컨설팅 · 블루포인트파트너스 <b>행동심리 기반 퍼널전환 KPI 전략</b> 강연·그룹 멘토링 · 퓨처플레이 인수사 <b>테니지먼트</b> 온라인 마케팅 컨설팅</div>
+        <div class="capm-cell capm-metric" role="cell" data-label="검증 지표"><b>3.2배</b><span>VIP 재구매 매출</span></div>
+      </div>
+      <div class="capm-row capm-body-row" style="--d:180ms" role="row">
+        <div class="capm-axis" role="rowheader"><b>비즈니스모델 캔버스</b><span class="capm-tr">TR4</span></div>
+        <div class="capm-cell" role="cell" data-label="커리큘럼">비즈니스모델 캔버스 기획·고도화 → 수익성 검증 → KPI 지표 설계 → 재무 모델링</div>
+        <div class="capm-cell" role="cell" data-label="실전 검증">서울대 창업지원센터 AI Market Fit·AI Growth Lab 운영 총괄(창업 10개사) · 오렌지플래닛 역삼 — 트리니오·리필리 비즈니스모델·KPI 멘토링</div>
+        <div class="capm-cell capm-metric" role="cell" data-label="검증 지표"><b>10개사</b><span>육성 창업팀</span></div>
+      </div>
+      <div class="capm-row capm-body-row" style="--d:270ms" role="row">
+        <div class="capm-axis" role="rowheader"><b>프라이싱</b><span class="capm-tr">TR4</span></div>
+        <div class="capm-cell" role="cell" data-label="커리큘럼">가치 기반 가격·구독·B2B 세일즈 구조 → 가격 다양화·업셀링 실습 → 가격 설계·재무 모델링</div>
+        <div class="capm-cell" role="cell" data-label="실전 검증">IGM세계경영연구원 2회 초청(Scale up CEO Club · 선진 Young MBA) · 은행연합회 D.CAMP 「스마트 프라이싱」 · TBZ 파트너스 가격전략 코칭</div>
+        <div class="capm-cell capm-metric" role="cell" data-label="검증 지표"><b>2회</b><span>IGM 초청</span></div>
+      </div>
+      <div class="capm-row capm-body-row" style="--d:360ms" role="row">
+        <div class="capm-axis" role="rowheader"><b>그로스 PM·데이터</b><span class="capm-tr">TR5</span></div>
+        <div class="capm-cell" role="cell" data-label="커리큘럼">데이터 분석 → 사내 자료 근거 검색 구조 → 대시보드 → 자동 점검</div>
+        <div class="capm-cell" role="cell" data-label="실전 검증">3M 실데이터 AI 프로젝트 자체 구축(2026-12) — 거래일지 731건·상품 리뷰 12,366건</div>
+        <div class="capm-cell capm-metric" role="cell" data-label="검증 지표"><b>92/92</b><span>자동 점검 통과</span></div>
+      </div>
+      </div>
+      <div class="capm-chart">
+        <h4>실측 운영 시간<span>— 과정별 누적 시간 기준</span></h4>
+        <ul class="bar-list">
+        <li class="bar-item"><div class="bar-label"><b>CJ K-뉴딜 AX Native 1기(대전)</b><span>52일</span><em>415시간</em></div><div class="bar-track"><span class="bar-fill" style="--w:100%;--d:0ms"></span></div></li>
+        <li class="bar-item"><div class="bar-label"><b>K-뉴딜 × 현대홈쇼핑 H-Academy 1기</b><span>2026.10</span><em>112시간</em></div><div class="bar-track"><span class="bar-fill" style="--w:27%;--d:110ms"></span></div></li>
+        <li class="bar-item"><div class="bar-label"><b>K-뉴딜 × 현대홈쇼핑 MD &amp; 바잉 2기</b><span>11일</span><em>88시간</em></div><div class="bar-track"><span class="bar-fill" style="--w:21.2%;--d:220ms"></span></div></li>
+        <li class="bar-item"><div class="bar-label"><b>LG유플러스 3개 사업단</b><span>3일</span><em>23시간</em></div><div class="bar-track"><span class="bar-fill" style="--w:5.5%;--d:330ms"></span></div></li>
+        </ul>
+      </div>
+    </div>
+
     <!-- capability strip -->
     <div class="cap-strip">
       <div class="cap">
@@ -688,12 +1389,244 @@
     </div>
   </section>
 
+  <!-- INFOGRAPHIC 03 · CAREER RAIL + INFOGRAPHIC 05 · AUDIENCE PYRAMID (2026-12-28) -->
+  <section class="card sec" id="timeline" aria-labelledby="tl-title">
+    <div class="ig-block tl-block" data-ig="timeline" style="margin-top:0; padding-top:0; border-top:0;" aria-labelledby="tl-title">
+      <div class="ig-head">
+        <span class="ig-kicker">INFOGRAPHIC 03 · CAREER RAIL</span>
+        <h2 class="sec-title ig-title" id="tl-title">대표 경력·초청 이력 — <span class="hl">2021 글로벌 자문부터 2027 부트캠프까지</span></h2>
+        <p class="ig-sub">스크롤하면 왼쪽 레일이 아래로 그려지고, 연도별 기록이 순서대로 켜집니다.</p>
+      </div>
+      <div class="tl">
+        <svg class="tl-rail" viewBox="0 0 24 100" preserveAspectRatio="none" aria-hidden="true">
+          <path class="tl-rail-base" d="M12 0 V100" vector-effect="non-scaling-stroke"/>
+          <path class="tl-path" d="M12 0 V100" pathLength="100" vector-effect="non-scaling-stroke"/>
+        </svg>
+        <ol class="tl-list">
+        <li class="tl-item">
+          <div class="tl-head"><span class="tl-year">2021</span><span class="tl-tag">글로벌 자문</span></div>
+          <div class="tl-card"><b>글로벌 투자사 모건스탠리 PE 포트폴리오 자문</b>
+            <ul>
+              <li>온라인·이커머스 광고 효율 자문 — 몰별·채널별 매출·광고비 데이터 검토, 광고비율·ROAS 진단 (2021.02~04)</li>
+<li>온라인·이커머스 전환 전략 미팅·자료 리뷰 (2021.03) → ROAS 시뮬레이션 시트(자문용) 작성 (2026.06)</li>
+            </ul>
+          </div>
+        </li>
+        <li class="tl-item">
+          <div class="tl-head"><span class="tl-year">2022</span><span class="tl-tag">프라이싱·퍼포먼스</span></div>
+          <div class="tl-card"><b>은행연합회 D.CAMP · 블루포인트파트너스 · 퓨처플레이</b>
+            <ul>
+              <li>은행연합회 D.CAMP OfficeHours(Group) — 「스마트 프라이싱」 2일 그룹 특강 (2022.03.24~25)</li>
+<li>블루포인트파트너스 — 「행동심리 법칙을 이용한 퍼널전환 수치 KPI 극대화 전략」 강연·그룹 멘토링</li>
+<li>퓨처플레이 — 인수 회사 테니지먼트 온라인 마케팅 컨설팅 · 프라이싱 강의·그룹코칭</li>
+            </ul>
+          </div>
+        </li>
+        <li class="tl-item">
+          <div class="tl-head"><span class="tl-year">2023</span><span class="tl-tag">공공 액셀러레이터</span></div>
+          <div class="tl-card"><b>서울창조경제혁신센터 — 스타트업빌리지 S클래스 (3년+ 연속 협업)</b>
+            <ul>
+              <li>S클래스「BEP·영업이익 흑자 시대의 재무 KPI·수익성 지표」 (2023.09.21, 2시간)</li>
+<li>2024.11.21 재초빙 연속 출강 → 2026.05 그로스모델링 특강·애프터 코칭 (2023~2026)</li>
+            </ul>
+          </div>
+        </li>
+        <li class="tl-item">
+          <div class="tl-head"><span class="tl-year">2024</span><span class="tl-tag">국비·대학·CEO 과정</span></div>
+          <div class="tl-card"><b>서울경제진흥원 (SBA, 구 서울산업진흥원) 새싹 성동·구로 · 한성기업 · IGM Scale up CEO Club · 인포뱅크 아이엑셀</b>
+            <ul>
+              <li>서울경제진흥원(SBA, 구 서울산업진흥원) 청년취업사관학교 새싹(SeSAC) 성동(2024.05~06)·구로(2024.06~08) 2개 캠퍼스</li>
+<li>한성기업 신제품 개발·마케팅 실무 과정 (취업 준비생 대상 · 서울시 중구, 2024.07 · 운영 하이테커)</li>
+<li>IGM세계경영연구원 Scale up CEO Club「매출과 이익, 둘 다 잡을 수 있는 가격 전략」 (2024.09)</li>
+<li>인포뱅크 아이엑셀 99도씨 배치 특강 (2024.09.03) · 1:1 KPI 멘토링 (2024.10~11)</li>
+            </ul>
+          </div>
+        </li>
+        <li class="tl-item">
+          <div class="tl-head"><span class="tl-year">2025</span><span class="tl-tag">서울대·3M·멘토링 확장</span></div>
+          <div class="tl-card"><b>서울대 창업지원센터 · 3M 컨설팅 · 홍릉 AI바이오센터 · 오렌지플래닛 · TBZ 파트너스</b>
+            <ul>
+              <li>서울대 창업지원센터 창업(UP) 아카데미 7회차(2025.07.03) → 오피스아워 1:1 멘토링(2025.11·12)</li>
+<li>3M 공식대리점 33개 중 11개 선발 → 4개월 컨설팅 → 2025-11-03 최종 보고 (VIP 재구매 매출 3.2배)</li>
+<li>홍릉특구 GRaND-K 창업학교 공통교육 (2025.07.02) · ㈜에이아이에코젠랩 비즈니스모델 캔버스·KPI·수익성 컨설팅 (2025.07~09)</li>
+<li>오렌지플래닛 역삼 — 비즈니스모델·KPI 멘토링 프로그램 멘토 (2025.12~2026.01) · 트리니오·리필리</li>
+<li>TBZ 파트너스 신한 스퀘어브릿지 인천 — 기업 가격전략 코칭 (2025.12)</li>
+            </ul>
+          </div>
+        </li>
+        <li class="tl-item">
+          <div class="tl-head"><span class="tl-year">2026 · H1</span><span class="tl-tag">AI Market Fit·대기업</span></div>
+          <div class="tl-card"><b>서울대 AI Market Fit · LG유플러스 · 온충북 · IGM 선진 Young MBA</b>
+            <ul>
+              <li>서울대 창업지원센터 AI Market Fit 운영 총괄 — 창업 10개사 · 그룹 워크숍 3회 · 1:1 컨설팅 6회차 (2026.04~07)</li>
+<li>LG유플러스 미디어·AI·디지털 3개 사업단 BO/PO — 3일·23시간 (2026.05 · 5/15·18·20)</li>
+<li>충북기업진흥원(온충북) 청주·제천·옥천 3개 지역 순회 가격전략 특강 (2026.05~06)</li>
+<li>IGM세계경영연구원 × 선진 Young MBA「플랫폼 활용의 성공 포인트」 — 과·차장 24명 (2026.06.12)</li>
+<li>인포뱅크 아이엑셀·홍릉 AI바이오센터 — GRaND-K 창업학교 (2026.06.17) · 수익성 검증·KPI 특강 (2026.06~07)</li>
+            </ul>
+          </div>
+        </li>
+        <li class="tl-item">
+          <div class="tl-head"><span class="tl-year">2026 · H2</span><span class="tl-tag">부트캠프·현업 AI</span></div>
+          <div class="tl-card"><b>AI Growth Lab · 강원 심사위원 · 현대홈쇼핑 1기 · CJ K-뉴딜 · 3M 실데이터 AI</b>
+            <ul>
+              <li>서울대 창업지원센터 AI Growth Lab — 기업별 1:1 코칭 멘토 (2026.07~10) · 8월 오피스아워 멘토링 (3개사)</li>
+<li>강원창조경제혁신센터 생활문화혁신지원사업 발표평가 심사위원·멘토 [4분과: 홈앤리빙 및 기타]</li>
+<li>3M 공식대리점 실데이터 AI 데이터 프로젝트 자체 구축 (2026-12) · TBZ 파트너스 G-Bio Growth Lab 자문 (2026.09~10)</li>
+<li>CJ올리브네트웍스 K-뉴딜 아카데미 AX Native 1기(대전) — 2026-10-26~2027-01-07 · 52일·415시간 · 6개 팀 27명</li>
+<li>K-뉴딜 아카데미 × (주)현대홈쇼핑 H-Academy 1기 — 2026.10 · 총 112시간 · 강사 (운영: (주)하이테커)</li>
+            </ul>
+          </div>
+        </li>
+        <li class="tl-item">
+          <div class="tl-head"><span class="tl-year">2027</span><span class="tl-tag">다음 기수</span></div>
+          <div class="tl-card"><b>현대홈쇼핑 MD & 바잉 2기 · CJ K-뉴딜 수료</b>
+            <ul>
+              <li>K-뉴딜 아카데미 × (주)현대홈쇼핑 MD(상품기획) & 바잉 실무과정 2기 — 2027.01.11~02.12 · 11일 88시간 · 강사</li>
+<li>CJ올리브네트웍스 K-뉴딜 아카데미 AX Native 1기(대전) 수료 (2027-01-07) · 인사이트 트립·우수팀 발표 (2027-01-04)</li>
+            </ul>
+          </div>
+        </li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="ig-block pyr-block" data-ig="pyramid" aria-labelledby="pyr-title">
+      <div class="ig-head">
+        <span class="ig-kicker">INFOGRAPHIC 05 · AUDIENCE PYRAMID</span>
+        <h3 class="ig-title" id="pyr-title"><span class="hl">대상별 가치 사다리</span> — 스타트업 CEO부터 예비창업·액셀러레이터까지</h3>
+        <p class="ig-sub">같은 실전 역량을 대상의 높이에 맞춰 번역합니다. 모든 계층은 실제 운영·자문 기록으로 확인된 범위입니다.</p>
+      </div>
+      <div class="pyr-layout">
+        <svg class="pyr-svg" viewBox="0 0 360 280" role="img" aria-label="대상별 가치 사다리 4단 피라미드: CEO·대표, 임원·과·차장, 취준생·국비, 예비창업·액셀러레이터 12곳">
+          <polygon class="pyr-outline" points="135,10 225,10 250,70 110,70 80,136 280,136 45,202 315,202 10,268 350,268 315,208 45,208 315,202 280,142 80,142 280,136 250,76 110,76 250,70 225,10" pathLength="100"/>
+          <g class="pyr-band" style="--d:0ms"><polygon points="135,10 225,10 250,70 110,70" fill="#9D1B22"/><text x="180" y="35" text-anchor="middle" font-size="9.5" letter-spacing="1.5" fill="#FFFFFF" opacity=".85">TIER 1</text><text x="180" y="52" text-anchor="middle" font-size="13.5" fill="#FFFFFF">CEO·대표</text></g>
+          <g class="pyr-band" style="--d:140ms"><polygon points="110,76 250,76 280,136 80,136" fill="#CC0000"/><text x="180" y="101" text-anchor="middle" font-size="9.5" letter-spacing="1.5" fill="#FFFFFF" opacity=".85">TIER 2</text><text x="180" y="118" text-anchor="middle" font-size="13.5" fill="#FFFFFF">임원·과·차장</text></g>
+          <g class="pyr-band" style="--d:280ms"><polygon points="80,142 280,142 315,202 45,202" fill="#FCE3E3"/><text x="180" y="167" text-anchor="middle" font-size="9.5" letter-spacing="1.5" fill="#111111" opacity=".85">TIER 3</text><text x="180" y="184" text-anchor="middle" font-size="13.5" fill="#111111">취준생·국비</text></g>
+          <g class="pyr-band" style="--d:420ms"><polygon points="45,208 315,208 350,268 10,268" fill="#F5F5F5" stroke="#D8D8D8" stroke-width="1"/><text x="180" y="233" text-anchor="middle" font-size="9.5" letter-spacing="1.5" fill="#111111" opacity=".85">TIER 4</text><text x="180" y="250" text-anchor="middle" font-size="13.5" fill="#111111">예비창업·AC 12곳</text></g>
+        </svg>
+        <ol class="pyr-list">
+        <li class="pyr-item"><span class="pyr-lv">TIER 01</span><b>스타트업 CEO·대표</b><p>IGM세계경영연구원 Scale up CEO Club(2024.09) · 서울대 창업지원센터 AI Market Fit·AI Growth Lab(창업 10개사 · 2년 연속) · 글로벌 투자사 모건스탠리 PE 포트폴리오 자문</p></li>
+        <li class="pyr-item"><span class="pyr-lv">TIER 02</span><b>대기업 실무·과·차장</b><p>IGM 선진 Young MBA(과·차장 24명) · LG유플러스 3개 사업단 BO/PO(3일·23시간) · 3M 공식대리점 33개 중 11개 컨설팅</p></li>
+        <li class="pyr-item"><span class="pyr-lv">TIER 03</span><b>취준생·국비 부트캠프 담당</b><p>CJ K-뉴딜 AX Native 1기(대전)(6개 팀 27명 · 52일·415시간) · 현대홈쇼핑 H-Academy 1기(112시간)·MD &amp; 바잉 2기(11일 88시간) · 서울경제진흥원 (SBA, 구 서울산업진흥원) 새싹 성동·구로 2개 캠퍼스(500명+)</p></li>
+        <li class="pyr-item"><span class="pyr-lv">TIER 04</span><b>예비창업·액셀러레이터 12곳</b><p>서울대 창업지원센터 · 서울·강원창조경제혁신센터 · 인포뱅크 아이엑셀 · TBZ 파트너스 · 홍릉 AI바이오센터 · 모건스탠리 PE · D.CAMP · 신한퓨처스랩 · 블루포인트파트너스 · 퓨처플레이 · 오렌지플래닛 등 12곳</p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- STUDENT OUTCOMES · CJ K-뉴딜 AX Native 1기(대전) 공개 아카이브 (2026-12-28) -->
+  <section class="card sec" id="students" aria-labelledby="stu-title">
+    <div class="ig-block stu-block" data-ig="students" style="margin-top:0; padding-top:0; border-top:0;">
+      <div class="ig-head">
+        <span class="ig-kicker">SB7 · PROOF OF IMPACT · STUDENT ARCHIVE</span>
+        <h2 class="sec-title ig-title" id="stu-title">수강생은 결과물을 들고 나갑니다 — <span class="hl">CJ K-뉴딜 AX Native 1기(대전) 공개 아카이브</span></h2>
+        <p class="ig-sub">비개발자 6개 팀 27명(현원 26명)이 12/18 최종 발표에서 GitHub 저장소와 배포 서비스를 남겼습니다. 아래 링크는 2026-12-28 기준 실제 접속(HTTP 200)을 확인한 공개 URL만 담았습니다.</p>
+      </div>
+
+      <h3 class="stu-h" style="margin-top:14px;">대표 우수 사례 — 개인 프로젝트</h3>
+      <ul class="stu-featured">
+        <li class="stu-feat" style="--d:0ms">
+          <article class="stu-card">
+            <div class="stu-top"><span class="stu-who">송○연</span><span class="stu-sub">5조 · 팝업스토어 리서치</span></div>
+            <h3 class="stu-title">팝업스토어 리서치 에이전트 ‘팝업 레이더’</h3>
+            <p class="stu-desc">캐릭터 팝업스토어를 매주 찾아 동선·예약·보고까지 한 번에 — 공개 배포 페이지 ‘팝업 데스크 + 팝업 레이더 (연동판)’가 열립니다.</p>
+            <div class="stu-links"><a href="https://glittering-elf-c9bd97.netlify.app/" target="_blank" rel="noopener noreferrer">팝업 레이더 배포 ↗</a><a href="https://github.com/gayeonit4usgy/daejeon_01" target="_blank" rel="noopener noreferrer">GitHub 저장소 ↗</a></div>
+          </article>
+        </li>
+        <li class="stu-feat" style="--d:80ms">
+          <article class="stu-card">
+            <div class="stu-top"><span class="stu-who">임○민</span><span class="stu-sub">2조 · 콘텐츠마케팅 리서치</span></div>
+            <h3 class="stu-title">콘텐츠마케팅 리서치 에이전트</h3>
+            <p class="stu-desc">주제 조사 AI 에이전트 설정(조사직원 + 비서·요약·영상 직원)과 광고 소재·콘텐츠 리서치 기록, ‘광고 기획 회의 브리핑 준비 보드’ MVP를 공개 저장소에 정리했습니다.</p>
+            <div class="stu-links"><a href="https://github.com/tnalsgksl-coder/daejeon_01" target="_blank" rel="noopener noreferrer">GitHub 저장소 ↗</a><a href="https://github.com/tnalsgksl-coder/daejeon_01/tree/main/%EB%82%98%EC%9D%98_AI%EC%97%85%EB%AC%B4" target="_blank" rel="noopener noreferrer">나의_AI업무 폴더 ↗</a></div>
+          </article>
+        </li>
+        <li class="stu-feat" style="--d:160ms">
+          <article class="stu-card">
+            <div class="stu-top"><span class="stu-who">안○우</span><span class="stu-sub">6조 · 영상 콘텐츠 제작</span></div>
+            <h3 class="stu-title">영상 콘텐츠 제작 에이전트 ‘영상 에이전트 팀 관제실’</h3>
+            <p class="stu-desc">광고영상 제작 작업실(첫 3초·콘티·팀장 협업)과 영상 에이전트 팀 관제실을 공개 배포 — 시연 영상과 타이포 모션그래픽 광고 15편도 함께 열립니다.</p>
+            <div class="stu-links"><a href="https://jnsnmn98-ops.github.io/agent-ops-dashboard/" target="_blank" rel="noopener noreferrer">팀 관제실 배포 ↗</a><a href="https://jnsnmn98-ops.github.io/daejeon_01/watch/studio/" target="_blank" rel="noopener noreferrer">작업실 시연 영상 ↗</a><a href="https://github.com/jnsnmn98-ops/daejeon_01" target="_blank" rel="noopener noreferrer">GitHub 저장소 ↗</a></div>
+          </article>
+        </li>
+        <li class="stu-feat" style="--d:240ms">
+          <article class="stu-card">
+            <div class="stu-top"><span class="stu-who">윤○정</span><span class="stu-sub">5조 · 현대백화점 홍보 콘텐츠</span></div>
+            <h3 class="stu-title">현대백화점 홍보 콘텐츠 제작 에이전트 ‘HEYLO’</h3>
+            <p class="stu-desc">충청권 현대백화점 3개 지점 인스타그램 콘텐츠 성과 분석 및 제작 지원 — 주제 한 줄을 시리즈 틀에 맞춘 제목·장면·대사·게시글 문구와 피그마·캡컷 시안으로 바꿉니다.</p>
+            <div class="stu-links"><a href="https://da6uoar.github.io/heylo/" target="_blank" rel="noopener noreferrer">HEYLO 공개 사이트 ↗</a><a href="https://github.com/da6uoar/heylo" target="_blank" rel="noopener noreferrer">GitHub 저장소 ↗</a></div>
+          </article>
+        </li>
+        <li class="stu-feat" style="--d:320ms">
+          <article class="stu-card">
+            <div class="stu-top"><span class="stu-who">김○호</span><span class="stu-sub">1조 · 사내 규정 에이전트</span></div>
+            <h3 class="stu-title">사내 규정 에이전트 — 결정은 사람에게</h3>
+            <p class="stu-desc">반복 업무는 에이전트에게, 결정은 사람에게 — 사내 규정을 근거로 답하는 규정 에이전트와 발표 페이지를 공개 배포했습니다.</p>
+            <div class="stu-links"><a href="https://jihosw.github.io/jiho-agent/rule-agent/" target="_blank" rel="noopener noreferrer">규정 에이전트 배포 ↗</a><a href="https://jihosw.github.io/jiho-agent/llm-talk/" target="_blank" rel="noopener noreferrer">발표 페이지 ↗</a><a href="https://github.com/JIHOSW/jiho-agent" target="_blank" rel="noopener noreferrer">GitHub 저장소 ↗</a></div>
+          </article>
+        </li>
+        <li class="stu-feat" style="--d:400ms">
+          <article class="stu-card">
+            <div class="stu-top"><span class="stu-who">김○연</span><span class="stu-sub">1조 · 타슈 수급 불균형 분석</span></div>
+            <h3 class="stu-title">타슈 대여소 수급 불균형 분석·재배치 대시보드</h3>
+            <p class="stu-desc">공공데이터 분석을 통한 타슈 공급 불균형 해결 제안 — 공개 대시보드와 ‘오늘의 노포’ 프로토타입을 함께 배포했습니다.</p>
+            <div class="stu-links"><a href="https://codus1111.github.io/codus1111/tashu-rebalancing/reports/dashboard.html" target="_blank" rel="noopener noreferrer">타슈 대시보드 ↗</a><a href="https://github.com/codus1111/codus1111" target="_blank" rel="noopener noreferrer">GitHub 저장소 ↗</a></div>
+          </article>
+        </li>
+      </ul>
+
+      <h3 class="stu-h">팀 프로젝트 — 공개 배포가 확인된 5개 팀</h3>
+      <ul class="stu-team-list">
+          <li class="stu-team-item"><b>1조 · 오늘의 노포</b><span>대전 로컬 노포 431곳 큐레이션·AI 추천</span><div class="stu-links"><a href="https://nopo.onrender.com" target="_blank" rel="noopener noreferrer">배포 ↗</a></div></li>
+          <li class="stu-team-item"><b>2조 · 챙겼슈?</b><span>대전 지역화폐·캐시백 혜택 AI 비서</span><div class="stu-links"><a href="https://chaenggyeosyu.vercel.app/assistant" target="_blank" rel="noopener noreferrer">배포 ↗</a></div></li>
+          <li class="stu-team-item"><b>4조 · HairDeal</b><span>대전 헤어모델 매칭 웹 프로토타입</span><div class="stu-links"><a href="https://hairdeal-five.vercel.app" target="_blank" rel="noopener noreferrer">배포 ↗</a></div></li>
+          <li class="stu-team-item"><b>5조 · 소원길</b><span>사주 기운 충청 명소 추천·웹툰·코스</span><div class="stu-links"><a href="https://sowongil.vercel.app" target="_blank" rel="noopener noreferrer">배포 ↗</a></div></li>
+          <li class="stu-team-item"><b>6조 · 오늘 오정</b><span>도매시장 청과 중도매인 시세·정산 AI 자동화</span><div class="stu-links"><a href="https://ojeong-merchant-tools.vercel.app" target="_blank" rel="noopener noreferrer">배포 ↗</a></div></li>
+      </ul>
+
+      <details class="stu-archive" id="studentsArchive">
+        <summary>
+          <span class="stu-arch-badge">전체 아카이브</span>
+          공개 GitHub · 배포 링크 모음 — 20명 · 55개 링크
+          <span class="stu-arch-sub">접어 둠 · 펼쳐 보기</span>
+          <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </summary>
+        <div class="stu-arch-body">
+          <ul class="stu-member-list">
+            <li class="stu-member"><div class="stu-m-head"><b>송○연</b><span class="stu-handle">@gayeonit4usgy</span><span class="stu-team-tag">5조</span></div><div class="stu-links"><a href="https://glittering-elf-c9bd97.netlify.app/" target="_blank" rel="noopener noreferrer">팝업 레이더 배포 ↗</a><a href="https://github.com/gayeonit4usgy/daejeon_01" target="_blank" rel="noopener noreferrer">GitHub 저장소 ↗</a></div></li>
+            <li class="stu-member"><div class="stu-m-head"><b>김○연</b><span class="stu-handle">@codus1111</span><span class="stu-team-tag">1조</span></div><div class="stu-links"><a href="https://codus1111.github.io/codus1111/tashu-rebalancing/reports/dashboard.html" target="_blank" rel="noopener noreferrer">타슈 대시보드 ↗</a><a href="https://codus1111.github.io/nopo-prototype/" target="_blank" rel="noopener noreferrer">오늘의 노포 프로토타입 ↗</a><a href="https://github.com/codus1111/codus1111" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></li>
+            <li class="stu-member"><div class="stu-m-head"><b>윤○정</b><span class="stu-handle">@da6uoar</span><span class="stu-team-tag">5조</span></div><div class="stu-links"><a href="https://da6uoar.github.io/heylo/" target="_blank" rel="noopener noreferrer">HEYLO ↗</a><a href="https://da6uoar.github.io/snow-portfolio/" target="_blank" rel="noopener noreferrer">포트폴리오 ↗</a><a href="https://github.com/da6uoar/heylo" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></li>
+            <li class="stu-member"><div class="stu-m-head"><b>김○호</b><span class="stu-handle">@JIHOSW</span><span class="stu-team-tag">1조</span></div><div class="stu-links"><a href="https://jihosw.github.io/jiho-agent/rule-agent/" target="_blank" rel="noopener noreferrer">규정 에이전트 ↗</a><a href="https://jihosw.github.io/jiho-agent/llm-talk/" target="_blank" rel="noopener noreferrer">발표 페이지 ↗</a><a href="https://github.com/JIHOSW/jiho-agent" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></li>
+            <li class="stu-member"><div class="stu-m-head"><b>안○우</b><span class="stu-handle">@jnsnmn98-ops</span><span class="stu-team-tag">6조</span></div><div class="stu-links"><a href="https://jnsnmn98-ops.github.io/agent-ops-dashboard/" target="_blank" rel="noopener noreferrer">영상 에이전트 팀 관제실 ↗</a><a href="https://jnsnmn98-ops.github.io/daejeon_01/watch/studio/" target="_blank" rel="noopener noreferrer">작업실 시연 영상 ↗</a><a href="https://jnsnmn98-ops.github.io/daejeon_01/watch/" target="_blank" rel="noopener noreferrer">타이포 모션그래픽 광고 15편 ↗</a><a href="https://github.com/jnsnmn98-ops/daejeon_01" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></li>
+            <li class="stu-member"><div class="stu-m-head"><b>최○림</b><span class="stu-handle">@fhfk-spec</span></div><div class="stu-links"><a href="https://fhfk-spec.github.io/knewdeal-edu-ops/" target="_blank" rel="noopener noreferrer">K-뉴딜 교육운영관리 ↗</a><a href="https://fhfk-spec.github.io/knewdeal-edu-ops/deck/" target="_blank" rel="noopener noreferrer">발표 장표 ↗</a><a href="https://fhfk-spec.github.io/portfolio/" target="_blank" rel="noopener noreferrer">포트폴리오 ↗</a><a href="https://github.com/fhfk-spec/knewdeal-edu-ops" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></li>
+            <li class="stu-member"><div class="stu-m-head"><b>박○정</b><span class="stu-handle">@gujxngp-web</span><span class="stu-team-tag">2조</span></div><div class="stu-links"><a href="https://report-pdlla-610c2.netlify.app" target="_blank" rel="noopener noreferrer">PDLLA 런칭 ON AIR ↗</a><a href="https://gujxngp-web.github.io/daejeon_01/" target="_blank" rel="noopener noreferrer">GitHub Pages ↗</a><a href="https://github.com/gujxngp-web/daejeon_01" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></li>
+            <li class="stu-member"><div class="stu-m-head"><b>이○은</b><span class="stu-handle">@yye60606</span><span class="stu-team-tag">5조</span></div><div class="stu-links"><a href="https://github.com/yye60606/hospital-content-helper" target="_blank" rel="noopener noreferrer">병원 콘텐츠 기획 도우미 ↗</a><a href="https://github.com/yye60606/yye60606" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></li>
+            <li class="stu-member"><div class="stu-m-head"><b>이○현</b><span class="stu-handle">@Lee-Jae-Hyeon-0704</span></div><div class="stu-links"><a href="https://lee-jae-hyeon-0704.github.io/daejeon-bbangsi-deck/mvp.html" target="_blank" rel="noopener noreferrer">대전 빵투어 비교 MVP ↗</a><a href="https://github.com/Lee-Jae-Hyeon-0704/daejeon-bbangsi-deck" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></li>
+            <li class="stu-member"><div class="stu-m-head"><b>백○영</b><span class="stu-handle">@qorrkdud</span><span class="stu-team-tag">5조</span></div><div class="stu-links"><a href="https://qorrkdud.github.io/" target="_blank" rel="noopener noreferrer">AI 콘텐츠 포트폴리오 ↗</a><a href="https://github.com/qorrkdud/cardnews-bot" target="_blank" rel="noopener noreferrer">카드뉴스 봇 저장소 ↗</a></div></li>
+            <li class="stu-member"><div class="stu-m-head"><b>김○정</b><span class="stu-handle">@sunny6322</span></div><div class="stu-links"><a href="https://sunny6322.github.io/malatang/" target="_blank" rel="noopener noreferrer">왕푸 아저씨네 마라탕 ↗</a><a href="https://github.com/sunny6322/malatang" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></li>
+            <li class="stu-member"><div class="stu-m-head"><b>윤○원</b><span class="stu-handle">@jwjwjw6418-bit</span></div><div class="stu-links"><a href="https://jwjwjw6418-bit.github.io/lalasweet-intern-kit/" target="_blank" rel="noopener noreferrer">라라스윗 인턴 준비 자료 ↗</a><a href="https://github.com/jwjwjw6418-bit/lalasweet-intern-kit" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></li>
+            <li class="stu-member"><div class="stu-m-head"><b>박○진</b><span class="stu-handle">@HJ0814</span></div><div class="stu-links"><a href="https://HJ0814.github.io/daejeon_hj/" target="_blank" rel="noopener noreferrer">daejeon_hj 작업물 ↗</a><a href="https://github.com/HJ0814/daejeon_hj" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></li>
+            <li class="stu-member"><div class="stu-m-head"><b>김○선</b><span class="stu-handle">@vivianakim</span><span class="stu-team-tag">1조</span></div><div class="stu-links"><a href="https://vivianakim.github.io/clinic-lead-prioritization/" target="_blank" rel="noopener noreferrer">어느 안과에 먼저 갈까 ↗</a><a href="https://matchdesk-orcin.vercel.app" target="_blank" rel="noopener noreferrer">MatchDesk ↗</a><a href="https://github.com/vivianakim/clinic-lead-prioritization" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></li>
+            <li class="stu-member"><div class="stu-m-head"><b>김○진</b><span class="stu-handle">@zipry123-debug</span></div><div class="stu-links"><a href="https://github.com/zipry123-debug" target="_blank" rel="noopener noreferrer">GitHub 프로필 ↗</a><a href="https://github.com/zipry123-debug/daejeon_01" target="_blank" rel="noopener noreferrer">daejeon_01 저장소 ↗</a><a href="https://github.com/zipry123-debug/my-ai-work" target="_blank" rel="noopener noreferrer">my-ai-work 저장소 ↗</a></div></li>
+            <li class="stu-member"><div class="stu-m-head"><b>임○민</b><span class="stu-handle">@tnalsgksl-coder</span><span class="stu-team-tag">2조</span></div><div class="stu-links"><a href="https://github.com/tnalsgksl-coder/daejeon_01" target="_blank" rel="noopener noreferrer">GitHub 저장소 ↗</a><a href="https://github.com/tnalsgksl-coder/daejeon_01/tree/main/%EB%82%98%EC%9D%98_AI%EC%97%85%EB%AC%B4" target="_blank" rel="noopener noreferrer">나의_AI업무 폴더 ↗</a></div></li>
+            <li class="stu-member"><div class="stu-m-head"><b>주○현</b><span class="stu-handle">@sohyunn0912-web</span><span class="stu-team-tag">1조</span></div><div class="stu-links"><a href="https://github.com/sohyunn0912-web" target="_blank" rel="noopener noreferrer">GitHub 프로필 ↗</a><a href="https://github.com/sohyunn0912-web/daejeon_01" target="_blank" rel="noopener noreferrer">daejeon_01 저장소 ↗</a></div></li>
+            <li class="stu-member"><div class="stu-m-head"><b>윤○수</b><span class="stu-handle">@hys0870-creator</span><span class="stu-team-tag">2조</span></div><div class="stu-links"><a href="https://github.com/hys0870-creator" target="_blank" rel="noopener noreferrer">GitHub 프로필 ↗</a><a href="https://github.com/hys0870-creator/marketing-portfolio" target="_blank" rel="noopener noreferrer">marketing-portfolio 저장소 ↗</a><a href="https://github.com/hys0870-creator/daejeon-01" target="_blank" rel="noopener noreferrer">daejeon-01 저장소 ↗</a></div></li>
+            <li class="stu-member"><div class="stu-m-head"><b>김○인</b><span class="stu-handle">@kyin1230-dev</span><span class="stu-team-tag">2조</span></div><div class="stu-links"><a href="https://github.com/kyin1230-dev" target="_blank" rel="noopener noreferrer">GitHub 프로필 ↗</a><a href="https://github.com/kyin1230-dev/daejeon_01" target="_blank" rel="noopener noreferrer">daejeon_01 저장소 ↗</a></div></li>
+            <li class="stu-member"><div class="stu-m-head"><b>윤○은</b><span class="stu-handle">@cod5591-collab</span></div><div class="stu-links"><a href="https://github.com/cod5591-collab" target="_blank" rel="noopener noreferrer">GitHub 프로필 ↗</a></div></li>
+          </ul>
+          <p class="ig-cap">※ 개인정보 보호를 위해 이름은 성씨+○ 이니셜로 표기하고, 공개 GitHub 핸들만 함께 적었습니다. 전체 27명(현원 26명) 중 공개 GitHub 또는 배포 페이지가 확인된 20명만 수록했습니다. 로그인이 필요한 Claude 아티팩트 링크와 404·비공개 링크는 제외했습니다. 링크 상태는 2026-12-28 기준입니다.</p>
+        </div>
+      </details>
+    </div>
+  </section>
+
   <!-- 05 COPY BOXES -->
   <section class="card sec" id="approval" aria-labelledby="approval-title">
     <span class="sb7-tag">담당자용 복붙 키트 · 공적 문체</span>
     <div class="sec-head">
       <span class="sec-num">05</span>
-      <h2 class="sec-title" id="approval-title">PM 품의·공모 문구 복붙 박스 — 버튼 한 번으로 끝</h2>
+      <h2 class="sec-title" id="approval-title">PM 품의·공모 문구 복붙 박스 — <span class="hl">버튼 한 번으로 끝</span></h2>
       <span class="sec-hint">결재자·심사위원이 바로 읽는 단정한 문체로 정리했습니다</span>
     </div>
 
@@ -744,8 +1677,8 @@
   <!-- 06 CTA -->
   <section class="cta" id="contact" aria-labelledby="cta-title">
     <span class="sec-num">06</span>
-    <h2 id="cta-title">15분 핏 체크 콜 — 이 과정에 맞는 강사인지 15분이면 확인합니다</h2>
-    <p class="cta-lead">기관·과정명만 있으면 충분합니다. 아래 이메일 버튼을 누르거나 요청 양식을 복사해 보내주세요. 평일 점심·오후 또는 저녁 7~10시 Zoom·유선 통화로 맞춰 드립니다.</p>
+    <h2 id="cta-title">15분 핏 체크 콜 — 이 과정에 맞는 강사인지 <span class="hl hl-dark">15분이면 확인합니다</span></h2>
+    <p class="cta-lead"><span class="hl hl-dark">기관·과정명만 있으면 충분합니다.</span> 아래 이메일 버튼을 누르거나 요청 양식을 복사해 보내주세요. 평일 점심·오후 또는 저녁 7~10시 Zoom·유선 통화로 맞춰 드립니다.</p>
 
     <div class="cta-actions">
       <a class="btn-mail" href="mailto:kj.park4673@gmail.com?subject=%5B%EA%B0%95%EC%9D%98%20%EB%AC%B8%EC%9D%98%5D%2015%EB%B6%84%20%ED%95%8F%20%EC%B2%B4%ED%81%AC%20%EC%BD%9C%20%EC%9A%94%EC%B2%AD">
@@ -918,7 +1851,7 @@
   </div>
 </div>
 
-<script id="orgModalData" type="application/json">[{"id":"snu","name":"서울대 창업지원센터","short":"서울대학교의 교원·학생·동문과 초기 창업기업을 전 주기로 지원하는 대학 창업 지원 기관 — 창업보육·액셀러레이팅·IR·글로벌 진출까지","url":"https://campustown.snu.ac.kr/","biz":["창업 전 주기 지원 — 창업보육센터 8개 센터 총괄, 창업 멘토링, 경영지원(법무·노무·세금), 창업경진대회(더 비기닝·비 더 로켓)","액셀러레이팅 — SNU BIG SCALE-UP, SNU IR CLUB(IR Meet-Up·IR Day·IR OfficeHour), 동문창업네트워크·아지트(AZIT)","초기 창업기업 육성 — AI Market Fit, AI Growth Lab, 오피스아워(1:1 멘토링), START-UP 아카데미(기초 START·심화 UP), 창업(UP) 아카데미","거점 — 서울대 관악캠퍼스·관악 창업 거점과 서울바이오허브 등 서울 창업 생태계 연계"],"mentoring":[{"when":"2025.07.03","title":"창업(UP) 아카데미 7회차 — 비즈니스모델·KPI 설계 특강","detail":"초기 창업기업 대상 — 비즈니스모델 정리와 엑셀 20가지 KPI 지표 시뮬레이션으로 1년 영업이익 예측."},{"when":"2025.11.18","title":"오피스아워 1:1 멘토링","detail":"개인 SNS·퍼포먼스 마케팅 전략, 앱테크 서비스 마케팅 전략 상담 — 기업별 1page 컨설팅 요약 보고서 전달."},{"when":"2025.12","title":"오피스아워 멘토링 (온라인)","detail":"12월 오피스아워 멘토 — 온라인(Zoom) 1:1 기업 멘토링 및 멘토링 보고서 제출."},{"when":"2026.04~07","title":"AI Market Fit 운영 총괄 — 그룹 워크숍 3회 · 기업별 1:1 컨설팅 6회차","detail":"3개월 과정(창업 10개사). OT·케이스 스터디 → 그룹 워크숍 3회 → 기업별 1:1 컨설팅 6회차 → 7/24 Closing Day. 주제 — 시장 검증(PMF) 판단 기준, 수익성 검증, 비즈니스모델 설계, 가격 설계·재무 모델링 시뮬레이션."},{"when":"2026.07~10","title":"AI Growth Lab — 기업별 1:1 코칭 멘토(1~3회차)","detail":"수익성 검증·비즈니스모델·KPI·가격 설계 1:1 코칭 — 기업별 코칭 시트와 컨설팅 보고서(1~3회차) 작성."},{"when":"2026.08.26","title":"8월 오피스아워 멘토링 (3개사)","detail":"고객 확보 전략 · AI 에이전트 기반 세일즈 · 마케팅 타겟 키워드 도출 및 네이버·쿠팡 키워드 광고 세팅."}],"note":"Gmail·Drive·Slides·Sheets 1차 기록에서 확인된 내용만 표시합니다."},{"id":"seoulccei","name":"서울창조경제혁신센터","short":"서울의 공공 액셀러레이터 — 오픈이노베이션, 투자 연계, 스타트업빌리지(S.Villiage) 등 창업 공간·육성 프로그램을 운영","url":"https://ccei.creativekorea.or.kr/seoul/main.do","biz":["오픈이노베이션 — S.Stage(대·중견기업–스타트업 1:1 미팅·협업), 테크·신산업 발굴","투자·구주거래 연계 — S.Lounge(IR·구주거래마켓), 협력 투자사 연계","공간·육성 — 스타트업빌리지(S.Villiage) 입주 지원, 서울창업센터 관악(서울시 위수탁), S.Class·웰컴데이","정부·지자체 연계 — 초기창업패키지, 재도전성공패키지 등"],"mentoring":[{"when":"2023.09.21","title":"스타트업빌리지 S클래스 — BEP·영업이익 흑자 시대의 재무 KPI·수익성 지표","detail":"창업가·스타트업 경영진·투자자가 주목해야 할 재무 KPI 숫자와 수익성 그로스지표 해설(2시간)."},{"when":"2024.11.21","title":"스타트업빌리지 S클래스 강연 (재초빙)","detail":"참여기업 대상 강연 — 2023.09에 이어 2024.11 연속 출강."}],"note":"Gmail·Drive 1차 기록에서 확인된 2023.09 · 2024.11 2회 출강만 표시합니다."},{"id":"gangwonccei","name":"강원창조경제혁신센터","short":"강원특별자치도의 공공 액셀러레이터 — 창업 교육·보육·투자와 지역 특화 지원사업을 운영","url":"https://ccei.creativekorea.or.kr/gangwon/main.do","biz":["강원 BRIDGE 아카데미 — 예비·초기 창업자 실무 중심 창업 교육","공공 액셀러레이터 — 지역 창업기업 발굴·보육·투자 연계","지역 특화 지원 — 소상공인 생활문화혁신지원사업 등 지역 사업 평가·육성"],"mentoring":[{"when":"2026.06.24~25","title":"2026년 소상공인 생활문화혁신지원사업 발표평가 심사위원 — [홈앤리빙 및 기타 분과]","detail":"강원창조경제혁신센터 본원(춘천)에서 양일간 발표평가 심사 — 지역 소상공인·생활문화 혁신 과제 평가."}],"note":"Gmail 1차 기록(평가 안내·평가시트·감사 메일)에서 확인된 내용만 표시합니다."},{"id":"iaccel","name":"인포뱅크 아이엑셀 (iAccel)","short":"인포뱅크의 투자사업 부문 — 중소벤처기업부 팁스(TIPS)·딥테크 팁스·스케일업 팁스 운영사이자 초기 기술창업기업 액셀러레이터","url":"https://www.infobank.net/iAccel","biz":["투자 — AI·빅데이터·ICT·콘텐츠·뷰티·바이오·헬스케어·클린테크·소재·부품·장비 등 초기 기술기업 투자","팁스(TIPS)·딥테크 팁스·스케일업 팁스 운영사 — R&D·정부지원사업 매칭, 후속 투자 유치, 멘토링·전문가 네트워크 지원","자체 보육 — 99도씨(99°C) 배치(창업 3년 이내 초기팀 대상), 초기창업패키지(민간투자매칭형)","실적 — 누적 324개사 투자·224개사 TIPS 매칭 · 2024년 TIPS 유공 중기부 장관 표창 · 3년 연속 A등급"],"mentoring":[{"when":"2024.09.03","title":"99도씨 배치 프로그램 특강 — 「초기 스타트업의 비즈니스모델·KPI 수립/관리」","detail":"2024 프리팁스(시드트랙) 99도씨 배치 참여기업 대상 3시간 특강."},{"when":"2024.10~11","title":"99도씨 배치 참여기업 1:1 KPI 멘토링","detail":"기업별 1:1 KPI 수립 멘토링(2024.10.07~11.15) — 멘토링 최종보고서 7개사 제출."},{"when":"2025.07.02","title":"홍릉특구 GRaND-K 창업학교 공통교육 — 「초기 스타트업의 비즈니스모델 및 KPI 수립·관리」","detail":"서울바이오허브 컨퍼런스홀B · 예비 20팀·초기 20팀(바이오 30%) 대상 2시간 특강."},{"when":"2025.10~12","title":"초기창업패키지(민간투자매칭형) Officehours — KPI 1:1 컨설팅","detail":"참여기업 대상 1:1 KPI 설계 멘토링·컨설팅 일지 작성."},{"when":"2026.02~04","title":"판교·홍릉 초기스타트업 코칭 — IR·재무모델·KPI 지표 설계","detail":"판교 코칭 8개사 IR 자료(2026.02) · 가치 사다리 실습 기반 비즈니스모델·지표 파이낸셜 모델링 연습(2026.04) · AI 시대 비즈니스모델 설계 특강(2026.01)."},{"when":"2026.06~07","title":"홍릉 초기스타트업 특강 — 수익성 검증·비즈니스모델 설계·주요 KPI 설계","detail":"「AI시대 초기스타트업 PMF를 위한 수익성 판단·시장 검증, 비즈니스모델 설계와 KPI 지표 숫자 변화 예측」(2026.06) → 후속 전달용 「흑자경영을 위한 초기 비즈니스 모델설계와 KPI 지표설계」(2026.07.29 갱신) — 매출 = 트래픽 × 구매전환율 × 건당 구매액 × 재구매율 분해와 KPI 설계."}],"note":"Gmail·Drive·Slides·Sheets 1차 기록에서 확인된 내용만 표시합니다."},{"id":"tbz","name":"TBZ 파트너스 (구 머스트액셀러레이터)","short":"인천 기반 글로벌 액셀러레이터 — 바이오·헬스케어·딥테크·친환경 스타트업 발굴·투자·글로벌 진출 지원(2007년 설립, 2025년 티비지파트너스로 사명 변경)","url":"https://www.tbzpartners.co/","biz":["액셀러레이팅·투자 — 초기·스케일업·글로벌 단계별 맞춤 지원, 개인투자조합·벤처투자조합 운용, 2025.10 TIPS 운영사 선정","글로벌 오픈이노베이션 — 신한금융그룹 신한스퀘어브릿지 인천 위탁운영, 인천스타트업파크 거점","전문 분야 — 바이오·헬스케어, 딥테크, 친환경 등 기술기반 스타트업"],"mentoring":[{"when":"2025.12","title":"신한 스퀘어브릿지 인천(운영: TBZ 파트너스) — 기업 가격전략 코칭","detail":"2시간 기업 맞춤 코칭 — 가치 기반 가격(Value-Based Pricing), 구독·B2B 세일즈 구조, ICP·구매자 페르소나. 코칭계획안·결과보고서 작성."},{"when":"2026.09~10","title":"2026 G-Bio Growth Lab(경기 바이오스타트업 기술검증·사업화지원) — B2C 바이럴 마케팅 전략 자문","detail":"바이오·헬스케어 기업의 B2C 바이럴 마케팅 전략·구독 가격 책정 자문 — 멘토링 자문보고서 작성."}],"note":"Gmail·Drive 1차 기록에서 확인된 내용만 표시합니다."},{"id":"hongneung","name":"홍릉 AI바이오센터","short":"서울홍릉강소연구개발특구(서울 유일)와 서울바이오허브를 축으로 한 바이오·AI 창업 거점 — KIST·고려대·경희대가 기술핵심기관으로 참여","url":"https://www.hongneung.re.kr/","biz":["강소연구개발특구 — 과학기술정보통신부 지정(서울 유일), 서울특별시·동대문구 조성, KIST·고려대·경희대 기술핵심기관","창업 교육·보육 — GRaND-K 창업학교(예비·초기 창업팀 공통교육·멘토링), 홍릉벤처스튜디오, 이노테크 발굴·지원","성장·글로벌 — 홍릉 스케일업, 글로벌 이노베이션 브리지, 홍릉 벤처지원 플랫폼","거점 — 서울바이오허브(동대문구 회기로) 컨퍼런스홀·입주 연구·창업 공간 (seoulbiohub.kr)"],"mentoring":[{"when":"2025.07.02","title":"2025 홍릉특구 GRaND-K 창업학교 공통교육 — 「초기 스타트업의 비즈니스모델 및 KPI 수립·관리」","detail":"서울바이오허브 컨퍼런스홀B · 예비 20팀·초기 20팀(바이오 30%) 대상 2시간 특강 (운영: 인포뱅크 아이엑셀)."},{"when":"2026.06.17","title":"2026 홍릉강소특구 GRaND-K 창업학교 공통교육 — 「초기 스타트업의 비즈니스모델 및 KPI 수립·관리」","detail":"서울바이오허브 · 예비 창업자 30명·초기 창업기업 30개사 대상 2시간 특강 — 수익성 검증, 비즈니스모델 설계, KPI 지표 설계."}],"note":"Gmail·Slides 1차 기록에서 확인된 내용만 표시합니다."},{"id":"mspe","name":"글로벌 투자사 모건스탠리 PE","short":"글로벌 투자은행 모건스탠리의 사모펀드(Private Equity) 부문 — 아시아·한국 소비재·유통 기업에 성장자본 투자와 경영 자문","url":"https://www.morganstanley.com/","biz":["Private Equity — 기관·사모펀드(PE) 투자, 아시아·한국 시장 성장자본·경영권 투자","포트폴리오사 가치 제고 — 디지털·이커머스 전환, 마케팅·가격 전략, 수익성 개선 자문","글로벌 대체투자 플랫폼 — Private Equity·Private Credit·Real Assets 등 운용"],"mentoring":[{"when":"2021.02~04","title":"포트폴리오사 온라인·이커머스 광고 효율 자문","detail":"몰별·채널별 매출·광고비 데이터 검토, 네이버 스마트스토어·오픈마켓 광고 효율(광고비율)·ROAS 진단, 이커머스 채널 전략·과제 도출."},{"when":"2021.03","title":"온라인·이커머스 전환 전략 미팅·자료 리뷰","detail":"채널·품목별 매출·영업이익 구조 점검 및 실행 과제 분류(영업 실행 가능 영역 vs 협업 필요 영역) — 포트폴리오사 온라인 성장 과제 정리."},{"when":"2026.06","title":"ROAS 시뮬레이션 시트(자문용) 작성","detail":"「모건스탠리 자문용. ROAS 시뮬레이션」 시트(Drive) 작성 — 광고 효율·수익성 시나리오 모델링."}],"note":"Gmail·Drive 1차 기록에서 확인된 내용만 표시합니다."},{"id":"dcamp","name":"은행연합회 D.CAMP","short":"은행권청년창업재단(디캠프) — 국내 금융기관이 공동 설립한 스타트업 인큐베이팅 재단(2012년 설립)","url":"https://dcamp.kr/","biz":["투자 — 디캠프 배치 프로그램, 데모데이, 투자 연계","공간 — 선릉·마포(프론트원) 캠퍼스, 입주·보육 프로그램","액셀러레이팅 — 성장 코칭·오피스아워, 패밀리 서비스(법무·세무·회계·특허)","글로벌 — Pre-US(미국), 일본 오픈이노베이션 등 글로벌 진출 지원 · 정책 펀드 출자"],"mentoring":[{"when":"2022.03.24~25","title":"D.CAMP OfficeHours(Group) — 「스마트 프라이싱」 2일 그룹 특강","detail":"마포 프론트원 · 입주사·패밀리사 대상 2일(1부·2부) 그룹 오피스아워 — 유닛 이코노믹스·가격 체계 진단, 프라이싱 전략, 참가팀 사전질문·사례 기반 피드백."}],"note":"Gmail 1차 기록에서 확인된 내용만 표시합니다."},{"id":"shinhanvc","name":"신한벤처투자","short":"신한금융그룹 계열 벤처캐피털 — 국내외 유망 기업 발굴·투자와 경영지원·컨설팅·M&A 지원(2000년 설립, 2021년 신한벤처투자로 사명 변경)","url":"https://www.shinhanvc.com/kr","biz":["벤처투자 — 바이오·헬스케어, 핀테크·이커머스, 게임·콘텐츠·미디어, ICT·디지털, 제조·서비스 등 성장기업 투자","펀드 조성·운용 — 벤처투자조합 운용, 세컨더리 펀드, 신한금융그룹 협업 펀드","TIPS 운영사(2024.07 선정) — 스타트업 발굴·투자·육성·협업의 생애 주기 지원","신한금융그룹 스타트업 육성 — 신한퓨처스랩·신한스퀘어브릿지 운영"],"mentoring":[],"noRecord":"Gmail·Drive·Slides·Sheets 1차 기록에서 확인된 멘토링·특강 수행 기록은 아직 확인되지 않았습니다.","note":""},{"id":"shinhanfl","name":"신한퓨처스랩","short":"신한금융그룹의 스타트업 육성 프로그램 — 금융권 최초의 스타트업 액셀러레이터(2015년 출범), 협업 트랙·육성 트랙으로 그룹사 협업과 투자를 연계","url":"https://futureslab.kr/","biz":["협업 트랙 — 신한금융그룹사와의 협업·연계 중심(핀테크·AI·블록체인·데이터 분석·콘텐츠·인슈어테크·혁신기술)","육성 트랙 — 초기 기업 투자 및 TIPS 연계, 글로벌 진출 등 스케일업 지원(청년기업 트랙 운영)","운영 — 신한벤처투자가 운영, 매년 정기 모집(서류·인터뷰 심사 → 웰컴데이 → 데모데이)","글로벌 — 베트남·인도네시아·일본 등 현지 거점 및 글로벌 펀드 연계"],"mentoring":[],"noRecord":"Gmail·Drive·Slides·Sheets 1차 기록에서 확인된 멘토링·특강 수행 기록은 아직 확인되지 않았습니다.","note":""},{"id":"bluepoint","name":"블루포인트파트너스","short":"초기 스타트업 전문 액셀러레이터·벤처캐피털 — Seed에서 Pre-A·Series A까지 기술기반 초기 창업기업을 발굴·투자·보육","url":"https://bluepoint.ac/","biz":["초기 투자 — Seed ~ Pre-A·Series A, 기술기반 초기 스타트업 투자","보육 — 초기 스타트업 배치 프로그램·액셀러레이팅(Blue School), 동문 네트워크","TIPS 운영사 — 기술창업 지원·정부지원사업 연계, 글로벌 진출·후속 투자 지원"],"mentoring":[{"when":"2022","title":"프라이싱 강의·프라이싱 전략 그룹코칭","detail":"본인 발송 메일(2022.07) 기록 — 세부 일정·회차·강연 제목은 1차 기록에서 추가 확인되지 않음."}],"note":"Gmail 1차 기록에서 확인된 범위만 표시합니다."},{"id":"futureplay","name":"퓨처플레이","short":"딥테크 전문 액셀러레이터·벤처캐피털 — 기술기반 초기 스타트업을 발굴·투자·보육하고 대기업 오픈이노베이션을 연계","url":"https://futureplay.co/","biz":["투자 — Seed ~ Series B, 딥테크·AI·헬스케어·콘텐츠 등 기술기반 스타트업","액셀러레이팅 — 초기 보육(Zero to One), TIPS 전 트랙 운영사","오픈이노베이션 — 대기업·중견기업과의 사업 협력·검증(PoC) 매칭"],"mentoring":[{"when":"2022","title":"프라이싱 강의·프라이싱 전략 그룹코칭","detail":"본인 발송 메일(2022.07) 기록 — 세부 일정·회차·강연 제목은 1차 기록에서 추가 확인되지 않음."}],"note":"Gmail 1차 기록에서 확인된 범위만 표시합니다."},{"id":"orangeplanet","name":"오렌지플래닛 (스마일게이트 오렌지플래닛 창업재단)","short":"스마일게이트 창업재단 — 예비·초기 창업팀을 단계별로 보육하는 국내 대표 민간 창업재단(2014년 출범, 2021년 독립법인 재단)","url":"https://www.orangeplanet.or.kr/","biz":["단계별 보육 — 오렌지가든(예비) → 오렌지팜 → 오렌지밸리 → 오렌지포트(스케일업·글로벌), 강남·부산·전주 센터 운영","온라인 인큐베이팅 — 러닝메이트(온라인 멘토링·교육), 패밀리사 네트워크(약 400개)","창업 생태계 — 창업경진대회, 데모데이, VC·대기업 협력(투자는 스마일게이트인베스트먼트 등 계열 투자사와 연계)"],"mentoring":[{"when":"2025.12~2026.01","title":"하반기 비즈니스모델·KPI 멘토링 프로그램 — 멘토","detail":"Kick-off(12.05) → 비즈니스모델·KPI 워크숍(12.12) → 1회차 그룹 멘토링(2026.01.07) → 2·3회차 1:1 멘토링(01.13·14·20·22) — 팀별 비즈니스모델 구조·선행 KPI·재무 시뮬레이션·가격 전략."},{"when":"2026.05","title":"오렌지플래닛 역삼 — 비즈니스모델·KPI 설계 멘토링","detail":"재무 시뮬레이션 기반 비즈니스모델 검증 — 비즈니스모델·KPI 설계 강의와 기업별 코칭 시트·시뮬레이션."}],"note":"Gmail·Drive·Slides·Sheets 1차 기록에서 확인된 내용만 표시합니다."}]</script>
+<script id="orgModalData" type="application/json">[{"id":"snu","name":"서울대 창업지원센터","short":"서울대학교의 교원·학생·동문과 초기 창업기업을 전 주기로 지원하는 대학 창업 지원 기관 — 창업보육·액셀러레이팅·IR·글로벌 진출까지","url":"https://campustown.snu.ac.kr/","biz":["창업 전 주기 지원 — 창업보육센터 8개 센터 총괄, 창업 멘토링, 경영지원(법무·노무·세금), 창업경진대회(더 비기닝·비 더 로켓)","액셀러레이팅 — SNU BIG SCALE-UP, SNU IR CLUB(IR Meet-Up·IR Day·IR OfficeHour), 동문창업네트워크·아지트(AZIT)","초기 창업기업 육성 — AI Market Fit, AI Growth Lab, 오피스아워(1:1 멘토링), START-UP 아카데미(기초 START·심화 UP), 창업(UP) 아카데미","거점 — 서울대 관악캠퍼스·관악 창업 거점과 서울바이오허브 등 서울 창업 생태계 연계"],"mentoring":[{"when":"2025.07.03","title":"창업(UP) 아카데미 7회차 — 비즈니스모델·KPI 설계 특강","detail":"초기 창업기업 대상 — 비즈니스모델 정리와 엑셀 20가지 KPI 지표 시뮬레이션으로 1년 영업이익 예측."},{"when":"2025.11.18","title":"오피스아워 1:1 멘토링","detail":"개인 SNS·퍼포먼스 마케팅 전략, 앱테크 서비스 마케팅 전략 상담 — 기업별 1page 컨설팅 요약 보고서 전달."},{"when":"2025.12","title":"오피스아워 멘토링 (온라인)","detail":"12월 오피스아워 멘토 — 온라인(Zoom) 1:1 기업 멘토링 및 멘토링 보고서 제출."},{"when":"2026.04~07","title":"AI Market Fit 운영 총괄 — 그룹 워크숍 3회 · 기업별 1:1 컨설팅 6회차","detail":"3개월 과정(창업 10개사). OT·케이스 스터디 → 그룹 워크숍 3회 → 기업별 1:1 컨설팅 6회차 → 7/24 Closing Day. 주제 — 시장 검증(PMF) 판단 기준, 수익성 검증, 비즈니스모델 설계, 가격 설계·재무 모델링 시뮬레이션."},{"when":"2026.07~10","title":"AI Growth Lab — 기업별 1:1 코칭 멘토(1~3회차)","detail":"수익성 검증·비즈니스모델·KPI·가격 설계 1:1 코칭 — 기업별 코칭 시트와 컨설팅 보고서(1~3회차) 작성."},{"when":"2026.08.26","title":"8월 오피스아워 멘토링 (3개사)","detail":"고객 확보 전략 · AI 에이전트 기반 세일즈 · 마케팅 타겟 키워드 도출 및 네이버·쿠팡 키워드 광고 세팅."}],"note":"Gmail·Drive·Slides·Sheets 1차 기록에서 확인된 내용만 표시합니다."},{"id":"seoulccei","name":"서울창조경제혁신센터","short":"서울의 공공 액셀러레이터 — 오픈이노베이션, 투자 연계, 스타트업빌리지(S.Villiage) 등 창업 공간·육성 프로그램을 운영","url":"https://ccei.creativekorea.or.kr/seoul/main.do","biz":["오픈이노베이션 — S.Stage(대·중견기업–스타트업 1:1 미팅·협업), 테크·신산업 발굴","투자·구주거래 연계 — S.Lounge(IR·구주거래마켓), 협력 투자사 연계","공간·육성 — 스타트업빌리지(S.Villiage) 입주 지원, 서울창업센터 관악(서울시 위수탁), S.Class·웰컴데이","정부·지자체 연계 — 초기창업패키지, 재도전성공패키지 등"],"mentoring":[{"when":"2023.09.21","title":"스타트업빌리지 S클래스 — BEP·영업이익 흑자 시대의 재무 KPI·수익성 지표","detail":"창업가·스타트업 경영진·투자자가 주목해야 할 재무 KPI 숫자와 수익성 그로스지표 해설(2시간)."},{"when":"2024.11.21","title":"스타트업빌리지 S클래스 강연 (재초빙)","detail":"참여기업 대상 강연 — 2023.09에 이어 2024.11 연속 출강."}],"note":"Gmail·Drive 1차 기록에서 확인된 2023.09 · 2024.11 2회 출강만 표시합니다."},{"id":"gangwonccei","name":"강원창조경제혁신센터","short":"강원특별자치도의 공공 액셀러레이터 — 창업 교육·보육·투자와 지역 특화 지원사업을 운영","url":"https://ccei.creativekorea.or.kr/gangwon/main.do","biz":["강원 BRIDGE 아카데미 — 예비·초기 창업자 실무 중심 창업 교육","공공 액셀러레이터 — 지역 창업기업 발굴·보육·투자 연계","지역 특화 지원 — 소상공인 생활문화혁신지원사업 등 지역 사업 평가·육성"],"mentoring":[{"when":"2026.06.24~25","title":"2026년 소상공인 생활문화혁신지원사업 발표평가 심사위원 — [홈앤리빙 및 기타 분과]","detail":"강원창조경제혁신센터 본원(춘천)에서 양일간 발표평가 심사 — 지역 소상공인·생활문화 혁신 과제 평가."}],"note":"Gmail 1차 기록(평가 안내·평가시트·감사 메일)에서 확인된 내용만 표시합니다."},{"id":"iaccel","name":"인포뱅크 아이엑셀 (iAccel)","short":"인포뱅크의 투자사업 부문 — 중소벤처기업부 팁스(TIPS)·딥테크 팁스·스케일업 팁스 운영사이자 초기 기술창업기업 액셀러레이터","url":"https://www.infobank.net/iAccel","biz":["투자 — AI·빅데이터·ICT·콘텐츠·뷰티·바이오·헬스케어·클린테크·소재·부품·장비 등 초기 기술기업 투자","팁스(TIPS)·딥테크 팁스·스케일업 팁스 운영사 — R&D·정부지원사업 매칭, 후속 투자 유치, 멘토링·전문가 네트워크 지원","자체 보육 — 99도씨(99°C) 배치(창업 3년 이내 초기팀 대상), 초기창업패키지(민간투자매칭형)","실적 — 누적 324개사 투자·224개사 TIPS 매칭 · 2024년 TIPS 유공 중기부 장관 표창 · 3년 연속 A등급"],"mentoring":[{"when":"2024.09.03","title":"99도씨 배치 프로그램 특강 — 「초기 스타트업의 비즈니스모델·KPI 수립/관리」","detail":"2024 프리팁스(시드트랙) 99도씨 배치 참여기업 대상 3시간 특강."},{"when":"2024.10~11","title":"99도씨 배치 참여기업 1:1 KPI 멘토링","detail":"기업별 1:1 KPI 수립 멘토링(2024.10.07~11.15) — 멘토링 최종보고서 7개사 제출."},{"when":"2025.07.02","title":"홍릉특구 GRaND-K 창업학교 공통교육 — 「초기 스타트업의 비즈니스모델 및 KPI 수립·관리」","detail":"서울바이오허브 컨퍼런스홀B · 예비 20팀·초기 20팀(바이오 30%) 대상 2시간 특강."},{"when":"2025.10~12","title":"초기창업패키지(민간투자매칭형) Officehours — KPI 1:1 컨설팅","detail":"참여기업 대상 1:1 KPI 설계 멘토링·컨설팅 일지 작성."},{"when":"2026.02~04","title":"판교·홍릉 초기스타트업 코칭 — IR·재무모델·KPI 지표 설계","detail":"판교 코칭 8개사 IR 자료(2026.02) · 가치 사다리 실습 기반 비즈니스모델·지표 파이낸셜 모델링 연습(2026.04) · AI 시대 비즈니스모델 설계 특강(2026.01)."},{"when":"2026.06~07","title":"홍릉 초기스타트업 특강 — 수익성 검증·비즈니스모델 설계·주요 KPI 설계","detail":"「AI시대 초기스타트업 PMF를 위한 수익성 판단·시장 검증, 비즈니스모델 설계와 KPI 지표 숫자 변화 예측」(2026.06) → 후속 전달용 「흑자경영을 위한 초기 비즈니스 모델설계와 KPI 지표설계」(2026.07.29 갱신) — 매출 = 트래픽 × 구매전환율 × 건당 구매액 × 재구매율 분해와 KPI 설계."}],"note":"Gmail·Drive·Slides·Sheets 1차 기록에서 확인된 내용만 표시합니다."},{"id":"tbz","name":"TBZ 파트너스 (구 머스트액셀러레이터)","short":"인천 기반 글로벌 액셀러레이터 — 바이오·헬스케어·딥테크·친환경 스타트업 발굴·투자·글로벌 진출 지원(2007년 설립, 2025년 티비지파트너스로 사명 변경)","url":"https://www.tbzpartners.co/","biz":["액셀러레이팅·투자 — 초기·스케일업·글로벌 단계별 맞춤 지원, 개인투자조합·벤처투자조합 운용, 2025.10 TIPS 운영사 선정","글로벌 오픈이노베이션 — 신한금융그룹 신한스퀘어브릿지 인천 위탁운영, 인천스타트업파크 거점","전문 분야 — 바이오·헬스케어, 딥테크, 친환경 등 기술기반 스타트업"],"mentoring":[{"when":"2025.12","title":"신한 스퀘어브릿지 인천(운영: TBZ 파트너스) — 기업 가격전략 코칭","detail":"2시간 기업 맞춤 코칭 — 가치 기반 가격(Value-Based Pricing), 구독·B2B 세일즈 구조, ICP·구매자 페르소나. 코칭계획안·결과보고서 작성."},{"when":"2026.09~10","title":"2026 G-Bio Growth Lab(경기 바이오스타트업 기술검증·사업화지원) — B2C 바이럴 마케팅 전략 자문","detail":"바이오·헬스케어 기업의 B2C 바이럴 마케팅 전략·구독 가격 책정 자문 — 멘토링 자문보고서 작성."}],"note":"Gmail·Drive 1차 기록에서 확인된 내용만 표시합니다."},{"id":"hongneung","name":"홍릉 AI바이오센터","short":"서울홍릉강소연구개발특구(서울 유일)와 서울바이오허브를 축으로 한 바이오·AI 창업 거점 — KIST·고려대·경희대가 기술핵심기관으로 참여","url":"https://www.hongneung.re.kr/","biz":["강소연구개발특구 — 과학기술정보통신부 지정(서울 유일), 서울특별시·동대문구 조성, KIST·고려대·경희대 기술핵심기관","창업 교육·보육 — GRaND-K 창업학교(예비·초기 창업팀 공통교육·멘토링), 홍릉벤처스튜디오, 이노테크 발굴·지원","성장·글로벌 — 홍릉 스케일업, 글로벌 이노베이션 브리지, 홍릉 벤처지원 플랫폼","거점 — 서울바이오허브(동대문구 회기로) 컨퍼런스홀·입주 연구·창업 공간 (seoulbiohub.kr)"],"mentoring":[{"when":"2025.07.02","title":"2025 홍릉특구 GRaND-K 창업학교 공통교육 — 「초기 스타트업의 비즈니스모델 및 KPI 수립·관리」","detail":"서울바이오허브 컨퍼런스홀B · 예비 20팀·초기 20팀(바이오 30%) 대상 2시간 특강 (운영: 인포뱅크 아이엑셀)."},{"when":"2026.06.17","title":"2026 홍릉강소특구 GRaND-K 창업학교 공통교육 — 「초기 스타트업의 비즈니스모델 및 KPI 수립·관리」","detail":"서울바이오허브 · 예비 창업자 30명·초기 창업기업 30개사 대상 2시간 특강 — 수익성 검증, 비즈니스모델 설계, KPI 지표 설계."}],"note":"Gmail·Slides 1차 기록에서 확인된 내용만 표시합니다."},{"id":"mspe","name":"글로벌 투자사 모건스탠리 PE","short":"글로벌 투자은행 모건스탠리의 사모펀드(Private Equity) 부문 — 아시아·한국 소비재·유통 기업에 성장자본 투자와 경영 자문","url":"https://www.morganstanley.com/","biz":["Private Equity — 기관·사모펀드(PE) 투자, 아시아·한국 시장 성장자본·경영권 투자","포트폴리오사 가치 제고 — 디지털·이커머스 전환, 마케팅·가격 전략, 수익성 개선 자문","글로벌 대체투자 플랫폼 — Private Equity·Private Credit·Real Assets 등 운용"],"mentoring":[{"when":"2021.02~04","title":"포트폴리오사 온라인·이커머스 광고 효율 자문","detail":"몰별·채널별 매출·광고비 데이터 검토, 네이버 스마트스토어·오픈마켓 광고 효율(광고비율)·ROAS 진단, 이커머스 채널 전략·과제 도출."},{"when":"2021.03","title":"온라인·이커머스 전환 전략 미팅·자료 리뷰","detail":"채널·품목별 매출·영업이익 구조 점검 및 실행 과제 분류(영업 실행 가능 영역 vs 협업 필요 영역) — 포트폴리오사 온라인 성장 과제 정리."},{"when":"2026.06","title":"ROAS 시뮬레이션 시트(자문용) 작성","detail":"「모건스탠리 자문용. ROAS 시뮬레이션」 시트(Drive) 작성 — 광고 효율·수익성 시나리오 모델링."}],"note":"Gmail·Drive 1차 기록에서 확인된 내용만 표시합니다."},{"id":"dcamp","name":"은행연합회 D.CAMP","short":"은행권청년창업재단(디캠프) — 국내 금융기관이 공동 설립한 스타트업 인큐베이팅 재단(2012년 설립)","url":"https://dcamp.kr/","biz":["투자 — 디캠프 배치 프로그램, 데모데이, 투자 연계","공간 — 선릉·마포(프론트원) 캠퍼스, 입주·보육 프로그램","액셀러레이팅 — 성장 코칭·오피스아워, 패밀리 서비스(법무·세무·회계·특허)","글로벌 — Pre-US(미국), 일본 오픈이노베이션 등 글로벌 진출 지원 · 정책 펀드 출자"],"mentoring":[{"when":"2022.03.24~25","title":"D.CAMP OfficeHours(Group) — 「스마트 프라이싱」 2일 그룹 특강","detail":"마포 프론트원 · 입주사·패밀리사 대상 2일(1부·2부) 그룹 오피스아워 — 유닛 이코노믹스·가격 체계 진단, 프라이싱 전략, 참가팀 사전질문·사례 기반 피드백."}],"note":"Gmail 1차 기록에서 확인된 내용만 표시합니다."},{"id":"shinhanfl","name":"신한퓨처스랩","short":"신한금융그룹의 스타트업 육성 프로그램 — 금융권 최초의 스타트업 액셀러레이터(2015년 출범), 협업 트랙·육성 트랙으로 그룹사 협업과 투자를 연계","url":"https://futureslab.kr/","biz":["협업 트랙 — 신한금융그룹사와의 협업·연계 중심(핀테크·AI·블록체인·데이터 분석·콘텐츠·인슈어테크·혁신기술)","육성 트랙 — 초기 기업 투자 및 TIPS 연계, 글로벌 진출 등 스케일업 지원(청년기업 트랙 운영)","운영 — 신한금융그룹 계열 벤처투자사가 운영, 매년 정기 모집(서류·인터뷰 심사 → 웰컴데이 → 데모데이)","글로벌 — 베트남·인도네시아·일본 등 현지 거점 및 글로벌 펀드 연계"],"mentoring":[{"when":"신한퓨처스랩 프로그램","title":"스타트업 멘토링·컨설팅 — 라카이브 · 아이이에스지 · 바이오리서치 등","detail":"신한퓨처스랩 프로그램에서 라카이브 · 아이이에스지 · 바이오리서치 등 참여 스타트업 대상 멘토링·컨설팅 진행 (본인 확인 내용 기준 — 세부 일정·회차·주제는 추가 확인 필요)."}],"note":"본인 확인 내용과 기존 1차 기록을 기준으로 표시하며, 세부 일정·회차는 추가 확인이 필요합니다."},{"id":"bluepoint","name":"블루포인트파트너스","short":"초기 스타트업 전문 액셀러레이터·벤처캐피털 — Seed에서 Pre-A·Series A까지 기술기반 초기 창업기업을 발굴·투자·보육","url":"https://bluepoint.ac/","biz":["초기 투자 — Seed ~ Pre-A·Series A, 기술기반 초기 스타트업 투자","보육 — 초기 스타트업 배치 프로그램·액셀러레이팅(Blue School), 동문 네트워크","TIPS 운영사 — 기술창업 지원·정부지원사업 연계, 글로벌 진출·후속 투자 지원"],"mentoring":[{"when":"그룹 강연·멘토링","title":"「행동심리 법칙을 이용한 퍼널전환 수치 KPI 극대화 전략」 강연 · 그룹 멘토링","detail":"행동심리 법칙을 활용해 퍼널 전환 수치와 KPI를 극대화하는 전략을 주제로 강연 및 그룹 멘토링 진행 (2022.07 본인 발송 메일 기록 · 세부 일정·회차는 추가 확인 필요)."}],"note":"Gmail 1차 기록과 본인 확인 내용을 기준으로 표시합니다."},{"id":"futureplay","name":"퓨처플레이","short":"딥테크 전문 액셀러레이터·벤처캐피털 — 기술기반 초기 스타트업을 발굴·투자·보육하고 대기업 오픈이노베이션을 연계","url":"https://futureplay.co/","biz":["투자 — Seed ~ Series B, 딥테크·AI·헬스케어·콘텐츠 등 기술기반 스타트업","액셀러레이팅 — 초기 보육(Zero to One), TIPS 전 트랙 운영사","오픈이노베이션 — 대기업·중견기업과의 사업 협력·검증(PoC) 매칭"],"mentoring":[{"when":"프로그램 멘토링","title":"인수 회사「테니지먼트」 온라인 마케팅 컨설팅","detail":"퓨처플레이가 인수한 회사 테니지먼트를 대상으로 온라인 마케팅 컨설팅 수행 (본인 확인 내용 기준 — 세부 일정·기간은 추가 확인 필요)."},{"when":"2022","title":"프라이싱 강의·프라이싱 전략 그룹코칭","detail":"본인 발송 메일(2022.07) 기록 — 세부 일정·회차·강연 제목은 1차 기록에서 추가 확인되지 않음."}],"note":"Gmail 1차 기록과 본인 확인 내용을 기준으로 표시합니다."},{"id":"orangeplanet","name":"오렌지플래닛 (스마일게이트 오렌지플래닛 창업재단)","short":"스마일게이트 창업재단 — 예비·초기 창업팀을 단계별로 보육하는 국내 대표 민간 창업재단(2014년 출범, 2021년 독립법인 재단)","url":"https://www.orangeplanet.or.kr/","biz":["단계별 보육 — 오렌지가든(예비) → 오렌지팜 → 오렌지밸리 → 오렌지포트(스케일업·글로벌), 강남·부산·전주 센터 운영","온라인 인큐베이팅 — 러닝메이트(온라인 멘토링·교육), 패밀리사 네트워크(약 400개)","창업 생태계 — 창업경진대회, 데모데이, VC·대기업 협력(투자는 스마일게이트인베스트먼트 등 계열 투자사와 연계)"],"mentoring":[{"when":"2025.12~2026.01","title":"재무 시뮬레이션 기반 비즈니스모델·KPI 검증 프로그램 — 멘토 (오렌지플래닛 역삼)","detail":"참여 스타트업 — 트리니오(자연어 기반 데이터 업무 자동화 'DANA') · 리필리(친환경 종이팩 포장재) · 람다디비(AI 지식 베이스 서버리스 검색 엔진 — Kick-off 피드백 후 참여 종료). 구성 — 팀별 Kick-off 1:1(12.04~05) → 비즈니스모델·KPI 구조 워크숍(12.12, 2시간) → 1회차 1:1 멘토링(12.15~19, 팀당 1~1.5시간) → 2회차 1:1 멘토링(01.05~09, 팀당 1시간). 주제 — 후행지표에서 선행지표 KPI 재정의, 업종별 성장 요인(B2B SaaS 가격 정책·세일즈 구조 / 이커머스 원가율·마케팅 효율 / 무형자산 서비스 재구매·LTV 구조), 비즈니스모델 구조 시각화, 엑셀 기반 재무 모델링(매출·원가·인건비·CAC·LTV 핵심 변수), 가격 전략·재무 시뮬레이션 심화 멘토링."},{"when":"2026.05","title":"오렌지플래닛 역삼 — 비즈니스모델·KPI 설계 멘토링","detail":"재무 시뮬레이션 기반 비즈니스모델 검증 — 비즈니스모델·KPI 설계 강의와 기업별 코칭 시트·시뮬레이션."}],"note":"오렌지플래닛 역삼 운영 시트(프로그램 운영 계획_new·참가팀 정보·Kick-off 피드백)와 Gmail·Drive·Slides·Sheets 1차 기록에서 확인된 내용만 표시합니다. 금액·개인정보는 제외했습니다."}]</script>
 <script>
 (function(){
   var DATA = {};
@@ -972,8 +1905,8 @@
   document.addEventListener('click', function(e){
     var t = e.target;
     if (t && t.closest) {
-      var trig = t.closest('[data-org]');
-      if (trig) { e.preventDefault(); openModal(trig.getAttribute('data-org'), trig); return; }
+      var trig = t.closest('[data-org], [data-open-org]');
+      if (trig) { e.preventDefault(); openModal(trig.getAttribute('data-org') || trig.getAttribute('data-open-org'), trig); return; }
       if (!backdrop.hidden && t.closest('[data-modal-close]')) { closeModal(); return; }
     }
     if (!backdrop.hidden && t === backdrop) closeModal();
@@ -991,6 +1924,222 @@
     }
   });
 })();
+</script>
+<script>
+(function(){
+  'use strict';
+  var docEl = document.documentElement;
+  var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  if (reduce) docEl.classList.add('reduce-motion');
+  docEl.classList.add('motion-ready');
+
+  /* ---------- scroll progress bar + hero parallax + timeline rail ---------- */
+  var bar = document.getElementById('scrollProgressBar');
+  var heroBg = document.querySelector('.hero-bg');
+  var tl = document.querySelector('.tl');
+  var tlPath = document.querySelector('.tl-path');
+  var ticking = false;
+
+  function clamp01(v){ return v < 0 ? 0 : (v > 1 ? 1 : v); }
+  function updateTimeline(){
+    if (!tl || !tlPath) return;
+    var r = tl.getBoundingClientRect();
+    var vh = window.innerHeight || docEl.clientHeight;
+    var total = r.height;
+    if (total <= 0) return;
+    var p = clamp01((vh * 0.74 - r.top) / total);
+    tlPath.style.strokeDashoffset = String(100 - p * 100);
+  }
+  function updateScroll(){
+    var vh = docEl.clientHeight || 1;
+    var max = (docEl.scrollHeight - vh);
+    var top = window.pageYOffset || docEl.scrollTop || 0;
+    var p = max > 0 ? clamp01(top / max) : 0;
+    if (bar) bar.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+    if (heroBg && !reduce) {
+      var hy = Math.min(top * 0.14, 96);
+      heroBg.style.transform = 'translate3d(0,' + hy.toFixed(1) + 'px,0)';
+    }
+    if (!reduce) updateTimeline();
+  }
+  function onScroll(){
+    if (ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(function(){ ticking = false; updateScroll(); });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  updateScroll();
+
+  /* ---------- hero KPI count-up (verified figures only) ---------- */
+  var counters = Array.prototype.slice.call(document.querySelectorAll('.kpi-count'));
+  function fmt(el, v){
+    var dec = parseInt(el.getAttribute('data-decimals') || '0', 10);
+    var num = dec > 0 ? v.toFixed(dec) : String(Math.round(v));
+    if (el.getAttribute('data-comma') === '1') {
+      var parts = num.split('.');
+      parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+      num = parts.join('.');
+    }
+    return (el.getAttribute('data-prefix') || '') + num + (el.getAttribute('data-suffix') || '');
+  }
+  function runCounters(){
+    counters.forEach(function(el){
+      var target = parseFloat(el.getAttribute('data-count'));
+      if (!isFinite(target)) return;
+      var dur = 1350;
+      var start = null;
+      function step(ts){
+        if (!start) start = ts;
+        var t = Math.min(1, (ts - start) / dur);
+        var eased = 1 - Math.pow(1 - t, 3);
+        el.textContent = fmt(el, target * eased);
+        if (t < 1) window.requestAnimationFrame(step);
+        else el.textContent = fmt(el, target);
+      }
+      el.textContent = fmt(el, 0);
+      window.requestAnimationFrame(step);
+    });
+  }
+  if (reduce) {
+    /* leave the final figures written in the HTML as-is */
+  } else if (counters.length) {
+    if ('IntersectionObserver' in window) {
+      var cio = new IntersectionObserver(function(entries){
+        entries.forEach(function(en){
+          if (en.isIntersecting) { cio.unobserve(en.target); runCounters(); }
+        });
+      }, { threshold: 0.25 });
+      var hk = document.querySelector('.hero-kpis');
+      if (hk) cio.observe(hk); else runCounters();
+    } else { runCounters(); }
+  }
+
+  /* ---------- eco hub connector lines (SVG) ---------- */
+  var ecoStage = document.getElementById('ecoStage');
+  var ecoSvg = document.getElementById('ecoLines');
+  var ecoCore = ecoStage ? ecoStage.querySelector('.eco-core') : null;
+  var ecoNodes = ecoStage ? Array.prototype.slice.call(ecoStage.querySelectorAll('.eco-node')) : [];
+  function ensureEcoPaths(){
+    if (!ecoSvg) return [];
+    var NS = 'http://www.w3.org/2000/svg';
+    while (ecoSvg.children.length < ecoNodes.length) {
+      var pth = document.createElementNS(NS, 'path');
+      pth.setAttribute('pathLength', '100');
+      ecoSvg.appendChild(pth);
+    }
+    return Array.prototype.slice.call(ecoSvg.children);
+  }
+  function drawEcoLines(){
+    if (!ecoStage || !ecoSvg || !ecoCore || !ecoNodes.length) return;
+    var paths = ensureEcoPaths();
+    var sr = ecoStage.getBoundingClientRect();
+    ecoSvg.setAttribute('width', Math.max(1, Math.round(sr.width)));
+    ecoSvg.setAttribute('height', Math.max(1, Math.round(sr.height)));
+    ecoSvg.setAttribute('viewBox', '0 0 ' + Math.max(1, Math.round(sr.width)) + ' ' + Math.max(1, Math.round(sr.height)));
+    var cr = ecoCore.getBoundingClientRect();
+    var stacked = window.innerWidth <= 900;
+    ecoNodes.forEach(function(btn, i){
+      var r = btn.getBoundingClientRect();
+      var x1, y1, x2, y2, d;
+      if (stacked) {
+        x1 = cr.left + cr.width / 2 - sr.left;
+        y1 = cr.bottom - sr.top + 2;
+        x2 = r.left + r.width / 2 - sr.left;
+        y2 = r.top - sr.top - 3;
+        var dy = Math.max(12, y2 - y1);
+        d = 'M' + x1.toFixed(1) + ' ' + y1.toFixed(1) +
+            ' C ' + x1.toFixed(1) + ' ' + (y1 + dy * 0.55).toFixed(1) + ', ' +
+            x2.toFixed(1) + ' ' + (y2 - dy * 0.55).toFixed(1) + ', ' +
+            x2.toFixed(1) + ' ' + y2.toFixed(1);
+      } else {
+        x1 = cr.right - sr.left + 3;
+        y1 = cr.top + cr.height / 2 - sr.top;
+        x2 = r.left - sr.left - 3;
+        y2 = r.top + r.height / 2 - sr.top;
+        var dx = Math.max(16, x2 - x1);
+        d = 'M' + x1.toFixed(1) + ' ' + y1.toFixed(1) +
+            ' C ' + (x1 + dx * 0.55).toFixed(1) + ' ' + y1.toFixed(1) + ', ' +
+            (x2 - dx * 0.55).toFixed(1) + ' ' + y2.toFixed(1) + ', ' +
+            x2.toFixed(1) + ' ' + y2.toFixed(1);
+      }
+      var pth = paths[i];
+      if (pth) {
+        pth.setAttribute('d', d);
+        pth.style.setProperty('--d', (i * 42) + 'ms');
+      }
+    });
+  }
+  drawEcoLines();
+  if (document.fonts && document.fonts.ready && document.fonts.ready.then) {
+    document.fonts.ready.then(function(){ window.requestAnimationFrame(drawEcoLines); });
+  }
+  var ecoResizeT = null;
+  window.addEventListener('resize', function(){
+    clearTimeout(ecoResizeT);
+    ecoResizeT = setTimeout(function(){ drawEcoLines(); }, 120);
+  });
+  window.addEventListener('load', function(){ window.requestAnimationFrame(drawEcoLines); });
+
+  /* ---------- scroll reveal (IntersectionObserver) ---------- */
+  var RV_SEL = '.sec-head, .sb7-tag, .lede, .prob, .bridge, .guide-empathy, .guide-line, .tier, .ncs-card, .retention-card, .method-card, .voice-head, .quote, .voice-cap, .step, .ev, .cap, .copybox, .cta > *, .appendix, .ig-head';
+  var rvEls = Array.prototype.slice.call(document.querySelectorAll(RV_SEL));
+  var hlEls = Array.prototype.slice.call(document.querySelectorAll('.hl'));
+  var igEls = Array.prototype.slice.call(document.querySelectorAll('[data-ig]'));
+  var tlItems = Array.prototype.slice.call(document.querySelectorAll('.tl-item'));
+
+  function revealAll(){
+    rvEls.forEach(function(el){ el.classList.add('rv-in'); });
+    hlEls.forEach(function(el){ el.classList.add('hl-in'); });
+    igEls.forEach(function(el){ el.classList.add('ig-in'); });
+    tlItems.forEach(function(el){ el.classList.add('tl-in'); });
+    if (tlPath) tlPath.style.strokeDashoffset = '0';
+  }
+  window.addEventListener('beforeprint', revealAll);
+
+  if (reduce || !('IntersectionObserver' in window)) {
+    revealAll();
+  } else {
+    rvEls.forEach(function(el){
+      el.classList.add('rv');
+      if (el.matches('.prob, .step, .ev, .cap, .quote')) {
+        var sibs = Array.prototype.filter.call(el.parentElement.children, function(c){ return c.classList.contains('rv'); });
+        var idx = sibs.indexOf(el);
+        if (idx > 0) el.style.setProperty('--d', Math.min(idx, 5) * 70 + 'ms');
+      }
+    });
+    var rvIO = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting) { en.target.classList.add('rv-in'); rvIO.unobserve(en.target); }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -4% 0px' });
+    rvEls.forEach(function(el){ rvIO.observe(el); });
+
+    var hlIO = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting) { en.target.classList.add('hl-in'); hlIO.unobserve(en.target); }
+      });
+    }, { threshold: 0.55, rootMargin: '0px 0px -6% 0px' });
+    hlEls.forEach(function(el){ hlIO.observe(el); });
+
+    var igIO = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting) { en.target.classList.add('ig-in'); igIO.unobserve(en.target); }
+      });
+    }, { threshold: 0.16, rootMargin: '0px 0px -8% 0px' });
+    igEls.forEach(function(el){ igIO.observe(el); });
+
+    var tlIO = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting) { en.target.classList.add('tl-in'); tlIO.unobserve(en.target); }
+      });
+    }, { threshold: 0.35 });
+    tlItems.forEach(function(el){ tlIO.observe(el); });
+
+    updateTimeline();
+  }
+})();
+
 </script>
 </body>
 </html>
