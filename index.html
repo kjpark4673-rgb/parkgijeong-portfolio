@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>박기정 · 첫날부터 결과물이 남는 AI·마케팅·비즈니스모델 캔버스 기획·고도화 실전 강사</title>
 <meta name="description" content="글로벌 투자사 모건스탠리 PE 포트폴리오 자문 · 서울대 창업지원센터 · CJ 주강사 · 3M · LG유플러스 — 교육 담당자·PM의 야근을 줄이는 실전 강사 박기정. 15분 핏 체크 콜.">
-<meta name="theme-color" content="#F5F5F5">
+<meta name="theme-color" content="#F8FAFC">
 <meta property="og:type" content="website">
 <meta property="og:title" content="박기정 · 첫날부터 결과물이 남는 AI·마케팅·비즈니스모델 캔버스 기획·고도화 실전 강사">
 <meta property="og:description" content="강사 한 명 잘못 골랐다가 내가 자료 다 고치는 악몽, 겪어 보셨죠? — 교육 담당자·PM을 위한 15분 핏 체크 콜.">
@@ -13,36 +13,40 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%233182F6'/%3E%3Ccircle cx='32' cy='32' r='13' fill='%23fff'/%3E%3C/svg%3E">
 <style>
   :root{
-    --bg:#F5F5F5; --card:#FFFFFF; --blue:#CC0000; --blue-soft:#FDF2F2; --blue-deep:#9D1B22;
-    --green-soft:#F5F5F5; --green:#111111; --ink:#111111; --sub:#333333; --mute:#666666;
-    --line:#E0E0E0; --soft:#F5F5F5; --red:#CC0000;
+    /* Bain-inspired: crisp white / off-white, charcoal text, sky-blue accent */
+    --bg:#F8FAFC; --card:#FFFFFF; --surface-alt:#F1F5F9;
+    --blue:#0077B6; --blue-soft:#E0F2FE; --blue-deep:#005A8C;
+    --green-soft:#F1F5F9; --green:#334155; --ink:#111827; --sub:#374151; --mute:#4B5563;
+    --line:#E2E8F0; --soft:#F1F5F9; --red:#005A8C;
+    --dark:#1F2937; --dark-2:#334155; --sky:#38BDF8; --sky-tint:#E0F2FE;
   }
   *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
   html{margin:0; padding:0; scroll-behavior:smooth; -webkit-text-size-adjust:100%;}
   body{
     margin:0; padding:0; background:var(--bg); color:var(--ink); font-size:16px;
     font-family:Pretendard,"Apple SD Gothic Neo",-apple-system,BlinkMacSystemFont,"Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
-    line-height:1.55; word-break:keep-all; overflow-wrap:anywhere; -webkit-font-smoothing:antialiased;
+    line-height:1.65; word-break:keep-all; overflow-wrap:anywhere; -webkit-font-smoothing:antialiased;
+    font-variant-numeric:tabular-nums;
   }
   a{color:inherit;}
   .wrap{max-width:1120px; margin:0 auto; padding:0 20px;}
 
   /* top bar */
-  .topbar{position:sticky; top:0; z-index:20; background:rgba(245,245,245,.88); backdrop-filter:saturate(1.4) blur(12px); -webkit-backdrop-filter:saturate(1.4) blur(12px); border-bottom:1px solid rgba(224,224,224,.9);}
+  .topbar{position:sticky; top:0; z-index:20; background:rgba(255,255,255,.88); backdrop-filter:saturate(1.4) blur(12px); -webkit-backdrop-filter:saturate(1.4) blur(12px); border-bottom:1px solid rgba(226,232,240,.9);}
   .topbar-inner{max-width:1120px; margin:0 auto; padding:12px 20px; display:flex; align-items:center; justify-content:space-between; gap:12px;}
   .brand{display:flex; align-items:baseline; gap:8px; text-decoration:none; color:var(--ink); white-space:nowrap;}
   .brand b{font-size:18px; font-weight:800; letter-spacing:-.03em;}
-  .brand span{font-size:12px; color:var(--mute); font-weight:600;}
+  .brand span{font-size:13.5px; color:var(--mute); font-weight:600;}
   .nav{display:flex; align-items:center; gap:4px;}
-  .nav a{color:var(--sub); text-decoration:none; font-size:14px; font-weight:700; padding:8px 12px; border-radius:10px; white-space:nowrap;}
-  .nav a:hover{background:#E0E0E0; color:var(--ink);}
+  .nav a{color:var(--sub); text-decoration:none; font-size:15px; font-weight:700; padding:8px 12px; border-radius:10px; white-space:nowrap;}
+  .nav a:hover{background:#E2E8F0; color:var(--ink);}
   .nav a.nav-cta{background:var(--blue); color:#fff;}
   .nav a.nav-cta:hover{background:var(--blue-deep);}
 
   /* hero */
-  .card{background:var(--card); border-radius:28px; padding:40px; box-shadow:0 1px 2px rgba(17,17,17,.04);}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:28px; padding:40px; box-shadow:0 1px 2px rgba(15,23,42,.04);}
   .hero{margin-top:20px; padding:56px 48px 44px;}
-  .eyebrow{display:inline-flex; align-items:center; gap:8px; background:var(--blue-soft); color:var(--blue); font-size:13.5px; font-weight:800; padding:8px 14px; border-radius:999px; letter-spacing:-.01em;}
+  .eyebrow{display:inline-flex; align-items:center; gap:8px; background:var(--blue-soft); color:var(--blue); font-size:14px; font-weight:800; padding:8px 14px; border-radius:999px; letter-spacing:-.01em;}
   .eyebrow .dot{width:7px; height:7px; border-radius:50%; background:var(--blue); flex:none;}
   .hero-h1{margin:22px 0 0; font-size:clamp(28px,4.2vw,54px); line-height:1.24; letter-spacing:-.045em; font-weight:800; max-width:980px;}
   .h1-anchor{display:block; font-size:.43em; line-height:1.45; letter-spacing:-.025em; color:var(--sub); font-weight:700; margin:0 0 14px;}
@@ -54,171 +58,177 @@
   .btn-primary{background:var(--blue); color:#fff;}
   .btn-primary:hover{background:var(--blue-deep);}
   .btn-ghost{background:var(--soft); color:var(--ink);}
-  .btn-ghost:hover{background:#E0E0E0;}
+  .btn-ghost:hover{background:#E2E8F0;}
 
   /* trust badges (hero) */
   .trust-row{display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:32px;}
-  .trust-label{font-size:12px; font-weight:800; color:var(--mute); letter-spacing:.02em; margin-right:2px;}
-  .trust-item{display:inline-flex; align-items:center; font-size:13.5px; font-weight:700; color:var(--sub); background:var(--bg); border-radius:999px; padding:8px 14px; line-height:1.3;}
+  .trust-label{font-size:13.5px; font-weight:800; color:var(--mute); letter-spacing:.02em; margin-right:2px;}
+  .trust-item{display:inline-flex; align-items:center; font-size:14px; font-weight:700; color:var(--sub); background:var(--bg); border-radius:999px; padding:8px 14px; line-height:1.3;}
   .trust-item.lead{background:var(--blue); color:#fff;}
 
   /* section head */
   .sec{margin-top:20px;}
   .sec-head{display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; margin-bottom:18px;}
-  .sec-num{font-size:15px; font-weight:800; color:var(--blue); font-variant-numeric:tabular-nums;}
+  .sec-num{font-size:16px; font-weight:800; color:var(--blue); font-variant-numeric:tabular-nums;}
   .sec-title{font-size:clamp(22px,2.5vw,30px); font-weight:800; letter-spacing:-.035em; margin:0; line-height:1.28;}
-  .sec-hint{font-size:14px; color:var(--mute); font-weight:600; margin-left:auto;}
+  .sec-hint{font-size:15px; color:var(--mute); font-weight:600; margin-left:auto;}
   .sec-head.floating{padding:0 6px; align-items:baseline; margin-bottom:14px;}
-  .sb7-tag{display:inline-flex; align-items:center; font-size:11.5px; font-weight:800; letter-spacing:.06em; color:var(--blue); background:var(--blue-soft); padding:4px 9px; border-radius:7px; margin-bottom:8px;}
+  .sb7-tag{display:inline-flex; align-items:center; font-size:13px; font-weight:800; letter-spacing:.06em; color:var(--blue); background:var(--blue-soft); padding:4px 9px; border-radius:7px; margin-bottom:8px;}
 
   /* story blocks */
   .lede{margin:0 0 18px; font-size:17px; line-height:1.65; color:var(--sub); font-weight:600; max-width:900px;}
   .lede b{color:var(--ink); font-weight:800;}
   .prob-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:12px;}
-  .prob{background:var(--card); border-radius:22px; padding:24px 22px; box-shadow:0 1px 2px rgba(17,17,17,.04); min-width:0;}
-  .prob .n{font-size:12.5px; font-weight:800; color:var(--red);}
+  .prob{background:var(--card); border:1px solid var(--line); border-radius:22px; padding:24px 22px; box-shadow:0 1px 2px rgba(15,23,42,.04); min-width:0;}
+  .prob .n{font-size:13.5px; font-weight:800; color:var(--red);}
   .prob h3{margin:8px 0 0; font-size:18px; font-weight:800; letter-spacing:-.03em; line-height:1.32;}
-  .prob p{margin:8px 0 0; font-size:14.5px; color:var(--sub); line-height:1.62;}
-  .bridge{margin:14px 0 0; padding:16px 20px; background:var(--blue-soft); border-radius:16px; font-size:15.5px; font-weight:700; color:var(--blue-deep); line-height:1.55;}
+  .prob p{margin:8px 0 0; font-size:16px; color:var(--sub); line-height:1.62;}
+  .bridge{margin:14px 0 0; padding:16px 20px; background:var(--blue-soft); border-radius:16px; font-size:16px; font-weight:700; color:var(--blue-deep); line-height:1.55;}
   .guide-empathy{margin:0 0 14px; font-size:16.5px; line-height:1.68; color:var(--sub); font-weight:600;}
   .guide-empathy b{color:var(--ink);}
-  .guide-line{margin:0 0 14px; padding:18px 22px; background:var(--ink); color:#fff; border-radius:18px; font-size:16.5px; font-weight:800; letter-spacing:-.02em; line-height:1.5;}
-  .guide-line .g-first{color:#FDF2F2;}
+  .guide-line{margin:0 0 14px; padding:18px 22px; background:var(--dark); color:#fff; border-radius:18px; font-size:16.5px; font-weight:800; letter-spacing:-.02em; line-height:1.5;}
+  .guide-line .g-first{color:#E0F2FE;}
   .steps{display:grid; grid-template-columns:repeat(3,1fr); gap:12px;}
-  .step{background:var(--card); border-radius:22px; padding:24px 22px; box-shadow:0 1px 2px rgba(17,17,17,.04); min-width:0;}
-  .step .sn{display:inline-flex; align-items:center; justify-content:center; width:34px; height:34px; border-radius:50%; background:var(--blue); color:#fff; font-size:15px; font-weight:800;}
+  .step{background:var(--card); border:1px solid var(--line); border-radius:22px; padding:24px 22px; box-shadow:0 1px 2px rgba(15,23,42,.04); min-width:0;}
+  .step .sn{display:inline-flex; align-items:center; justify-content:center; width:34px; height:34px; border-radius:50%; background:var(--blue); color:#fff; font-size:16px; font-weight:800;}
   .step h3{margin:12px 0 0; font-size:18px; font-weight:800; letter-spacing:-.03em; line-height:1.32;}
-  .step p{margin:8px 0 0; font-size:14.5px; color:var(--sub); line-height:1.62;}
+  .step p{margin:8px 0 0; font-size:16px; color:var(--sub); line-height:1.62;}
   .success-lead{margin:0 0 18px; font-size:16.5px; line-height:1.65; color:var(--sub); font-weight:600;}
   .success-lead b{color:var(--ink);}
 
   /* institutions */
   .tier + .tier{margin-top:22px; padding-top:22px; border-top:1px solid var(--line);}
   .tier-head{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:12px;}
-  .tier-badge{font-size:12.5px; font-weight:800; padding:6px 11px; border-radius:9px; letter-spacing:-.01em;}
+  .tier-badge{font-size:13.5px; font-weight:800; padding:6px 11px; border-radius:9px; letter-spacing:-.01em;}
   .tier-badge.verified{background:var(--blue-soft); color:var(--blue);}
-  .tier-badge.partner{background:#F5F5F5; color:var(--sub);}
-  .tier-desc{font-size:13.5px; color:var(--mute); font-weight:600;}
+  .tier-badge.partner{background:#F8FAFC; color:var(--sub);}
+  .tier-desc{font-size:14px; color:var(--mute); font-weight:600;}
   .org-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:8px; list-style:none; margin:0; padding:0;}
   .org{background:var(--bg); border-radius:16px; padding:14px 16px; min-width:0;}
-  .org b{display:block; font-size:15px; font-weight:800; letter-spacing:-.02em; line-height:1.35;}
-  .org span{display:block; font-size:12.5px; color:var(--sub); margin-top:3px; line-height:1.45;}
+  .org b{display:block; font-size:16px; font-weight:800; letter-spacing:-.02em; line-height:1.35;}
+  .org span{display:block; font-size:15px; color:var(--sub); margin-top:3px; line-height:1.45;}
+  .org-feature{background:var(--sky-tint); border:1px solid #BAE6FD;}
+  .org .org-tag{display:inline-block; font-size:12.5px; font-weight:800; color:#fff; background:var(--accent); border-radius:6px; padding:4px 10px; margin:0 0 8px; letter-spacing:.01em;}
+  .org-feature .org-em{display:block; font-size:15px; font-weight:800; color:var(--accent-deep); margin-top:6px; line-height:1.5;}
   .pills{display:flex; flex-wrap:wrap; gap:8px; list-style:none; margin:0; padding:0;}
-  .pills li{background:var(--bg); border-radius:999px; padding:9px 15px; font-size:14px; font-weight:700; color:var(--ink);}
+  .pills li{background:var(--bg); border-radius:999px; padding:9px 15px; font-size:15px; font-weight:700; color:var(--ink);}
   .pills li.lead-badge{background:var(--blue); color:#fff;}
-  .note{font-size:12.5px; color:var(--mute); margin:12px 0 0; line-height:1.5;}
+  .note{font-size:13.5px; color:var(--mute); margin:12px 0 0; line-height:1.5;}
 
   /* method + voice */
   .ncs-card{margin-top:14px; background:var(--blue-soft); border-radius:18px; padding:18px 20px; border-left:5px solid var(--blue);}
-  .ncs-card h4{margin:0; font-size:15.5px; font-weight:800; letter-spacing:-.02em; color:var(--blue-deep);}
-  .ncs-card p{margin:6px 0 0; font-size:14px; color:var(--sub); line-height:1.62;}
+  .ncs-card h4{margin:0; font-size:16px; font-weight:800; letter-spacing:-.02em; color:var(--blue-deep);}
+  .ncs-card p{margin:6px 0 0; font-size:15px; color:var(--sub); line-height:1.62;}
   .ncs-card p b{color:var(--ink);}
   .method-card{margin-top:14px; background:var(--bg); border-radius:18px; padding:18px 20px; border-left:5px solid var(--green);}
-  .method-card h4{margin:0; font-size:15.5px; font-weight:800; letter-spacing:-.02em;}
-  .method-card p{margin:6px 0 0; font-size:14px; color:var(--sub); line-height:1.62;}
+  .method-card h4{margin:0; font-size:16px; font-weight:800; letter-spacing:-.02em;}
+  .method-card p{margin:6px 0 0; font-size:15px; color:var(--sub); line-height:1.62;}
   .retention-card{margin-top:14px; background:var(--green-soft); border-radius:18px; padding:18px 20px; border-left:5px solid var(--green);}
-  .retention-card h4{margin:0; font-size:15.5px; font-weight:800; letter-spacing:-.02em; color:var(--green);}
-  .retention-card p{margin:6px 0 0; font-size:14px; color:var(--sub); line-height:1.62;}
+  .retention-card h4{margin:0; font-size:16px; font-weight:800; letter-spacing:-.02em; color:var(--green);}
+  .retention-card p{margin:6px 0 0; font-size:15px; color:var(--sub); line-height:1.62;}
   .retention-card p b{color:var(--ink);}
   .retention-card .ret-list{list-style:none; margin:8px 0 0; padding:0;}
-  .retention-card .ret-list li{position:relative; padding-left:14px; font-size:13.5px; line-height:1.58; color:var(--sub);}
+  .retention-card .ret-list li{position:relative; padding-left:14px; font-size:14px; line-height:1.58; color:var(--sub);}
   .retention-card .ret-list li + li{margin-top:4px;}
   .retention-card .ret-list li::before{content:""; position:absolute; left:0; top:8px; width:5px; height:5px; border-radius:50%; background:var(--green);}
   .retention-card .ret-list b{color:var(--ink); font-weight:800;}
-  .retention-card .ret-base{font-size:12.5px; color:var(--mute); margin-top:8px;}
+  .retention-card .ret-base{font-size:13.5px; color:var(--mute); margin-top:8px;}
   .voice-head{display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; margin:22px 0 10px;}
   .voice-head h4{margin:0; font-size:16.5px; font-weight:800; letter-spacing:-.025em;}
-  .voice-head span{font-size:12.5px; color:var(--mute); font-weight:600;}
+  .voice-head span{font-size:13.5px; color:var(--mute); font-weight:600;}
   .quote-grid{display:grid; grid-template-columns:1fr 1fr; gap:12px;}
   .quote{background:var(--bg); border-radius:18px; padding:20px 22px 18px; min-width:0;}
-  .quote .q{font-size:15.5px; font-weight:700; color:var(--ink); line-height:1.6; letter-spacing:-.01em;}
+  .quote .q{font-size:16px; font-weight:700; color:var(--ink); line-height:1.6; letter-spacing:-.01em;}
   .quote .q::before{content:"\201C"; color:var(--blue); font-weight:800;}
   .quote .q::after{content:"\201D"; color:var(--blue); font-weight:800;}
-  .quote .by{margin:10px 0 0; font-size:12.5px; color:var(--sub); font-weight:700; line-height:1.5;}
+  .quote .by{margin:10px 0 0; font-size:13.5px; color:var(--sub); font-weight:700; line-height:1.5;}
   .quote .dt{color:var(--mute); font-weight:600;}
-  .voice-cap{margin:10px 0 0; font-size:13px; color:var(--mute); font-weight:600;}
+  .voice-cap{margin:10px 0 0; font-size:13.5px; color:var(--mute); font-weight:600;}
 
   /* evidence cards */
   .ev-grid{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
-  .ev{background:var(--card); border-radius:26px; padding:30px 28px 26px; box-shadow:0 1px 2px rgba(17,17,17,.04); min-width:0; display:flex; flex-direction:column;}
+  .ev{background:var(--card); border:1px solid var(--line); border-radius:26px; padding:30px 28px 26px; box-shadow:0 1px 2px rgba(15,23,42,.04); min-width:0; display:flex; flex-direction:column;}
   .ev-wide{grid-column:1 / -1;}
-  .ev-tag{align-self:flex-start; display:inline-block; font-size:12px; font-weight:800; letter-spacing:-.01em; color:var(--blue); background:var(--blue-soft); padding:6px 11px; border-radius:9px;}
+  .ev-tag{align-self:flex-start; display:inline-block; font-size:13.5px; font-weight:800; letter-spacing:-.01em; color:var(--blue); background:var(--blue-soft); padding:6px 11px; border-radius:9px;}
   .ev-tag.green{color:var(--green); background:var(--green-soft);}
-  .ev-tag.navy{color:#fff; background:var(--ink);}
+  .ev-tag.navy{color:#fff; background:var(--dark);}
   .ev h3{margin:13px 0 0; font-size:21px; font-weight:800; letter-spacing:-.035em; line-height:1.32;}
-  .ev h3 small{display:block; font-size:14px; color:var(--sub); font-weight:700; letter-spacing:-.015em; margin-top:5px;}
+  .ev h3 small{display:block; font-size:15px; color:var(--sub); font-weight:700; letter-spacing:-.015em; margin-top:5px;}
   .bul{list-style:none; margin:16px 0 0; padding:0;}
-  .bul li{position:relative; padding-left:16px; font-size:14.5px; line-height:1.62; color:var(--sub);}
+  .bul li{position:relative; padding-left:16px; font-size:16px; line-height:1.62; color:var(--sub);}
   .bul li + li{margin-top:8px;}
   .bul li::before{content:""; position:absolute; left:0; top:9px; width:5px; height:5px; border-radius:50%; background:var(--blue);}
   .bul li b{color:var(--ink); font-weight:800;}
   .split{margin-top:18px; padding-top:16px; border-top:1px dashed var(--line);}
-  .part-label{display:inline-block; font-size:12px; font-weight:800; letter-spacing:-.01em; padding:5px 10px; border-radius:8px; margin-bottom:2px;}
+  .part-label{display:inline-block; font-size:13.5px; font-weight:800; letter-spacing:-.01em; padding:5px 10px; border-radius:8px; margin-bottom:2px;}
   .part-label.a{background:var(--green-soft); color:var(--green);}
   .part-label.b{background:var(--blue-soft); color:var(--blue);}
   .ev-kpis{display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin-top:auto; padding-top:20px;}
   .kpi{background:var(--bg); border-radius:14px; padding:11px 10px; min-width:0;}
   .kpi b{display:block; font-size:18px; font-weight:800; letter-spacing:-.035em; line-height:1.15; white-space:nowrap;}
   .kpi b.blue{color:var(--blue);}
-  .kpi span{display:block; font-size:11px; color:var(--sub); font-weight:600; margin-top:4px; line-height:1.35;}
-  .ev-note{font-size:12px; color:var(--mute); margin:12px 0 0; line-height:1.5;}
+  .kpi span{display:block; font-size:13.5px; color:var(--sub); font-weight:600; margin-top:4px; line-height:1.35;}
+  .ev-note{font-size:13.5px; color:var(--mute); margin:12px 0 0; line-height:1.5;}
   .top3{list-style:none; margin:14px 0 0; padding:0; display:flex; flex-direction:column; gap:8px;}
   .top3 li{background:var(--bg); border-radius:16px; padding:12px 14px;}
-  .top3 .rank{display:inline-block; font-size:11px; font-weight:800; color:var(--blue); background:var(--blue-soft); padding:3px 8px; border-radius:7px; margin-right:5px; vertical-align:1px;}
-  .top3 .rank.gold{color:#CC0000; background:#FDF2F2;}
-  .top3 .rank.silver{color:#666666; background:#E0E0E0;}
-  .top3 b{font-size:14.5px; font-weight:800; letter-spacing:-.02em;}
-  .top3 p{margin:4px 0 0; font-size:13px; color:var(--sub); line-height:1.52;}
+  .top3 .rank{display:inline-block; font-size:13px; font-weight:800; color:var(--blue); background:var(--blue-soft); padding:3px 8px; border-radius:7px; margin-right:5px; vertical-align:1px;}
+  .top3 .rank.gold{color:#0077B6; background:#E0F2FE;}
+  .top3 .rank.silver{color:#4B5563; background:#E2E8F0;}
+  .top3 b{font-size:15px; font-weight:800; letter-spacing:-.02em;}
+  .top3 p{margin:4px 0 0; font-size:13.5px; color:var(--sub); line-height:1.52;}
   .top3 a{color:var(--blue); font-weight:800; text-decoration:none; white-space:nowrap;}
   .top3 a:hover{text-decoration:underline;}
 
   /* capability strip */
   .cap-strip{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:16px;}
-  .cap{background:var(--card); border-radius:22px; padding:22px 22px 20px; box-shadow:0 1px 2px rgba(17,17,17,.04); min-width:0;}
+  .cap{background:var(--card); border:1px solid var(--line); border-radius:22px; padding:22px 22px 20px; box-shadow:0 1px 2px rgba(15,23,42,.04); min-width:0;}
   .cap .cap-ico{width:34px; height:34px; border-radius:11px; background:var(--blue-soft); color:var(--blue); display:flex; align-items:center; justify-content:center; margin-bottom:12px;}
-  .cap h4{margin:0; font-size:15.5px; font-weight:800; letter-spacing:-.025em;}
-  .cap p{margin:6px 0 0; font-size:13.5px; color:var(--sub); line-height:1.58;}
+  .cap h4{margin:0; font-size:16px; font-weight:800; letter-spacing:-.025em;}
+  .cap p{margin:6px 0 0; font-size:15px; color:var(--sub); line-height:1.58;}
 
   /* copy boxes */
   .copybox{background:var(--bg); border-radius:20px; padding:20px 22px 22px 24px; border-left:5px solid var(--blue); margin-top:14px;}
   .copybox-head{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px; flex-wrap:wrap;}
-  .copybox-title{font-size:15px; font-weight:800; letter-spacing:-.02em;}
-  .copy-btn{display:inline-flex; align-items:center; justify-content:center; gap:6px; border:0; background:var(--blue); color:#fff; font-family:inherit; font-size:13.5px; font-weight:800; padding:10px 15px; border-radius:12px; cursor:pointer; white-space:nowrap; line-height:1.2; transition:transform .08s ease, filter .15s ease, background .15s ease;}
+  .copybox-title{font-size:16px; font-weight:800; letter-spacing:-.02em;}
+  .copy-btn{display:inline-flex; align-items:center; justify-content:center; gap:6px; border:0; background:var(--blue); color:#fff; font-family:inherit; font-size:14px; font-weight:800; padding:10px 15px; border-radius:12px; cursor:pointer; white-space:nowrap; line-height:1.2; transition:transform .08s ease, filter .15s ease, background .15s ease;}
   .copy-btn:hover{filter:brightness(.95);}
   .copy-btn:active{transform:scale(.97);}
   .copy-btn.done{background:var(--ink);}
-  .copybox pre{margin:0; white-space:pre-wrap; word-break:keep-all; overflow-wrap:anywhere; font-family:inherit; font-size:14px; line-height:1.66; color:var(--ink);}
+  .copybox pre{margin:0; white-space:pre-wrap; word-break:keep-all; overflow-wrap:anywhere; font-family:inherit; font-size:15px; line-height:1.66; color:var(--ink);}
 
   /* CTA */
-  .cta{background:var(--ink); color:#fff; border-radius:28px; padding:46px 44px 42px; margin-top:20px;}
-  .cta .sec-num{color:#FDF2F2;}
-  .cta h2{margin:0; font-size:clamp(24px,3vw,36px); font-weight:800; letter-spacing:-.04em; line-height:1.25;}
-  .cta-lead{margin:12px 0 0; font-size:16px; line-height:1.62; color:#E0E0E0; max-width:700px;}
+  .cta{background:var(--dark); color:#fff; border-radius:28px; padding:46px 44px 42px; margin-top:20px;}
+  .cta .sec-num{color:#E0F2FE;}
+  .cta h2{margin:0; font-size:clamp(24px,2.5vw,33px); font-weight:800; letter-spacing:-.04em; line-height:1.28; max-width:940px;}
+  .cta-lead{margin:12px 0 0; font-size:16px; line-height:1.62; color:#E2E8F0; max-width:700px;}
   .cta-actions{display:flex; flex-wrap:wrap; gap:10px; margin-top:24px;}
   .btn-mail{display:inline-flex; align-items:center; gap:8px; background:#fff; color:var(--ink); text-decoration:none; font-weight:800; font-size:16px; padding:16px 22px; border-radius:16px; line-height:1.2;}
-  .btn-mail:hover{background:#E0E0E0;}
+  .btn-mail:hover{background:#E2E8F0;}
   .reqbox{margin-top:26px; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.13); border-radius:20px; padding:20px 22px 22px;}
   .reqbox-head{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px; flex-wrap:wrap;}
-  .reqbox-title{font-size:15px; font-weight:800; letter-spacing:-.02em; color:#fff;}
-  .reqbox pre{margin:0; white-space:pre-wrap; word-break:keep-all; overflow-wrap:anywhere; font-family:inherit; font-size:14px; line-height:1.7; color:#E0E0E0;}
-  .cta-note{margin:16px 0 0; font-size:12.5px; color:#666666; line-height:1.55;}
+  .reqbox-title{font-size:16px; font-weight:800; letter-spacing:-.02em; color:#fff;}
+  .reqbox pre{margin:0; white-space:pre-wrap; word-break:keep-all; overflow-wrap:anywhere; font-family:inherit; font-size:15px; line-height:1.7; color:#E2E8F0;}
+  .cta-note{margin:16px 0 0; font-size:13.5px; color:#CBD5E1; line-height:1.6;}
+  .cta .copy-btn{background:var(--sky); color:var(--ink);}
+  .cta .copy-btn:hover{filter:brightness(.96);}
+  .cta .copy-btn.done{background:#E2E8F0; color:var(--ink);}
 
   /* appendix + details */
-  details.appendix{background:var(--card); border-radius:24px; margin-top:20px; box-shadow:0 1px 2px rgba(17,17,17,.04);}
-  details.appendix summary{list-style:none; cursor:pointer; display:flex; align-items:center; gap:10px; padding:22px 28px; font-size:15px; font-weight:800; letter-spacing:-.02em; flex-wrap:wrap;}
+  details.appendix{background:var(--card); border-radius:24px; margin-top:20px; box-shadow:0 1px 2px rgba(15,23,42,.04);}
+  details.appendix summary{list-style:none; cursor:pointer; display:flex; align-items:center; gap:10px; padding:22px 28px; font-size:16px; font-weight:800; letter-spacing:-.02em; flex-wrap:wrap;}
   details.appendix summary::-webkit-details-marker{display:none;}
-  details.appendix summary .ap-badge{font-size:11.5px; font-weight:800; color:var(--mute); background:var(--bg); padding:4px 9px; border-radius:7px;}
-  details.appendix summary .ap-sub{font-size:13px; color:var(--mute); font-weight:600;}
+  details.appendix summary .ap-badge{font-size:13px; font-weight:800; color:var(--mute); background:var(--bg); padding:4px 9px; border-radius:7px;}
+  details.appendix summary .ap-sub{font-size:13.5px; color:var(--mute); font-weight:600;}
   details.appendix summary .chev{margin-left:auto; color:var(--mute); transition:transform .18s ease;}
   details.appendix[open] summary .chev{transform:rotate(180deg);}
   .ap-body{padding:0 28px 24px; border-top:1px solid var(--line); padding-top:18px;}
-  .ap-body .bul li{font-size:14px;}
+  .ap-body .bul li{font-size:15px;}
 
-  footer{max-width:1120px; margin:0 auto; padding:26px 20px 60px; color:var(--mute); font-size:12.5px; display:flex; justify-content:space-between; gap:8px 18px; flex-wrap:wrap; line-height:1.6;}
+  footer{max-width:1120px; margin:0 auto; padding:26px 20px 60px; color:var(--mute); font-size:13.5px; display:flex; justify-content:space-between; gap:8px 18px; flex-wrap:wrap; line-height:1.6;}
   footer b{color:var(--sub);}
 
   /* toast */
-  #toast{position:fixed; left:50%; bottom:26px; transform:translate(-50%,16px); opacity:0; pointer-events:none; background:var(--ink); color:#fff; font-size:14px; font-weight:800; padding:12px 18px; border-radius:14px; transition:opacity .16s ease, transform .16s ease; z-index:50; box-shadow:0 8px 24px rgba(0,0,0,.2); max-width:calc(100vw - 32px); text-align:center;}
+  #toast{position:fixed; left:50%; bottom:26px; transform:translate(-50%,16px); opacity:0; pointer-events:none; background:var(--ink); color:#fff; font-size:15px; font-weight:800; padding:12px 18px; border-radius:14px; transition:opacity .16s ease, transform .16s ease; z-index:50; box-shadow:0 8px 24px rgba(0,0,0,.2); max-width:calc(100vw - 32px); text-align:center;}
   #toast.show{opacity:1; transform:translate(-50%,0);}
 
   @media (max-width:980px){
@@ -248,59 +258,60 @@
   @media (max-width:560px){
     .ev-kpis{grid-template-columns:repeat(2,1fr);}
     .copybox{padding:16px 16px 18px 18px;}
-    .copybox pre{font-size:13px;}
+    .copybox pre{font-size:13.5px;}
     .reqbox{padding:16px 16px 18px;}
-    .reqbox pre{font-size:13px;}
+    .reqbox pre{font-size:13.5px;}
     .actions .btn{flex:1 1 100%;}
-    .guide-line{font-size:15px; padding:16px 18px;}
+    .guide-line{font-size:16px; padding:16px 18px;}
   }
 
   /* org detail modal (2026-12-28) */
   html.org-modal-open, html.org-modal-open body{overflow:hidden;}
-  .org-hint{margin:10px 4px 0; font-size:12.5px; color:var(--mute); font-weight:600; line-height:1.5;}
+  .org-hint{margin:10px 4px 0; font-size:13.5px; color:var(--mute); font-weight:600; line-height:1.5;}
   .org.clickable{background:var(--bg); transition:background .15s ease;}
-  .org.clickable:hover{background:#ECECEC;}
+  .org.clickable:hover{background:#EEF2F7;}
   .org-btn{display:block; width:100%; margin:0; padding:0; border:0; background:transparent; font:inherit; color:inherit; text-align:left; cursor:pointer; border-radius:10px;}
   .org-btn:hover b{color:var(--blue);}
   .org-btn:focus-visible{outline:2px solid var(--blue); outline-offset:3px;}
-  .org .org-more{display:inline-flex; align-items:center; gap:3px; margin-top:6px; font-size:11.5px; font-weight:800; color:var(--blue); letter-spacing:-.01em;}
+  .org .org-more{display:inline-flex; align-items:center; gap:3px; margin-top:6px; font-size:13px; font-weight:800; color:var(--blue); letter-spacing:-.01em;}
   .pills li{padding:0;}
-  .pill-btn{display:inline-flex; align-items:center; gap:5px; margin:0; padding:9px 15px; border:0; border-radius:999px; background:transparent; color:inherit; font:inherit; font-size:14px; font-weight:700; line-height:1.3; cursor:pointer;}
+  .pill-btn{display:inline-flex; align-items:center; gap:5px; margin:0; padding:9px 15px; border:0; border-radius:999px; background:transparent; color:inherit; font:inherit; font-size:15px; font-weight:700; line-height:1.3; cursor:pointer;}
   .pill-btn:hover{text-decoration:underline;}
   .pill-btn:focus-visible{outline:2px solid var(--blue); outline-offset:2px;}
   .pills li.lead-badge .pill-btn{color:#fff;}
-  .pill-btn .pm-arrow{font-size:11px; font-weight:800; opacity:.85;}
+  .pill-btn .pm-arrow{font-size:13px; font-weight:800; opacity:.85;}
 
-  .org-modal-backdrop{position:fixed; inset:0; z-index:80; background:rgba(17,17,17,.55); display:flex; align-items:center; justify-content:center; padding:20px;}
+  .org-modal-backdrop{position:fixed; inset:0; z-index:80; background:rgba(15,23,42,.55); display:flex; align-items:center; justify-content:center; padding:20px;}
   .org-modal-backdrop[hidden]{display:none;}
   .org-modal{position:relative; width:min(720px, 100%); max-height:min(86vh, 800px); background:#FFFFFF; border-radius:24px; box-shadow:0 24px 70px rgba(0,0,0,.28); display:flex; flex-direction:column; outline:none; overflow:hidden;}
   .org-modal-close{position:absolute; top:14px; right:14px; z-index:2; width:40px; height:40px; border:0; border-radius:50%; background:var(--bg); color:var(--ink); font-size:16px; font-weight:800; cursor:pointer; line-height:1;}
-  .org-modal-close:hover{background:#E0E0E0;}
+  .org-modal-close:hover{background:#E2E8F0;}
   .org-modal-close:focus-visible{outline:2px solid var(--blue); outline-offset:2px;}
   .org-modal-scroll{overflow-y:auto; -webkit-overflow-scrolling:touch; padding:30px 30px 24px;}
-  .org-modal-kicker{display:inline-block; font-size:11.5px; font-weight:800; letter-spacing:.02em; color:var(--blue); background:var(--blue-soft); padding:5px 10px; border-radius:8px;}
+  .org-modal-kicker{display:inline-block; font-size:13px; font-weight:800; letter-spacing:.02em; color:var(--blue); background:var(--blue-soft); padding:5px 10px; border-radius:8px;}
   .org-modal-title{margin:12px 44px 0 0; font-size:24px; font-weight:800; letter-spacing:-.035em; line-height:1.28;}
-  .org-modal-short{margin:10px 0 0; font-size:15px; color:var(--sub); font-weight:600; line-height:1.6;}
+  .org-modal-short{margin:10px 0 0; font-size:16px; color:var(--sub); font-weight:600; line-height:1.6;}
   .org-modal-sec{margin-top:20px; padding-top:16px; border-top:1px solid var(--line);}
-  .org-modal-sec h3{margin:0 0 10px; font-size:14px; font-weight:800; letter-spacing:-.01em; color:var(--ink);}
+  .org-modal-sec h3{margin:0 0 10px; font-size:15px; font-weight:800; letter-spacing:-.01em; color:var(--ink);}
   .org-modal-list{list-style:none; margin:0; padding:0;}
-  .org-modal-list > li{position:relative; padding-left:14px; font-size:13.8px; line-height:1.62; color:var(--sub);}
+  .org-modal-list > li{position:relative; padding-left:14px; font-size:14px; line-height:1.62; color:var(--sub);}
   .org-modal-list > li + li{margin-top:8px;}
   .org-modal-list > li::before{content:""; position:absolute; left:0; top:8px; width:5px; height:5px; border-radius:50%; background:var(--blue);}
   .org-modal-mentoring > li{padding:12px 14px; background:var(--bg); border-radius:14px;}
   .org-modal-mentoring > li::before{display:none;}
   .org-modal-mentoring > li + li{margin-top:8px;}
-  .om-when{display:inline-block; font-size:11.5px; font-weight:800; color:var(--blue); background:var(--blue-soft); padding:3px 8px; border-radius:7px; margin-bottom:5px;}
-  .om-title{display:block; font-size:13.8px; font-weight:800; color:var(--ink); letter-spacing:-.015em; line-height:1.45;}
-  .om-detail{margin:4px 0 0; font-size:13px; color:var(--sub); line-height:1.58;}
-  .org-modal-mentoring > li.om-empty{padding:12px 14px; font-size:13px; color:var(--mute);}
-  .org-modal-note{margin:10px 0 0; font-size:12px; color:var(--mute); line-height:1.5;}
+  .om-when{display:inline-block; font-size:13px; font-weight:800; color:var(--blue); background:var(--blue-soft); padding:3px 8px; border-radius:7px; margin-bottom:5px;}
+  .om-title{display:block; font-size:14px; font-weight:800; color:var(--ink); letter-spacing:-.015em; line-height:1.45;}
+  .om-detail{margin:4px 0 0; font-size:13.5px; color:var(--sub); line-height:1.58;}
+  .org-modal-mentoring > li.om-empty{padding:12px 14px; font-size:13.5px; color:var(--mute);}
+  .org-modal-note{margin:10px 0 0; font-size:13.5px; color:var(--mute); line-height:1.5;}
+  .org-modal-src a{color:var(--accent-deep); font-weight:800; text-decoration:underline; text-underline-offset:2px;}
   .org-modal-foot{display:flex; flex-wrap:wrap; align-items:center; gap:10px; padding:14px 30px 18px; border-top:1px solid var(--line); background:#FFFFFF; flex:none;}
-  .org-modal-site{display:inline-flex; align-items:center; gap:6px; background:var(--blue); color:#FFFFFF; text-decoration:none; font-size:14.5px; font-weight:800; padding:12px 18px; border-radius:12px; line-height:1.2;}
+  .org-modal-site{display:inline-flex; align-items:center; gap:6px; background:var(--blue); color:#FFFFFF; text-decoration:none; font-size:15px; font-weight:800; padding:12px 18px; border-radius:12px; line-height:1.2;}
   .org-modal-site:hover{background:var(--blue-deep);}
   .org-modal-site:focus-visible{outline:2px solid var(--ink); outline-offset:2px;}
-  .org-modal-dismiss{border:0; background:var(--bg); color:var(--ink); font:inherit; font-size:14px; font-weight:800; padding:12px 16px; border-radius:12px; cursor:pointer;}
-  .org-modal-dismiss:hover{background:#E0E0E0;}
+  .org-modal-dismiss{border:0; background:var(--bg); color:var(--ink); font:inherit; font-size:15px; font-weight:800; padding:12px 16px; border-radius:12px; cursor:pointer;}
+  .org-modal-dismiss:hover{background:#E2E8F0;}
   .org-modal-dismiss:focus-visible{outline:2px solid var(--blue); outline-offset:2px;}
   @media (max-width:560px){
     .org-modal-backdrop{padding:10px; align-items:flex-end;}
@@ -308,57 +319,54 @@
     .org-modal-scroll{padding:22px 18px 18px;}
     .org-modal-foot{padding:12px 18px 16px;}
     .org-modal-title{font-size:20px; margin-right:40px;}
-    .org-modal-short{font-size:14px;}
+    .org-modal-short{font-size:15px;}
   }
   /* ============================================================
-     2026-12-28 MOTION + INFOGRAPHIC UPGRADE
-     Palette tokens measured from https://www.bain.com/ (1차 실측)
-     - #CC0000 : bain.com 라이브 홈페이지 computed background/color rgb(204,0,0)
-                 (hero__slide-nav-progress, .textlink--cta, .btn, .card__tag 등 35개 요소 실측)
-     - #9D1B22 : bain.com style.css .textlink--cta:hover / :focus color
-     - #BB271A : bain.com style.css .textlink--careers border-bottom / color
-     - #902928 : bain.com style.css .textlink--careers:hover color
-     - #FEDE00 : bain.com style.css .hero--frwd-brand .hero__title-wrap{border-top:3px solid #fede00},
-                 .hero--frwd-brand .hero__data-item [class^=icon]{color:#fede00},
-                 .bain-angle--frwd-brand .bain-angle__slash{background:#fede00} — 베인 레드와 대비되는 공식 포인트 컬러(형광펜)
-     - #FCE3E3 : bain.com style.css .form-error / .site-message__db-error soft red tint
-     - #D8D8D8 : bain.com style.css 최다 사용 보더 그레이
-     - #424242 : bain.com style.css 본문 그레이
+     2026-12-29 PALETTE — Bain & Company editorial tone (reference:
+     bain.com/insights/2026-in-charts… — crisp white, charcoal, sky-blue accent)
+     - accent #0077B6  : 스카이블루 강조(링크·지표·포커스) — 흰 배경 대비 5.3:1
+     - accent #005A8C  : hover·진한 강조 — 흰 배경 대비 7.6:1
+     - sky    #38BDF8  : 다크그레이 배경 위 포인트(밑줄·아이콘)
+     - ink    #111827 / sub #374151 / mute #4B5563 : 본문 위계(흐린 연회색 금지)
+     - dark   #1F2937 / dark-2 #334155 : 다크 섹션·핵심 지표 대비
+     - line   #E2E8F0 : 1px 헤어라인
+     노란색 대비색은 쓰지 않습니다.
      ============================================================ */
   :root{
-    --bain-red:#CC0000;
-    --bain-red-deep:#9D1B22;
-    --bain-crimson:#BB271A;
-    --bain-wine:#902928;
-    --bain-yellow:#FEDE00;
-    --bain-tint:#FCE3E3;
-    --bain-line:#D8D8D8;
-    --bain-gray:#424242;
+    --accent:#0077B6;
+    --accent-deep:#005A8C;
+    --accent-mid:#0284C7;
+    --accent-bright:#38BDF8;
+    --accent-tint:#DBEAFE;
+    --slate:#334155;
+    --line-2:#E2E8F0;
+    --gray-700:#374151;
     --ease-expo:cubic-bezier(0.22, 1, 0.36, 1);
   }
   section[id], details[id], div[id]{scroll-margin-top:74px;}
 
   /* ---------- global scroll progress bar ---------- */
-  .scroll-progress{position:fixed; left:0; right:0; top:0; height:3px; z-index:70; pointer-events:none; background:rgba(204,0,0,.08);}
+  .scroll-progress{position:fixed; left:0; right:0; top:0; height:3px; z-index:70; pointer-events:none; background:rgba(0,119,182,.08);}
   .scroll-progress span{display:block; height:100%; width:100%; transform-origin:0 50%; transform:scaleX(0);
-    background:linear-gradient(90deg, var(--bain-red) 0%, var(--bain-red) 82%, var(--bain-yellow) 100%); will-change:transform;}
+    background:linear-gradient(90deg, var(--accent) 0%, var(--accent) 82%, var(--accent-bright) 100%); will-change:transform;}
 
   /* ---------- highlighter sweep (scroll-linked, 1~3 per section) ---------- */
   .hl{
-    --hl-color:var(--bain-yellow);
-    background-image:linear-gradient(180deg, transparent 0%, transparent 28%, var(--hl-color) 28%, var(--hl-color) 94%, transparent 94%, transparent 100%);
+    --hl-color:#7DD3FC;
+    background-image:linear-gradient(180deg, transparent 0%, transparent 82%, var(--hl-color) 82%, var(--hl-color) 96%, transparent 96%, transparent 100%);
     background-repeat:no-repeat;
     background-position:0 50%;
     background-size:0% 100%;
     -webkit-box-decoration-break:clone;
     box-decoration-break:clone;
-    padding:0 .1em;
-    margin:0 -.1em;
-    border-radius:.1em;
+    font-weight:inherit;
+    padding:0 .06em;
+    margin:0 -.06em;
+    border-radius:.08em;
     transition:background-size .8s var(--ease-expo);
   }
   .hl.hl-in{background-size:100% 100%;}
-  .hl-dark{--hl-color:rgba(254,222,0,.36);}
+  .hl-dark{--hl-color:rgba(56,189,248,.55);}
   .guide-line .hl{color:#fff;}
   .cta .hl{color:#fff;}
 
@@ -370,155 +378,197 @@
   .motion-ready .rv.rv-l{transform:translate3d(-16px,0,0);}
   .motion-ready .rv.rv-l.rv-in{transform:none;}
 
-  /* ---------- hero motion ---------- */
-  .hero{position:relative; overflow:hidden;}
-  .hero > :not(.hero-bg){position:relative; z-index:1;}
-  .hero-bg{position:absolute; inset:0; z-index:0; pointer-events:none; overflow:hidden; border-radius:inherit; will-change:transform;}
-  .hero-bg svg{position:absolute; right:-6%; top:-12%; width:min(760px, 68%); height:128%; opacity:.92;}
-  .hero-bg .hb-line{stroke:#CC0000; stroke-width:1.1; fill:none; stroke-dasharray:5 9; opacity:.22; animation:hbDash 22s linear infinite;}
-  .hero-bg .hb-line.d2{animation-duration:30s; animation-direction:reverse; opacity:.16;}
-  .hero-bg .hb-node{fill:#fff; stroke:#CC0000; stroke-width:2;}
-  .hero-bg .hb-core{fill:#CC0000;}
-  .hero-bg .hb-pulse{fill:none; stroke:#CC0000; stroke-width:1.4; opacity:.35; transform-box:fill-box; transform-origin:center; animation:hbPulse 4.2s var(--ease-expo) infinite;}
-  .hero-bg .hb-pulse.p2{animation-delay:1.4s;}
-  .hero-bg .hb-pulse.p3{animation-delay:2.8s;}
-  .hero-bg .hb-ring{fill:none; stroke:#CC0000; stroke-width:1; opacity:.14; stroke-dasharray:2 7; transform-box:fill-box; transform-origin:center; animation:hbRotate 56s linear infinite;}
-  .hero-bg .hb-ring.r2{transform-origin:center; animation-duration:84s; animation-direction:reverse; opacity:.1;}
-  .hero-bg .hb-arc{fill:none; stroke:#FEDE00; stroke-width:7; stroke-linecap:round; opacity:.95; transform-box:fill-box; transform-origin:center; animation:hbRotate 34s linear infinite;}
-  .hero-bg .hb-dot{fill:#FEDE00; stroke:none;}
-  @keyframes hbDash{to{stroke-dashoffset:-280;}}
-  @keyframes hbPulse{0%{transform:scale(.55); opacity:.55;} 70%{transform:scale(2.1); opacity:0;} 100%{transform:scale(2.1); opacity:0;}}
-  @keyframes hbRotate{to{transform:rotate(360deg);}}
+  /* ---------- hero motion (clean minimal background — no node / web graphics) ---------- */
+  .hero{position:relative; overflow:hidden; background:linear-gradient(180deg,#FFFFFF 0%,#FFFFFF 100%);}
+  .hero > *{position:relative; z-index:1;}
+  .hero::before{content:""; position:absolute; z-index:0; right:-190px; top:-210px; width:560px; height:560px; border-radius:50%; background:radial-gradient(circle at 50% 50%, rgba(56,189,248,.18) 0%, rgba(56,189,248,0) 62%); pointer-events:none;}
 
   .hero-anim{opacity:0; transform:translate3d(0,18px,0); animation:heroUp .85s var(--ease-expo) both; animation-delay:calc(var(--i,0) * 95ms + 60ms);}
   @keyframes heroUp{to{opacity:1; transform:none;}}
 
   .hero-kpis{display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:8px; margin-top:20px; padding-top:18px; border-top:1px solid var(--line);}
-  .hero-kpis .hk{background:var(--bg); border-radius:14px; padding:12px 12px 11px; min-width:0; position:relative; overflow:hidden; transition:transform .3s var(--ease-expo), box-shadow .3s var(--ease-expo), background .3s ease;}
-  .hero-kpis .hk::before{content:""; position:absolute; left:0; top:0; width:100%; height:2px; background:linear-gradient(90deg,var(--bain-red),var(--bain-yellow)); transform:scaleX(0); transform-origin:0 50%; transition:transform .5s var(--ease-expo);}
-  .hero-kpis .hk:hover{transform:translateY(-3px); background:#fff; box-shadow:0 8px 22px rgba(17,17,17,.08);}
+  .hero-kpis .hk{background:#fff; border:1px solid var(--line); border-radius:14px; padding:13px 13px 12px; min-width:0; position:relative; overflow:hidden; transition:transform .3s var(--ease-expo), box-shadow .3s var(--ease-expo), border-color .3s ease;}
+  .hero-kpis .hk::before{content:""; position:absolute; left:0; top:0; width:100%; height:3px; background:var(--accent-bright); transform:scaleX(0); transform-origin:0 50%; transition:transform .5s var(--ease-expo);}
+  .hero-kpis .hk:hover{transform:translateY(-3px); border-color:var(--accent); box-shadow:0 10px 24px rgba(0,90,140,.12);}
   .hero-kpis .hk:hover::before{transform:scaleX(1);}
   .hero-kpis .hk b{display:block; font-size:clamp(19px,1.85vw,25px); font-weight:800; letter-spacing:-.04em; line-height:1.1; color:var(--ink); font-variant-numeric:tabular-nums; white-space:nowrap;}
-  .hero-kpis .hk b .kc-sym{color:var(--bain-red);}
-  .hero-kpis .hk span{display:block; margin-top:5px; font-size:11.5px; line-height:1.35; color:var(--sub); font-weight:600;}
+  .hero-kpis .hk b .kc-sym{color:var(--accent);}
+  .hero-kpis .hk span{display:block; margin-top:5px; font-size:13px; line-height:1.35; color:var(--sub); font-weight:600;}
 
   /* ---------- shared infographic block ---------- */
   .ig-block{margin-top:26px; padding-top:24px; border-top:1px solid var(--line);}
   .ig-head{margin-bottom:14px;}
-  .ig-kicker{display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:800; letter-spacing:.09em; color:var(--bain-red-deep); background:var(--blue-soft); padding:5px 10px; border-radius:7px; text-transform:uppercase;}
-  .ig-kicker::before{content:""; width:6px; height:6px; border-radius:50%; background:var(--bain-red); flex:none;}
+  .ig-kicker{display:inline-flex; align-items:center; gap:6px; font-size:13px; font-weight:800; letter-spacing:.09em; color:var(--accent-deep); background:var(--blue-soft); padding:5px 10px; border-radius:7px; text-transform:uppercase;}
+  .ig-kicker::before{content:""; width:6px; height:6px; border-radius:50%; background:var(--accent); flex:none;}
   .ig-title{margin:10px 0 0; font-size:clamp(19px,2vw,25px); font-weight:800; letter-spacing:-.035em; line-height:1.3;}
-  .ig-sub{margin:7px 0 0; font-size:14px; color:var(--sub); line-height:1.6; font-weight:500; max-width:860px;}
-  .ig-cap{margin:12px 0 0; font-size:12px; color:var(--mute); line-height:1.5;}
+  .ig-sub{margin:7px 0 0; font-size:16px; color:var(--sub); line-height:1.6; font-weight:500; max-width:860px;}
+  .ig-cap{margin:12px 0 0; font-size:13.5px; color:var(--mute); line-height:1.5;}
 
   /* ---------- ① SB7 journey flow ---------- */
   .journey{position:relative;}
   .journey-svg-h{display:block; width:100%; height:74px; margin-bottom:-6px; overflow:visible;}
   .journey-svg-v{display:none;}
-  .j-path{stroke:var(--bain-red); stroke-width:2.2; fill:none; vector-effect:non-scaling-stroke; stroke-dasharray:100; stroke-dashoffset:100; transition:stroke-dashoffset 1.7s var(--ease-expo) .1s;}
-  .j-path-soft{stroke:#E7C5CB; stroke-width:1.4; fill:none; vector-effect:non-scaling-stroke; stroke-dasharray:3 6;}
-  .j-dot{fill:#fff; stroke:var(--bain-red); stroke-width:2.4; vector-effect:non-scaling-stroke; transform-box:fill-box; transform-origin:center; transform:scale(0); transition:transform .55s var(--ease-expo);}
+  .j-path{stroke:var(--accent); stroke-width:2.2; fill:none; vector-effect:non-scaling-stroke; stroke-dasharray:100; stroke-dashoffset:100; transition:stroke-dashoffset 1.7s var(--ease-expo) .1s;}
+  .j-path-soft{stroke:#BAE6FD; stroke-width:1.4; fill:none; vector-effect:non-scaling-stroke; stroke-dasharray:3 6;}
+  .j-dot{fill:#fff; stroke:var(--accent); stroke-width:2.4; vector-effect:non-scaling-stroke; transform-box:fill-box; transform-origin:center; transform:scale(0); transition:transform .55s var(--ease-expo);}
   .j-dot.d1{transition-delay:.15s;} .j-dot.d2{transition-delay:.55s;} .j-dot.d3{transition-delay:.95s;} .j-dot.d4{transition-delay:1.35s;}
-  .j-dot-core{fill:var(--bain-red); stroke:#fff; stroke-width:2; vector-effect:non-scaling-stroke; transform-box:fill-box; transform-origin:center; transform:scale(0); transition:transform .55s var(--ease-expo);}
+  .j-dot-core{fill:var(--accent); stroke:#fff; stroke-width:2; vector-effect:non-scaling-stroke; transform-box:fill-box; transform-origin:center; transform:scale(0); transition:transform .55s var(--ease-expo);}
   .j-dot-core.d1{transition-delay:.2s;} .j-dot-core.d2{transition-delay:.6s;} .j-dot-core.d3{transition-delay:1s;} .j-dot-core.d4{transition-delay:1.4s;}
   .ig-in .j-path{stroke-dashoffset:0;}
   .ig-in .j-dot, .ig-in .j-dot-core{transform:scale(1);}
   .journey-grid{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; list-style:none; margin:0; padding:0;}
   .journey-node{position:relative; min-width:0;}
-  .journey-node::before{content:""; position:absolute; left:50%; top:-32px; width:2px; height:32px; background:linear-gradient(180deg,var(--bain-red), #E7C5CB); transform:translateX(-50%); opacity:0; transition:opacity .4s ease .35s;}
+  .journey-node::before{content:""; position:absolute; left:50%; top:-32px; width:2px; height:32px; background:linear-gradient(180deg,var(--accent), #BAE6FD); transform:translateX(-50%); opacity:0; transition:opacity .4s ease .35s;}
   .ig-in .journey-node::before{opacity:1;}
   .journey-node:nth-child(2)::before{transition-delay:.75s;} .journey-node:nth-child(3)::before{transition-delay:1.15s;} .journey-node:nth-child(4)::before{transition-delay:1.55s;}
   .jn-link{display:flex; flex-direction:column; height:100%; text-decoration:none; background:var(--bg); border:1px solid transparent; border-radius:18px; padding:16px 16px 14px; transition:transform .35s var(--ease-expo), box-shadow .35s var(--ease-expo), border-color .25s ease, background .25s ease;}
-  .jn-link:hover, .jn-link:focus-visible{transform:translateY(-4px); background:#fff; border-color:var(--bain-red); box-shadow:0 12px 28px rgba(204,0,0,.12); outline:none;}
-  .jn-link:focus-visible{box-shadow:0 0 0 3px var(--bain-yellow), 0 12px 28px rgba(204,0,0,.12);}
-  .jn-step{font-size:10.5px; font-weight:800; letter-spacing:.08em; color:var(--bain-red);}
+  .jn-link:hover, .jn-link:focus-visible{transform:translateY(-4px); background:#fff; border-color:var(--accent); box-shadow:0 12px 28px rgba(0,119,182,.13); outline:none;}
+  .jn-link:focus-visible{box-shadow:0 0 0 3px var(--accent-bright), 0 12px 28px rgba(0,119,182,.13);}
+  .jn-step{font-size:13px; font-weight:800; letter-spacing:.08em; color:var(--accent);}
   .jn-title{margin-top:6px; font-size:19px; font-weight:800; letter-spacing:-.03em; line-height:1.25;}
-  .jn-link p{margin:6px 0 0; font-size:13px; color:var(--sub); line-height:1.55; flex:1;}
-  .jn-go{margin-top:10px; font-size:11.5px; font-weight:800; color:var(--bain-red-deep); display:inline-flex; align-items:center; gap:4px;}
+  .jn-link p{margin:6px 0 0; font-size:13.5px; color:var(--sub); line-height:1.55; flex:1;}
+  .jn-go{margin-top:10px; font-size:13px; font-weight:800; color:var(--accent-deep); display:inline-flex; align-items:center; gap:4px;}
   .jn-link:hover .jn-go{text-decoration:underline;}
   .jn-dot{display:none;}
   .journey-node{opacity:0; transform:translate3d(0,18px,0); transition:opacity .65s var(--ease-expo), transform .65s var(--ease-expo);}
   .journey-node:nth-child(1){transition-delay:.15s;} .journey-node:nth-child(2){transition-delay:.55s;} .journey-node:nth-child(3){transition-delay:.95s;} .journey-node:nth-child(4){transition-delay:1.35s;}
   .ig-in .journey-node{opacity:1; transform:none;}
 
-  /* ---------- ⑦ collaboration loop ---------- */
-  .loop-wrap{display:grid; grid-template-columns:minmax(0, 420px) minmax(0, 1fr); gap:24px; align-items:center; margin-top:18px; background:var(--bg); border-radius:22px; padding:20px 22px;}
-  .loop-svg-box{position:relative; max-width:420px; width:100%; margin:0 auto;}
+  /* ---------- ⑦ virtuous cycle flywheel ---------- */
+  .loop-wrap{display:grid; grid-template-columns:minmax(0, 460px) minmax(0, 1fr); gap:26px; align-items:center; margin-top:18px; background:var(--bg); border-radius:22px; padding:22px 24px;}
+  .loop-svg-box{position:relative; max-width:460px; width:100%; margin:0 auto;}
   .loop-svg{display:block; width:100%; height:auto; overflow:visible;}
-  .loop-ring{fill:none; stroke:var(--bain-line); stroke-width:1.6; stroke-dasharray:2 9; transform-box:fill-box; transform-origin:center; animation:loopSpin 46s linear infinite;}
+  .fw-caption{display:none;}
+  .fw-center-mark{display:none; fill:var(--accent); font-size:56px; font-weight:700;}
+  .fw-orbit{fill:none; stroke:var(--line-2); stroke-width:1.2; stroke-dasharray:1 10; opacity:.75; transform-box:fill-box; transform-origin:center; animation:loopSpin 70s linear infinite;}
+  .fw-track{fill:none; stroke:#BAE6FD; stroke-width:12; opacity:.7;}
+  .loop-ring{fill:none; stroke:var(--line-2); stroke-width:1.4; stroke-dasharray:2 9; transform-box:fill-box; transform-origin:center; animation:loopSpin 46s linear infinite;}
   @keyframes loopSpin{to{transform:rotate(360deg);}}
-  .loop-halo{fill:none; stroke:var(--bain-red); stroke-width:1.4; opacity:.3; transform-box:fill-box; transform-origin:center; animation:loopHalo 3.6s var(--ease-expo) infinite;}
+  .loop-halo{fill:none; stroke:var(--accent); stroke-width:1.4; opacity:.3; transform-box:fill-box; transform-origin:center; animation:loopHalo 3.6s var(--ease-expo) infinite;}
   @keyframes loopHalo{0%{transform:scale(.82); opacity:.42;} 75%{transform:scale(1.22); opacity:0;} 100%{transform:scale(1.22); opacity:0;}}
-  .loop-seg{fill:none; stroke:var(--bain-red); stroke-width:2.6; stroke-linecap:round; stroke-dasharray:100; stroke-dashoffset:100; transition:stroke-dashoffset 1.05s var(--ease-expo); transition-delay:var(--d,0ms);}
+  .loop-seg{fill:none; stroke:var(--accent); stroke-width:3.2; stroke-linecap:round; stroke-dasharray:100; stroke-dashoffset:100; transition:stroke-dashoffset 1.05s var(--ease-expo); transition-delay:var(--d,0ms);}
   .ig-in .loop-seg{stroke-dashoffset:0;}
+  .fw-flow{fill:none; stroke:var(--accent-bright); stroke-width:9; stroke-linecap:round; stroke-dasharray:9 91; opacity:0; transition:opacity .6s ease .6s;}
+  .fw-flow.f2{stroke:var(--accent); stroke-width:4.5; stroke-dasharray:2.4 97.6;}
+  .ig-in .fw-flow{opacity:1; animation:fwFlow 6.4s linear infinite;}
+  .ig-in .fw-flow.f2{animation-duration:4.2s; animation-delay:.9s;}
+  @keyframes fwFlow{from{stroke-dashoffset:0;} to{stroke-dashoffset:-100;}}
   .loop-node{transform-box:fill-box; transform-origin:center; opacity:0; transform:scale(.5); transition:opacity .5s var(--ease-expo), transform .6s var(--ease-expo); transition-delay:var(--d,0ms);}
   .ig-in .loop-node{opacity:1; transform:scale(1);}
-  .loop-node circle{fill:var(--bain-red);}
-  .loop-node text{fill:#fff; font-weight:800; font-size:17px; font-family:inherit;}
-  .loop-center-title{fill:var(--ink); font-weight:800; font-size:17px; letter-spacing:-.03em; font-family:inherit;}
-  .loop-center-sub{fill:var(--bain-red-deep); font-weight:800; font-size:11.5px; font-family:inherit;}
-  .loop-center-small{fill:var(--mute); font-weight:700; font-size:9.5px; letter-spacing:.12em; font-family:inherit;}
+  .loop-node > circle:not(.fw-ping){fill:#FFFFFF; stroke:var(--accent); stroke-width:2.6;}
+  .loop-node text{font-family:inherit;}
+  .loop-node .fw-node-num{fill:var(--accent); font-weight:800; font-size:28px;}
+  .loop-node .fw-node-lbl{fill:var(--ink); font-weight:800; font-size:15px; letter-spacing:-.03em;}
+  .fw-ping{fill:none; stroke:var(--accent); stroke-width:1.8; opacity:0; transform-box:fill-box; transform-origin:center;}
+  .ig-in .fw-ping{animation:fwPing 6.4s var(--ease-expo) infinite; animation-delay:var(--d,0ms);}
+  @keyframes fwPing{0%{transform:scale(.82); opacity:.55;} 22%{transform:scale(1.5); opacity:0;} 100%{transform:scale(1.5); opacity:0;}}
+  .loop-center-title{fill:var(--ink); font-weight:800; font-size:25px; letter-spacing:-.03em; font-family:inherit;}
+  .loop-center-sub{fill:var(--accent-deep); font-weight:800; font-size:17px; font-family:inherit;}
+  .loop-center-small{fill:var(--mute); font-weight:700; font-size:12.5px; letter-spacing:.12em; font-family:inherit;}
+  .loop-center-step{fill:var(--accent-deep); font-weight:700; font-size:16px; font-family:inherit;}
   .loop-steps{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:8px;}
   .loop-steps li{display:grid; grid-template-columns:28px minmax(0,1fr); gap:10px; align-items:start; background:#fff; border-radius:14px; padding:10px 13px; border:1px solid transparent; transition:border-color .25s ease, transform .3s var(--ease-expo), box-shadow .3s var(--ease-expo);}
-  .loop-steps li:hover{border-color:var(--bain-red); transform:translateX(3px); box-shadow:0 8px 18px rgba(204,0,0,.08);}
-  .ls-num{display:inline-flex; align-items:center; justify-content:center; width:26px; height:26px; border-radius:50%; background:var(--bain-red); color:#fff; font-size:12.5px; font-weight:800;}
-  .loop-steps b{display:block; font-size:14px; font-weight:800; letter-spacing:-.02em;}
-  .loop-steps p{margin:2px 0 0; font-size:12.5px; color:var(--sub); line-height:1.5;}
-  .loop-proof{display:flex; flex-wrap:wrap; gap:6px; list-style:none; margin:10px 0 0; padding:0;}
-  .loop-proof li{font-size:11.5px; font-weight:800; color:var(--bain-red-deep); background:#fff; border:1px solid #F0D2D6; border-radius:999px; padding:5px 10px; line-height:1.3;}
-  .loop-proof-label{font-size:11.5px; font-weight:800; color:var(--mute); margin:12px 0 0; letter-spacing:.02em;}
+  .ig-in .loop-steps li{animation:stepGlow 6.4s ease-in-out infinite; animation-delay:var(--sd,0ms);}
+  @keyframes stepGlow{0%,21%{border-color:var(--accent); box-shadow:0 8px 18px rgba(0,119,182,.11);} 27%,100%{border-color:transparent; box-shadow:none;}}
+  .loop-steps li:hover{border-color:var(--accent); transform:translateX(3px); box-shadow:0 8px 18px rgba(0,119,182,.08);}
+  .ls-num{display:inline-flex; align-items:center; justify-content:center; width:26px; height:26px; border-radius:50%; background:var(--accent); color:#fff; font-size:13.5px; font-weight:800;}
+  .loop-steps b{display:block; font-size:15px; font-weight:800; letter-spacing:-.02em;}
+  .loop-steps p{margin:2px 0 0; font-size:13.5px; color:var(--sub); line-height:1.5;}
+  /* repeat-invitation proof band */
+  .repeat-band{margin-top:16px; background:#fff; border:1px solid var(--line); border-radius:20px; padding:18px 18px 16px;}
+  .repeat-head{display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin:0 0 12px;}
+  .repeat-head b{font-size:16px; font-weight:800; letter-spacing:-.02em;}
+  .repeat-head-note{font-size:13px; color:var(--mute); font-weight:600;}
+  .repeat-badge{font-size:12.5px; font-weight:800; letter-spacing:.1em; color:#fff; background:var(--accent); border-radius:6px; padding:4px 7px; line-height:1.2;}
+  .repeat-grid{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px;}
+  .repeat-grid li{min-width:0; background:var(--bg); border-radius:14px; padding:12px 13px 12px; border-top:3px solid var(--accent); opacity:0; transform:translate3d(0,12px,0); transition:opacity .55s var(--ease-expo), transform .55s var(--ease-expo); transition-delay:var(--d,0ms);}
+  .ig-in .repeat-grid li{opacity:1; transform:none;}
+  .repeat-grid b{display:block; font-size:13.5px; font-weight:800; letter-spacing:-.02em; line-height:1.35; color:var(--ink);}
+  .repeat-grid em{display:inline-block; font-style:normal; font-size:16px; font-weight:800; letter-spacing:-.03em; color:var(--accent); margin:5px 0 4px; line-height:1.2;}
+  .repeat-grid span{display:block; font-size:13px; color:var(--sub); font-weight:600; line-height:1.5;}
 
-  /* ---------- ⑥ ecosystem hub ---------- */
-  .eco-stage{position:relative; display:grid; grid-template-columns:210px minmax(0,1fr); gap:22px; align-items:center; padding:18px 18px; background:var(--bg); border-radius:22px;}
-  .eco-lines{position:absolute; inset:0; width:100%; height:100%; z-index:0; pointer-events:none; overflow:visible;}
-  .eco-lines path{fill:none; stroke:var(--bain-red); stroke-width:1.3; opacity:.34; stroke-dasharray:100; stroke-dashoffset:100; transition:stroke-dashoffset .95s var(--ease-expo); transition-delay:var(--d,0ms);}
-  .ig-in .eco-lines path{stroke-dashoffset:0;}
-  .eco-core{position:relative; z-index:1; justify-self:center; align-self:center; width:172px; height:172px; border-radius:50%; background:var(--ink); color:#fff; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:14px; box-shadow:0 14px 34px rgba(17,17,17,.22);}
-  .eco-core::before, .eco-core::after{content:""; position:absolute; inset:-10px; border-radius:50%; border:1.5px solid var(--bain-red); opacity:.35; animation:ecoHalo 3.8s var(--ease-expo) infinite; pointer-events:none;}
-  .eco-core::after{animation-delay:1.9s;}
-  @keyframes ecoHalo{0%{transform:scale(.94); opacity:.45;} 80%{transform:scale(1.16); opacity:0;} 100%{transform:scale(1.16); opacity:0;}}
-  .eco-core-tag{font-size:9.5px; font-weight:800; letter-spacing:.16em; color:var(--bain-yellow);}
-  .eco-core b{font-size:24px; font-weight:800; letter-spacing:-.04em; margin-top:4px; line-height:1.1;}
-  .eco-core span{font-size:11.5px; font-weight:700; color:#E0E0E0; margin-top:5px; line-height:1.4;}
-  .eco-core em{font-size:10.5px; font-style:normal; font-weight:800; color:var(--ink); background:var(--bain-yellow); border-radius:999px; padding:3px 8px; margin-top:8px;}
-  .eco-nodes{position:relative; z-index:1; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; list-style:none; margin:0; padding:0;}
-  .eco-nodes li{min-width:0; opacity:0; transform:translate3d(0,12px,0); transition:opacity .55s var(--ease-expo), transform .55s var(--ease-expo); transition-delay:var(--d,0ms);}
-  .ig-in .eco-nodes li{opacity:1; transform:none;}
-  .eco-node{position:relative; display:block; width:100%; text-align:left; border:1px solid transparent; background:#fff; border-radius:13px; padding:10px 26px 10px 12px; cursor:pointer; font-family:inherit; color:inherit; transition:transform .3s var(--ease-expo), box-shadow .3s var(--ease-expo), border-color .25s ease;}
-  .eco-node b{display:block; font-size:13px; font-weight:800; letter-spacing:-.02em; line-height:1.32; color:var(--ink); transition:color .2s ease;}
-  .eco-node em{display:block; font-style:normal; font-size:11px; font-weight:600; color:var(--sub); margin-top:3px; line-height:1.4;}
-  .eco-node:hover, .eco-node:focus-visible{transform:translateY(-2px); border-color:var(--bain-red); box-shadow:0 10px 22px rgba(204,0,0,.14); outline:none;}
-  .eco-node:focus-visible{box-shadow:0 0 0 3px var(--bain-yellow), 0 10px 22px rgba(204,0,0,.14);}
-  .eco-node:hover b{color:var(--bain-red-deep);}
-  .eco-pulse{position:absolute; right:10px; top:10px; width:7px; height:7px; border-radius:50%; background:var(--bain-red);}
-  .eco-pulse::after{content:""; position:absolute; inset:-4px; border-radius:50%; border:1.5px solid var(--bain-red); opacity:.5; animation:ecoPulse 2.8s var(--ease-expo) infinite; animation-delay:var(--pd,0ms);}
-  @keyframes ecoPulse{0%{transform:scale(.6); opacity:.6;} 75%{transform:scale(1.9); opacity:0;} 100%{transform:scale(1.9); opacity:0;}}
-  .eco-node[data-cat="vc"] .eco-pulse{background:var(--bain-wine);}
-  .eco-node[data-cat="vc"] .eco-pulse::after{border-color:var(--bain-wine);}
-  .eco-legend{display:flex; flex-wrap:wrap; gap:14px; margin:12px 0 0; font-size:11.5px; color:var(--sub); font-weight:700;}
-  .eco-legend span{display:inline-flex; align-items:center; gap:6px;}
-  .eco-legend i{width:8px; height:8px; border-radius:50%; background:var(--bain-red); display:inline-block;}
-  .eco-legend i.vc{background:var(--bain-wine);}
+  /* ---------- ⑧ Bain-style evidence table ---------- */
+  .bt-block{margin-top:26px;}
+  .bt-scroll{margin-top:16px; overflow-x:auto; -webkit-overflow-scrolling:touch; border-radius:2px;}
+  table.bt{width:100%; min-width:660px; border-collapse:collapse; font-size:15px; color:var(--sub);}
+  table.bt caption{caption-side:top; text-align:left; font-size:13.5px; font-weight:600; color:var(--mute); padding:0 0 12px; line-height:1.6;}
+  table.bt th{font-size:13.5px; font-weight:800; letter-spacing:.01em; color:var(--ink); text-align:left; padding:12px 14px; background:var(--surface-alt); border-top:2px solid var(--dark-2); border-bottom:1px solid var(--line); white-space:nowrap;}
+  table.bt td{padding:14px; border-bottom:1px solid var(--line); vertical-align:top; line-height:1.6;}
+  table.bt tbody tr{transition:background .2s ease;}
+  table.bt tbody tr:hover{background:var(--sky-tint);}
+  table.bt tbody tr:last-child td{border-bottom:2px solid var(--dark-2);}
+  .bt-org{display:block; font-size:15.5px; font-weight:800; color:var(--ink); letter-spacing:-.02em;}
+  .bt-org-note{display:block; font-size:13.5px; font-weight:600; color:var(--mute); margin-top:3px;}
+  .bt-num{font-variant-numeric:tabular-nums; white-space:nowrap;}
+  .bt-key{font-weight:800; color:var(--accent-deep); font-variant-numeric:tabular-nums;}
+  .bt-badge{display:inline-block; font-size:13px; font-weight:800; color:var(--accent-deep); background:var(--blue-soft); border-radius:7px; padding:3px 9px; line-height:1.35; white-space:nowrap;}
+  .bt-badge.dark{color:#fff; background:var(--dark-2);}
+
+  /* ---------- ⑨ 2x2 positioning matrix ---------- */
+  .mx-wrap{margin-top:16px; background:var(--surface-alt); border-radius:22px; padding:20px 20px 18px;}
+  .mx{display:grid; grid-template-columns:36px minmax(0,1fr); gap:12px;}
+  .mx-y{display:flex; flex-direction:column; align-items:center; justify-content:space-between; padding:4px 0 8px; gap:10px;}
+  .mx-y span{flex:none; writing-mode:vertical-rl; font-size:13px; font-weight:800; color:var(--mute); letter-spacing:.06em; white-space:nowrap; line-height:1.2;}
+  .mx-area{display:grid; grid-template-columns:1fr 1fr; gap:10px;}
+  .mx-q{background:#fff; border:1px solid var(--line); border-radius:16px; padding:15px 16px 14px; min-width:0; display:flex; flex-direction:column; transition:transform .3s var(--ease-expo), box-shadow .3s var(--ease-expo), border-color .25s ease;}
+  .mx-q:hover{transform:translateY(-2px); box-shadow:0 10px 24px rgba(15,23,42,.09); border-color:var(--accent);}
+  .mx-q-axis{display:inline-flex; align-items:center; gap:6px; font-size:12.5px; font-weight:800; color:var(--mute); letter-spacing:.02em;}
+  .mx-q-axis i{width:7px; height:7px; border-radius:50%; background:var(--line); display:inline-block;}
+  .mx-q b{display:block; margin:8px 0 0; font-size:16px; font-weight:800; letter-spacing:-.025em; line-height:1.35; color:var(--ink);}
+  .mx-q ul{list-style:none; margin:8px 0 0; padding:0;}
+  .mx-q li{position:relative; padding-left:13px; font-size:14px; line-height:1.6; color:var(--sub);}
+  .mx-q li + li{margin-top:5px;}
+  .mx-q li::before{content:""; position:absolute; left:0; top:9px; width:4px; height:4px; border-radius:50%; background:var(--accent);}
+  .mx-q.lead{background:var(--accent); border-color:var(--accent); box-shadow:0 12px 28px rgba(0,119,182,.22);}
+  .mx-q.lead:hover{border-color:var(--accent-deep);}
+  .mx-q.lead .mx-q-axis{color:#DBEAFE;}
+  .mx-q.lead .mx-q-axis i{background:#7DD3FC;}
+  .mx-q.lead b{color:#fff;}
+  .mx-q.lead li{color:#FFFFFF;}
+  .mx-q.lead li::before{background:#7DD3FC;}
+  .mx-pin{display:inline-flex; align-items:center; gap:6px; align-self:flex-start; margin:0 0 2px; font-size:12.5px; font-weight:800; letter-spacing:.04em; color:#0B3B52; background:#7DD3FC; border-radius:999px; padding:4px 10px; line-height:1.3;}
+  .mx-x{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:9px;}
+  .mx-x span{font-size:13px; font-weight:800; color:var(--mute); letter-spacing:.01em;}
+  .mx-x span:last-child{text-align:right;}
+  .mx-cap{margin:12px 0 0; font-size:13.5px; color:var(--mute); line-height:1.6;}
+
+  /* ---------- ⑥ institution directory (clean card grid — no connector lines/nodes) ---------- */
+  .eco-dir{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin-top:18px;}
+  .eco-col{background:var(--bg); border-radius:20px; padding:16px 16px 14px; min-width:0;}
+  .eco-col-head{display:flex; align-items:center; gap:8px; font-size:13px; font-weight:800; color:var(--sub); letter-spacing:.02em; margin:0 0 10px; padding:0 2px;}
+  .eco-col-head i{width:8px; height:8px; border-radius:50%; background:var(--accent); display:inline-block;}
+  .eco-col-head.vc i{background:var(--slate);}
+  .eco-list{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px;}
+  .eco-list li{min-width:0; opacity:0; transform:translate3d(0,12px,0); transition:opacity .55s var(--ease-expo), transform .55s var(--ease-expo); transition-delay:var(--d,0ms);}
+  .ig-in .eco-list li{opacity:1; transform:none;}
+  .eco-node{position:relative; display:flex; flex-direction:column; width:100%; height:100%; text-align:left; border:1px solid var(--line); background:#fff; border-radius:14px; padding:12px 34px 12px 13px; cursor:pointer; font-family:inherit; color:inherit; transition:transform .3s var(--ease-expo), box-shadow .3s var(--ease-expo), border-color .25s ease;}
+  .eco-node::after{content:"\2197"; position:absolute; right:13px; top:11px; font-size:13.5px; font-weight:800; color:var(--accent); opacity:.55; transition:opacity .2s ease, transform .25s var(--ease-expo);}
+  .eco-node b{display:block; font-size:15px; font-weight:800; letter-spacing:-.02em; line-height:1.32; color:var(--ink); transition:color .2s ease;}
+  .eco-node em{display:block; font-style:normal; font-size:13px; font-weight:600; color:var(--sub); margin-top:4px; line-height:1.45;}
+  .eco-node:hover, .eco-node:focus-visible{transform:translateY(-2px); border-color:var(--accent); box-shadow:0 10px 22px rgba(0,119,182,.13); outline:none;}
+  .eco-node:focus-visible{box-shadow:0 0 0 3px var(--accent-bright), 0 10px 24px rgba(0,119,182,.16);}
+  .eco-node:hover b{color:var(--accent-deep);}
+  .eco-node:hover::after{opacity:1; transform:translate(2px,-2px);}
 
   /* ---------- ④ track architecture ---------- */
   .trk-list{display:flex; flex-direction:column; gap:10px; margin-top:16px;}
   .trk{background:var(--bg); border:1px solid transparent; border-radius:20px; padding:16px 18px; transition:transform .35s var(--ease-expo), border-color .25s ease, box-shadow .35s var(--ease-expo), background .25s ease;}
-  .trk:hover, .trk:focus-within{transform:translateY(-3px); background:#fff; border-color:var(--bain-red); box-shadow:0 14px 32px rgba(204,0,0,.10);}
+  .trk:hover, .trk:focus-within{transform:translateY(-3px); background:#fff; border-color:var(--accent); box-shadow:0 14px 32px rgba(0,119,182,.11);}
   .trk-head{display:flex; align-items:center; gap:12px; flex-wrap:wrap;}
-  .trk-num{display:inline-flex; align-items:center; justify-content:center; min-width:52px; height:30px; padding:0 9px; border-radius:9px; background:var(--bain-red); color:#fff; font-size:12.5px; font-weight:800; letter-spacing:.06em; transition:background .25s ease, color .25s ease, transform .3s var(--ease-expo);}
-  .trk:hover .trk-num{background:var(--bain-yellow); color:var(--ink); transform:scale(1.04);}
+  .trk-num{display:inline-flex; align-items:center; justify-content:center; min-width:52px; height:30px; padding:0 9px; border-radius:9px; background:var(--accent); color:#fff; font-size:13.5px; font-weight:800; letter-spacing:.06em; transition:background .25s ease, color .25s ease, transform .3s var(--ease-expo);}
+  .trk:hover .trk-num{background:var(--accent-bright); color:var(--ink); transform:scale(1.04);}
   .trk-head b{font-size:16.5px; font-weight:800; letter-spacing:-.03em; line-height:1.3;}
-  .trk-meta{font-size:12px; color:var(--mute); font-weight:700; margin-left:auto;}
+  .trk-meta{font-size:13.5px; color:var(--mute); font-weight:700; margin-left:auto;}
   .trk-stages{display:grid; grid-template-columns:minmax(0,1fr) 22px minmax(0,1fr) 22px minmax(0,1fr) 22px minmax(0,1fr); align-items:stretch; list-style:none; margin:12px 0 0; padding:0;}
   .trk-stage{background:#fff; border:1px solid var(--line); border-radius:13px; padding:11px 12px 12px; min-width:0; transition:border-color .25s ease, box-shadow .3s ease, transform .3s var(--ease-expo);}
-  .trk:hover .trk-stage{border-color:#E7C5CB;}
-  .trk-stage .ts-k{display:inline-block; font-size:10.5px; font-weight:800; letter-spacing:.04em; color:var(--bain-red-deep); background:var(--blue-soft); padding:3px 7px; border-radius:6px;}
-  .trk-stage b{display:block; font-size:13px; font-weight:800; letter-spacing:-.02em; line-height:1.35; margin-top:6px;}
-  .trk-stage p{margin:4px 0 0; font-size:11.5px; color:var(--sub); line-height:1.5;}
+  .trk:hover .trk-stage{border-color:#BAE6FD;}
+  .trk-stage .ts-k{display:inline-block; font-size:13px; font-weight:800; letter-spacing:.04em; color:var(--accent-deep); background:var(--blue-soft); padding:3px 7px; border-radius:6px;}
+  .trk-stage b{display:block; font-size:13.5px; font-weight:800; letter-spacing:-.02em; line-height:1.35; margin-top:6px;}
+  .trk-stage p{margin:4px 0 0; font-size:13px; color:var(--sub); line-height:1.5;}
   .trk-arrow{display:flex; align-items:center; justify-content:center; min-width:0;}
   .trk-arrow svg{width:22px; height:12px; overflow:visible;}
-  .trk-draw{stroke:var(--bain-red); stroke-width:1.8; fill:none; stroke-linecap:round; stroke-dasharray:100; stroke-dashoffset:100; transition:stroke-dashoffset .7s var(--ease-expo);}
-  .trk-head-a{stroke:var(--bain-red); stroke-width:1.8; fill:none; stroke-linecap:round; stroke-linejoin:round; opacity:0; transition:opacity .3s ease .45s;}
+  .trk-draw{stroke:var(--accent); stroke-width:1.8; fill:none; stroke-linecap:round; stroke-dasharray:100; stroke-dashoffset:100; transition:stroke-dashoffset .7s var(--ease-expo);}
+  .trk-head-a{stroke:var(--accent); stroke-width:1.8; fill:none; stroke-linecap:round; stroke-linejoin:round; opacity:0; transition:opacity .3s ease .45s;}
   .ig-in .trk-draw{stroke-dashoffset:0;}
   .ig-in .trk-head-a{opacity:1;}
   .trk-arrow:nth-child(2) .trk-draw{transition-delay:.05s;} .trk-arrow:nth-child(4) .trk-draw{transition-delay:.15s;} .trk-arrow:nth-child(6) .trk-draw{transition-delay:.25s;}
@@ -529,112 +579,117 @@
   .capm-row{display:grid; grid-template-columns:190px minmax(0,1.25fr) minmax(0,1.4fr) 128px; gap:12px; align-items:start; padding:14px 16px; border-top:1px solid var(--line); transition:background .25s ease;}
   .capm-row:first-child{border-top:0;}
   .capm-headrow{background:var(--bg); padding:10px 16px; border-top:0;}
-  .capm-h{font-size:11px; font-weight:800; letter-spacing:.05em; color:var(--mute);}
+  .capm-h{font-size:13px; font-weight:800; letter-spacing:.05em; color:var(--mute);}
   .capm-body-row{position:relative;}
-  .capm-body-row::before{content:""; position:absolute; left:0; top:0; bottom:0; width:3px; background:linear-gradient(180deg,var(--bain-red),var(--bain-yellow)); transform:scaleY(0); transform-origin:50% 0; transition:transform .55s var(--ease-expo); transition-delay:calc(var(--d,0ms) + 120ms);}
-  .capm-body-row:hover{background:#FFFBF0;}
+  .capm-body-row::before{content:""; position:absolute; left:0; top:0; bottom:0; width:3px; background:linear-gradient(180deg,var(--accent),var(--accent-bright)); transform:scaleY(0); transform-origin:50% 0; transition:transform .55s var(--ease-expo); transition-delay:calc(var(--d,0ms) + 120ms);}
+  .capm-body-row:hover{background:#F0F9FF;}
   .capm-body-row:hover::before{transform:scaleY(1);}
   .ig-in .capm-body-row::before{transform:scaleY(1);}
   .capm-axis{display:flex; flex-wrap:wrap; align-items:center; gap:6px; min-width:0;}
-  .capm-axis b{font-size:14px; font-weight:800; letter-spacing:-.025em; line-height:1.35;}
-  .capm-tr{font-size:10px; font-weight:800; letter-spacing:.05em; color:#fff; background:var(--bain-red); border-radius:6px; padding:2px 6px;}
-  .capm-cell{font-size:12.5px; color:var(--sub); line-height:1.55; min-width:0;}
+  .capm-axis b{font-size:15px; font-weight:800; letter-spacing:-.025em; line-height:1.35;}
+  .capm-tr{font-size:12.5px; font-weight:800; letter-spacing:.05em; color:#fff; background:var(--accent); border-radius:6px; padding:2px 6px;}
+  .capm-cell{font-size:13.5px; color:var(--sub); line-height:1.55; min-width:0;}
   .capm-cell b{color:var(--ink); font-weight:800;}
   .capm-metric{background:var(--bg); border-radius:12px; padding:8px 10px; text-align:center;}
-  .capm-metric b{display:block; font-size:17px; font-weight:800; letter-spacing:-.035em; color:var(--bain-red); line-height:1.15; font-variant-numeric:tabular-nums;}
-  .capm-metric span{display:block; margin-top:3px; font-size:10.5px; color:var(--sub); font-weight:700; line-height:1.35;}
+  .capm-metric b{display:block; font-size:17px; font-weight:800; letter-spacing:-.035em; color:var(--accent); line-height:1.15; font-variant-numeric:tabular-nums;}
+  .capm-metric span{display:block; margin-top:3px; font-size:13px; color:var(--sub); font-weight:700; line-height:1.35;}
   .capm-chart{margin-top:16px; background:var(--bg); border-radius:18px; padding:16px 18px 14px;}
-  .capm-chart h4{margin:0; font-size:14px; font-weight:800; letter-spacing:-.02em;}
-  .capm-chart h4 span{font-weight:600; color:var(--mute); font-size:12px; margin-left:6px;}
+  .capm-chart h4{margin:0; font-size:15px; font-weight:800; letter-spacing:-.02em;}
+  .capm-chart h4 span{font-weight:600; color:var(--mute); font-size:13.5px; margin-left:6px;}
   .bar-list{list-style:none; margin:12px 0 0; padding:0; display:flex; flex-direction:column; gap:10px;}
-  .bar-label{display:flex; align-items:baseline; gap:8px; font-size:12.5px; margin-bottom:4px;}
+  .bar-label{display:flex; align-items:baseline; gap:8px; font-size:13.5px; margin-bottom:4px;}
   .bar-label b{font-weight:800; color:var(--ink); letter-spacing:-.015em;}
-  .bar-label span{color:var(--mute); font-weight:600; font-size:11.5px;}
-  .bar-label em{margin-left:auto; font-style:normal; font-weight:800; color:var(--bain-red-deep); font-size:13.5px; font-variant-numeric:tabular-nums; white-space:nowrap;}
+  .bar-label span{color:var(--mute); font-weight:600; font-size:13px;}
+  .bar-label em{margin-left:auto; font-style:normal; font-weight:800; color:var(--accent-deep); font-size:14px; font-variant-numeric:tabular-nums; white-space:nowrap;}
   .bar-track{height:10px; background:#fff; border-radius:999px; overflow:hidden; border:1px solid var(--line);}
-  .bar-fill{display:block; height:100%; width:var(--w,0%); border-radius:999px; background:linear-gradient(90deg, var(--bain-red), var(--bain-crimson)); transform-origin:0 50%; transform:scaleX(0); transition:transform 1s var(--ease-expo); transition-delay:var(--d,0ms);}
-  .bar-fill.gold{background:linear-gradient(90deg, var(--bain-red-deep), var(--bain-yellow));}
+  .bar-fill{display:block; height:100%; width:var(--w,0%); border-radius:999px; background:linear-gradient(90deg, var(--accent), var(--accent-mid)); transform-origin:0 50%; transform:scaleX(0); transition:transform 1s var(--ease-expo); transition-delay:var(--d,0ms);}
+  .bar-fill.gold{background:linear-gradient(90deg, var(--accent-deep), var(--accent-bright));}
   .ig-in .bar-fill{transform:scaleX(1);}
 
   /* ---------- ③ career timeline rail ---------- */
   .tl{position:relative; padding-left:46px; margin-top:16px;}
   .tl-rail{position:absolute; left:7px; top:4px; width:24px; height:calc(100% - 8px); overflow:visible;}
-  .tl-rail-base{stroke:var(--bain-line); stroke-width:2; fill:none; vector-effect:non-scaling-stroke; stroke-dasharray:2 5;}
-  .tl-path{stroke:var(--bain-red); stroke-width:2.6; fill:none; vector-effect:non-scaling-stroke; stroke-linecap:round; stroke-dasharray:100; stroke-dashoffset:100;}
+  .tl-rail-base{stroke:var(--line-2); stroke-width:2; fill:none; vector-effect:non-scaling-stroke; stroke-dasharray:2 5;}
+  .tl-path{stroke:var(--accent); stroke-width:2.6; fill:none; vector-effect:non-scaling-stroke; stroke-linecap:round; stroke-dasharray:100; stroke-dashoffset:100;}
   .tl-list{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:14px;}
   .tl-item{position:relative; background:var(--bg); border:1px solid transparent; border-radius:18px; padding:14px 16px 15px; transition:transform .35s var(--ease-expo), border-color .25s ease, box-shadow .35s var(--ease-expo), background .25s ease;}
-  .tl-item:hover{transform:translateX(4px); background:#fff; border-color:var(--bain-red); box-shadow:0 12px 26px rgba(204,0,0,.09);}
-  .tl-item::before{content:""; position:absolute; left:-40px; top:22px; width:12px; height:12px; border-radius:50%; background:#fff; border:2.5px solid var(--bain-line); transition:transform .45s var(--ease-expo), border-color .35s ease, background .35s ease;}
-  .tl-item.tl-in::before{transform:scale(1.2); border-color:var(--bain-red); background:var(--bain-red); box-shadow:0 0 0 5px rgba(204,0,0,.12);}
+  .tl-item:hover{transform:translateX(4px); background:#fff; border-color:var(--accent); box-shadow:0 12px 26px rgba(0,119,182,.09);}
+  .tl-item::before{content:""; position:absolute; left:-40px; top:22px; width:12px; height:12px; border-radius:50%; background:#fff; border:2.5px solid var(--line-2); transition:transform .45s var(--ease-expo), border-color .35s ease, background .35s ease;}
+  .tl-item.tl-in::before{transform:scale(1.2); border-color:var(--accent); background:var(--accent); box-shadow:0 0 0 5px rgba(0,119,182,.13);}
   .tl-head{display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px;}
-  .tl-year{display:inline-block; font-size:12px; font-weight:800; letter-spacing:.04em; color:#fff; background:var(--ink); border-radius:8px; padding:4px 9px; font-variant-numeric:tabular-nums;}
-  .tl-item.tl-in .tl-year{background:var(--bain-red);}
-  .tl-tag{font-size:11.5px; font-weight:800; color:var(--bain-red-deep);}
-  .tl-card b{display:block; font-size:14.5px; font-weight:800; letter-spacing:-.02em; line-height:1.4;}
+  .tl-year{display:inline-block; font-size:13.5px; font-weight:800; letter-spacing:.04em; color:#fff; background:var(--ink); border-radius:8px; padding:4px 9px; font-variant-numeric:tabular-nums;}
+  .tl-item.tl-in .tl-year{background:var(--accent);}
+  .tl-tag{font-size:13px; font-weight:800; color:var(--accent-deep);}
+  .tl-card b{display:block; font-size:15px; font-weight:800; letter-spacing:-.02em; line-height:1.4;}
   .tl-card ul{list-style:none; margin:5px 0 0; padding:0;}
-  .tl-card li{position:relative; padding-left:12px; font-size:12.5px; color:var(--sub); line-height:1.58;}
+  .tl-card li{position:relative; padding-left:12px; font-size:13.5px; color:var(--sub); line-height:1.58;}
   .tl-card li + li{margin-top:3px;}
-  .tl-card li::before{content:""; position:absolute; left:0; top:8px; width:4px; height:4px; border-radius:50%; background:var(--bain-red);}
+  .tl-card li::before{content:""; position:absolute; left:0; top:8px; width:4px; height:4px; border-radius:50%; background:var(--accent);}
 
   /* ---------- ⑤ audience pyramid ---------- */
   .pyr-layout{display:grid; grid-template-columns:minmax(0, 340px) minmax(0, 1fr); gap:24px; align-items:center; margin-top:16px;}
   .pyr-svg{display:block; width:100%; max-width:340px; height:auto; margin:0 auto; overflow:visible;}
-  .pyr-outline{fill:none; stroke:var(--bain-red); stroke-width:2; stroke-dasharray:100; stroke-dashoffset:100; transition:stroke-dashoffset 1.6s var(--ease-expo);}
+  .pyr-outline{fill:none; stroke:var(--accent); stroke-width:2; stroke-dasharray:100; stroke-dashoffset:100; transition:stroke-dashoffset 1.6s var(--ease-expo);}
   .ig-in .pyr-outline{stroke-dashoffset:0;}
   .pyr-band{opacity:0; transform:translate3d(0,12px,0); transition:opacity .55s var(--ease-expo), transform .55s var(--ease-expo); transition-delay:var(--d,0ms);}
   .ig-in .pyr-band{opacity:1; transform:none;}
   .pyr-band text{font-family:inherit; font-weight:800; letter-spacing:-.02em;}
   .pyr-list{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:8px;}
   .pyr-item{background:var(--bg); border:1px solid transparent; border-radius:16px; padding:12px 14px; transition:transform .3s var(--ease-expo), border-color .25s ease, background .25s ease;}
-  .pyr-item:hover{transform:translateX(4px); background:#fff; border-color:var(--bain-red);}
-  .pyr-lv{display:inline-block; font-size:10.5px; font-weight:800; letter-spacing:.07em; color:var(--bain-red); margin-right:6px;}
-  .pyr-item b{font-size:14.5px; font-weight:800; letter-spacing:-.02em;}
-  .pyr-item p{margin:4px 0 0; font-size:12.5px; color:var(--sub); line-height:1.55;}
+  .pyr-item:hover{transform:translateX(4px); background:#fff; border-color:var(--accent);}
+  .pyr-lv{display:inline-block; font-size:13px; font-weight:800; letter-spacing:.07em; color:var(--accent); margin-right:6px;}
+  .pyr-item b{font-size:15px; font-weight:800; letter-spacing:-.02em;}
+  .pyr-item p{margin:4px 0 0; font-size:13.5px; color:var(--sub); line-height:1.55;}
 
   /* ---------- micro interactions ---------- */
   .btn svg{transition:transform .3s var(--ease-expo);}
   .btn-primary:hover svg, .btn-mail:hover svg{transform:translateX(3px);}
   .prob, .step, .cap, .ev, .quote{transition:transform .35s var(--ease-expo), box-shadow .35s var(--ease-expo);}
-  .prob:hover, .step:hover, .cap:hover{transform:translateY(-3px); box-shadow:0 12px 28px rgba(17,17,17,.07);}
-  .ev:hover{box-shadow:0 14px 34px rgba(17,17,17,.08);}
+  .prob:hover, .step:hover, .cap:hover{transform:translateY(-3px); box-shadow:0 12px 28px rgba(15,23,42,.07);}
+  .ev:hover{box-shadow:0 14px 34px rgba(15,23,42,.08);}
   .trust-item{transition:transform .25s var(--ease-expo), box-shadow .25s ease;}
   .trust-item:hover{transform:translateY(-2px);}
   .pills li{transition:transform .25s var(--ease-expo);}
   .pills li:hover{transform:translateY(-2px);}
   .org.clickable{transition:background .15s ease, box-shadow .3s var(--ease-expo), transform .3s var(--ease-expo);}
-  .org.clickable:hover{box-shadow:0 8px 20px rgba(204,0,0,.10); transform:translateY(-2px);}
+  .org.clickable:hover{box-shadow:0 8px 20px rgba(0,119,182,.11); transform:translateY(-2px);}
 
   /* ---------- responsive: infographics & motion ---------- */
   @media (max-width:1080px){
     .hero-kpis{grid-template-columns:repeat(3,minmax(0,1fr));}
     .capm-row{grid-template-columns:160px minmax(0,1.15fr) minmax(0,1.25fr) 108px; gap:10px; padding:12px 12px;}
-    .eco-nodes{grid-template-columns:repeat(3,minmax(0,1fr));}
+    .eco-dir{grid-template-columns:1fr;}
+    .eco-list{grid-template-columns:repeat(3,minmax(0,1fr));}
   }
   @media (max-width:900px){
     .loop-wrap{grid-template-columns:1fr;}
     .loop-svg-box{max-width:360px;}
+    .fw-caption{display:flex; flex-direction:column; gap:2px; margin:12px auto 2px; text-align:center; max-width:320px;}
+    .fw-caption b{font-size:15px; font-weight:800; letter-spacing:-.02em; color:var(--ink);}
+    .fw-caption span{font-size:14px; font-weight:700; color:var(--accent-deep);}
+    .fw-caption em{font-style:normal; font-size:13.5px; font-weight:600; color:var(--sub); margin-top:4px; line-height:1.6;}
+    .fw-center-text, .fw-node-lbl{display:none;}
+    .fw-center-mark{display:block;}
+    .repeat-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
     .pyr-layout{grid-template-columns:1fr;}
     .pyr-svg{max-width:300px;}
-    .eco-stage{grid-template-columns:1fr; gap:14px;}
-    .eco-core{width:146px; height:146px;}
-    .eco-nodes{grid-template-columns:repeat(2,minmax(0,1fr));}
+    .eco-list{grid-template-columns:repeat(2,minmax(0,1fr));}
     .capm-headrow{display:none;}
     .capm-row{grid-template-columns:1fr 1fr;}
     .capm-axis{grid-column:1 / -1;}
-    .capm-cell::before{content:attr(data-label); display:block; font-size:10.5px; font-weight:800; color:var(--mute); letter-spacing:.03em; margin-bottom:3px;}
+    .capm-cell::before{content:attr(data-label); display:block; font-size:13px; font-weight:800; color:var(--mute); letter-spacing:.03em; margin-bottom:3px;}
     .capm-metric{grid-column:1 / -1; display:flex; align-items:baseline; justify-content:center; gap:8px; text-align:left;}
     .capm-metric b{display:inline;}
     .capm-metric span{display:inline; margin-top:0;}
   }
   @media (max-width:760px){
-    .hero-bg svg{width:118%; right:-34%; top:-4%; height:100%; opacity:.5;}
     .hero-kpis{grid-template-columns:repeat(2,minmax(0,1fr));}
     .journey-svg-h{display:none;}
     .journey-svg-v{display:block; position:absolute; left:0; top:8px; width:24px; height:calc(100% - 16px); overflow:visible;}
     .journey-grid{grid-template-columns:1fr; gap:12px; padding-left:40px;}
     .journey-node::before{display:none;}
     .journey-node{opacity:0; transform:translate3d(10px,0,0);}
-    .jn-dot{display:block; position:absolute; left:-40px; top:20px; width:14px; height:14px; border-radius:50%; background:#fff; border:2.5px solid var(--bain-red); transform:scale(0); transition:transform .5s var(--ease-expo); transition-delay:inherit;}
+    .jn-dot{display:block; position:absolute; left:-40px; top:20px; width:14px; height:14px; border-radius:50%; background:#fff; border:2.5px solid var(--accent); transform:scale(0); transition:transform .5s var(--ease-expo); transition-delay:inherit;}
     .ig-in .jn-dot{transform:scale(1);}
     .trk-stages{grid-template-columns:1fr;}
     .trk-arrow{width:100%; height:20px; transform:rotate(90deg);}
@@ -643,14 +698,35 @@
     .tl{padding-left:34px;}
     .tl-rail{left:1px;}
     .tl-item::before{left:-31px; top:20px;}
-    .eco-nodes{grid-template-columns:repeat(2,minmax(0,1fr));}
+    .eco-list{grid-template-columns:repeat(2,minmax(0,1fr));}
+    .mx{grid-template-columns:1fr;}
+    .mx-y{display:none;}
+    .mx-area{grid-template-columns:1fr;}
+    .mx-q.lead{order:-1;}
+    .mx-x{grid-template-columns:1fr; gap:4px;}
+    .mx-x span:last-child{text-align:left;}
+    .mx-wrap{padding:16px 14px 14px;}
+    table.bt{min-width:0; display:block;}
+    table.bt caption{display:block; width:auto;}
+    table.bt thead{display:none;}
+    table.bt tbody{display:block;}
+    table.bt tbody tr{display:block; padding:14px 0 12px; border-bottom:1px solid var(--line);}
+    table.bt tbody tr:last-child{border-bottom:2px solid var(--dark-2);}
+    table.bt tbody td{display:block; border:0; padding:0; margin-top:6px;}
+    table.bt tbody td:first-child{margin-top:0;}
+    table.bt tbody td[data-label]::before{content:attr(data-label); display:block; font-size:12.5px; font-weight:800; letter-spacing:.02em; color:var(--mute); margin-bottom:2px;}
+    table.bt .bt-org{font-size:16px;}
+    table.bt tbody td{white-space:normal;}
+    table.bt .bt-key{white-space:normal;}
     .capm-row{grid-template-columns:1fr; gap:8px;}
     .capm-metric{grid-column:auto; justify-content:flex-start;}
     .loop-wrap{padding:16px 14px;}
+    .repeat-band{padding:14px 12px 12px;}
+    .repeat-grid{grid-template-columns:1fr;}
     .bar-label{flex-wrap:wrap;}
   }
   @media (max-width:420px){
-    .eco-nodes{grid-template-columns:1fr;}
+    .eco-list{grid-template-columns:1fr;}
     .hero-kpis{grid-template-columns:repeat(2,minmax(0,1fr));}
   }
 
@@ -659,36 +735,36 @@
   .stu-feat{min-width:0; opacity:0; transform:translate3d(0,16px,0); transition:opacity .6s var(--ease-expo) var(--d,0ms), transform .6s var(--ease-expo) var(--d,0ms);}
   .ig-in .stu-feat{opacity:1; transform:none;}
   .stu-card{height:100%; background:var(--bg); border:1px solid transparent; border-radius:18px; padding:15px 15px 13px; display:flex; flex-direction:column; min-width:0; transition:transform .3s var(--ease-expo), border-color .25s ease, box-shadow .3s var(--ease-expo), background .25s ease;}
-  .stu-card:hover{transform:translateY(-3px); border-color:var(--bain-red); background:#fff; box-shadow:0 12px 28px rgba(204,0,0,.10);}
+  .stu-card:hover{transform:translateY(-3px); border-color:var(--accent); background:#fff; box-shadow:0 12px 28px rgba(0,119,182,.11);}
   .stu-top{display:flex; align-items:center; gap:6px; flex-wrap:wrap;}
-  .stu-who{font-size:12.5px; font-weight:800; color:#fff; background:var(--bain-red); border-radius:7px; padding:3px 8px; line-height:1.3;}
-  .stu-sub{font-size:11.5px; font-weight:700; color:var(--mute);}
+  .stu-who{font-size:13.5px; font-weight:800; color:#fff; background:var(--accent); border-radius:7px; padding:3px 8px; line-height:1.3;}
+  .stu-sub{font-size:13px; font-weight:700; color:var(--mute);}
   .stu-title{margin:9px 0 0; font-size:16px; font-weight:800; letter-spacing:-.03em; line-height:1.32;}
-  .stu-desc{margin:6px 0 10px; font-size:12.5px; color:var(--sub); line-height:1.56; flex:1;}
+  .stu-desc{margin:6px 0 10px; font-size:13.5px; color:var(--sub); line-height:1.56; flex:1;}
   .stu-links{display:flex; flex-wrap:wrap; gap:6px;}
-  .stu-links a{display:inline-flex; align-items:center; gap:4px; font-size:11.5px; font-weight:800; color:var(--bain-red-deep); background:#fff; border:1px solid #F0D2D6; border-radius:999px; padding:5px 10px; text-decoration:none; line-height:1.3; max-width:100%; transition:background .2s ease, color .2s ease, border-color .2s ease, transform .25s var(--ease-expo);}
-  .stu-links a:hover{background:var(--bain-red); color:#fff; border-color:var(--bain-red); transform:translateY(-1px);}
-  .stu-links a:focus-visible{outline:2px solid var(--bain-yellow); outline-offset:2px;}
-  .stu-h{margin:20px 0 0; font-size:14px; font-weight:800; letter-spacing:-.02em;}
+  .stu-links a{display:inline-flex; align-items:center; gap:4px; font-size:13px; font-weight:800; color:var(--accent-deep); background:#fff; border:1px solid #BAE6FD; border-radius:999px; padding:5px 10px; text-decoration:none; line-height:1.3; max-width:100%; transition:background .2s ease, color .2s ease, border-color .2s ease, transform .25s var(--ease-expo);}
+  .stu-links a:hover{background:var(--accent); color:#fff; border-color:var(--accent); transform:translateY(-1px);}
+  .stu-links a:focus-visible{outline:2px solid var(--accent-bright); outline-offset:2px;}
+  .stu-h{margin:20px 0 0; font-size:15px; font-weight:800; letter-spacing:-.02em;}
   .stu-team-list{list-style:none; margin:10px 0 0; padding:0; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:8px;}
   .stu-team-item{background:var(--bg); border-radius:14px; padding:11px 12px; min-width:0;}
-  .stu-team-item b{display:block; font-size:13px; font-weight:800; letter-spacing:-.02em; line-height:1.35;}
-  .stu-team-item span{display:block; font-size:11px; color:var(--sub); margin:2px 0 7px; line-height:1.45;}
+  .stu-team-item b{display:block; font-size:13.5px; font-weight:800; letter-spacing:-.02em; line-height:1.35;}
+  .stu-team-item span{display:block; font-size:13px; color:var(--sub); margin:2px 0 7px; line-height:1.45;}
   .stu-archive{margin-top:20px; border:1px solid var(--line); border-radius:18px; background:#fff; overflow:hidden;}
-  .stu-archive summary{list-style:none; cursor:pointer; display:flex; align-items:center; gap:8px; flex-wrap:wrap; padding:15px 18px; font-size:14px; font-weight:800; letter-spacing:-.02em;}
+  .stu-archive summary{list-style:none; cursor:pointer; display:flex; align-items:center; gap:8px; flex-wrap:wrap; padding:15px 18px; font-size:15px; font-weight:800; letter-spacing:-.02em;}
   .stu-archive summary::-webkit-details-marker{display:none;}
   .stu-archive summary:hover{background:var(--bg);}
-  .stu-arch-badge{font-size:10.5px; font-weight:800; letter-spacing:.05em; color:var(--bain-red); background:var(--blue-soft); border-radius:6px; padding:4px 8px;}
-  .stu-arch-sub{font-size:12px; color:var(--mute); font-weight:600;}
+  .stu-arch-badge{font-size:13px; font-weight:800; letter-spacing:.05em; color:var(--accent); background:var(--blue-soft); border-radius:6px; padding:4px 8px;}
+  .stu-arch-sub{font-size:13.5px; color:var(--mute); font-weight:600;}
   .stu-archive summary .chev{margin-left:auto; color:var(--mute); transition:transform .2s ease;}
   .stu-archive[open] summary .chev{transform:rotate(180deg);}
   .stu-arch-body{padding:4px 18px 18px; border-top:1px solid var(--line);}
   .stu-member-list{list-style:none; margin:0; padding:14px 0 0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px;}
   .stu-member{background:var(--bg); border-radius:14px; padding:11px 12px; min-width:0;}
   .stu-m-head{display:flex; align-items:center; gap:6px; flex-wrap:wrap;}
-  .stu-m-head b{font-size:13.5px; font-weight:800;}
-  .stu-handle{font-size:11px; color:var(--mute); font-weight:700; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; overflow-wrap:anywhere;}
-  .stu-team-tag{font-size:10px; font-weight:800; color:var(--bain-red-deep); background:#fff; border:1px solid #F0D2D6; border-radius:5px; padding:2px 5px; line-height:1.3;}
+  .stu-m-head b{font-size:14px; font-weight:800;}
+  .stu-handle{font-size:13px; color:var(--mute); font-weight:700; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; overflow-wrap:anywhere;}
+  .stu-team-tag{font-size:12.5px; font-weight:800; color:var(--accent-deep); background:#fff; border:1px solid #BAE6FD; border-radius:5px; padding:2px 5px; line-height:1.3;}
   .stu-member .stu-links{margin-top:7px;}
 
   /* student archive responsive (must follow base rules) */
@@ -709,25 +785,24 @@
     .motion-ready .rv{opacity:1 !important; transform:none !important;}
     .hl{background-size:100% 100% !important;}
     .hero-anim{opacity:1 !important; transform:none !important; animation:none !important;}
-    .hero-bg{transform:none !important;}
-    .hero-bg .hb-pulse, .hero-bg .hb-ring, .hero-bg .hb-arc{animation:none !important;}
-    .hero-bg .hb-line{animation:none !important; stroke-dashoffset:0 !important;}
     .journey-node{opacity:1 !important; transform:none !important;}
     .journey .j-path{stroke-dashoffset:0 !important;}
     .journey .j-dot, .journey .j-dot-core, .journey .jn-dot{transform:scale(1) !important;}
     .journey-node::before{opacity:1 !important;}
     .loop-seg{stroke-dashoffset:0 !important;}
     .loop-node{opacity:1 !important; transform:none !important;}
-    .loop-ring, .loop-halo{animation:none !important;}
-    .eco-lines path{stroke-dashoffset:0 !important;}
-    .eco-core::before, .eco-core::after, .eco-pulse::after{animation:none !important; opacity:.25 !important;}
-    .eco-nodes li{opacity:1 !important; transform:none !important;}
+    .loop-ring, .loop-halo, .fw-orbit{animation:none !important;}
+    .fw-flow{opacity:1 !important; animation:none !important; stroke-dashoffset:0 !important;}
+    .fw-ping{display:none !important;}
+    .loop-steps li{animation:none !important; border-color:transparent !important; box-shadow:none !important;}
+    .eco-list li{opacity:1 !important; transform:none !important;}
+    .repeat-grid li{opacity:1 !important; transform:none !important;}
     .ig-in .trk-draw, .trk-draw{stroke-dashoffset:0 !important;}
     .trk-head-a{opacity:1 !important;}
     .bar-fill{transform:scaleX(1) !important;}
     .capm-body-row::before{transform:scaleY(1) !important;}
     .tl-path{stroke-dashoffset:0 !important;}
-    .tl-item::before{transform:scale(1.2); border-color:var(--bain-red); background:var(--bain-red);}
+    .tl-item::before{transform:scale(1.2); border-color:var(--accent); background:var(--accent);}
     .pyr-outline{stroke-dashoffset:0 !important;}
     .pyr-band{opacity:1 !important; transform:none !important;}
     .stu-feat{opacity:1 !important; transform:none !important;}
@@ -757,41 +832,9 @@
 
   <!-- HERO (SB7: 주인공 = 교육 담당자·PM) -->
   <section class="card hero" aria-labelledby="hero-title">
-    <div class="hero-bg" aria-hidden="true">
-      <svg viewBox="0 0 700 540" preserveAspectRatio="xMidYMid slice" role="presentation" focusable="false">
-        <g transform="translate(430 270)">
-          <circle class="hb-ring" r="240"/>
-          <circle class="hb-ring r2" r="184"/>
-          <path class="hb-arc" d="M 0 -184 A 184 184 0 0 1 130.1 -130.1"/>
-        </g>
-        <g>
-          <path class="hb-line" d="M430 270 L289 152 M430 270 L462 89 M430 270 L603 207 M430 270 L571 388 M430 270 L398 451"/>
-          <path class="hb-line d2" d="M289 152 L205 188 M289 152 L348 45 M462 89 L348 45 M462 89 L550 62 M603 207 L550 62 M603 207 L656 352 M571 388 L656 352 M571 388 L512 496 M398 451 L512 496 M398 451 L310 478 M205 188 L310 478 M348 45 L550 62 M656 352 L512 496"/>
-        </g>
-        <circle class="hb-pulse" cx="430" cy="270" r="38"/>
-        <circle class="hb-pulse p2" cx="603" cy="207" r="25"/>
-        <circle class="hb-pulse p3" cx="398" cy="451" r="25"/>
-        <circle class="hb-pulse p2" cx="205" cy="188" r="19"/>
-        <circle class="hb-core" cx="430" cy="270" r="15"/>
-        <circle class="hb-node" cx="289" cy="152" r="10"/>
-        <circle class="hb-node" cx="462" cy="89" r="10"/>
-        <circle class="hb-node" cx="603" cy="207" r="10"/>
-        <circle class="hb-node" cx="571" cy="388" r="10"/>
-        <circle class="hb-node" cx="398" cy="451" r="10"/>
-        <circle class="hb-node" cx="205" cy="188" r="7"/>
-        <circle class="hb-node" cx="348" cy="45" r="7"/>
-        <circle class="hb-node" cx="550" cy="62" r="7"/>
-        <circle class="hb-node" cx="656" cy="352" r="7"/>
-        <circle class="hb-node" cx="512" cy="496" r="7"/>
-        <circle class="hb-node" cx="310" cy="478" r="7"/>
-        <circle class="hb-dot" cx="430" cy="270" r="5"/>
-        <circle class="hb-dot" cx="603" cy="207" r="3.4"/>
-        <circle class="hb-dot" cx="398" cy="451" r="3.4"/>
-      </svg>
-    </div>
     <span class="eyebrow hero-anim" style="--i:0"><span class="dot"></span>교육 담당자·PM을 위한 실전 강사 제안 · 2026. 12</span>
     <h1 class="hero-h1 hero-anim" id="hero-title" style="--i:1">
-      <span class="h1-anchor">글로벌 투자사 모건스탠리 PE 포트폴리오 자문 · IGM세계경영연구원 2회 초청 · 서울대 창업지원센터 · CJ 주강사 · 3M · LG유플러스</span>
+      <span class="h1-anchor">글로벌 투자사 모건스탠리 PE 포트폴리오 자문 · IGM세계경영연구원 2회 초청 · 인포뱅크 아이엑셀 3년 연속 멘토링 · 서울대 창업지원센터 · CJ 주강사 · 3M · LG유플러스</span>
       <span class="h1-main">강사 한 명 잘못 골랐다가<br><span class="hl">내가 자료 다 고치는 악몽</span>, 겪어 보셨죠?</span>
     </h1>
     <p class="hero-lead hero-anim" style="--i:2">이론만 떠드는 강사는 됐습니다. <b>실제 매출과 전환을 끌어올리는 퍼포먼스 마케팅·ROAS 개선·광고 효율 최적화 컨설팅</b>을 해 온 사람이, <span class="hl">첫날부터 수강생 손에 결과물이 남게</span> 가르칩니다. 15분이면 이 과정에 맞는 강사인지 확인해 드립니다.</p>
@@ -809,6 +852,7 @@
       <span class="trust-label">권위 배지</span>
       <span class="trust-item lead" role="listitem">글로벌 투자사 모건스탠리 PE 포트폴리오 자문</span>
       <span class="trust-item" role="listitem">IGM세계경영연구원 2회 초청(Scale up CEO Club · 선진 Young MBA)</span>
+      <span class="trust-item" role="listitem">인포뱅크 아이엑셀 3년 연속 TIPS·배치 멘토링</span>
       <span class="trust-item" role="listitem">서울대 창업지원센터 운영 총괄</span>
       <span class="trust-item" role="listitem">CJ K-뉴딜 주강사</span>
       <span class="trust-item" role="listitem">3M 공식대리점 컨설팅</span>
@@ -927,52 +971,129 @@
     <div class="sec-head">
       <span class="sec-num">02</span>
       <h2 class="sec-title" id="guide-title">가이드 — 이 사람, 진짜 내 편이네</h2>
-      <span class="sec-hint">공공·국책·대학이 반복적으로 다시 찾은 검증 강사</span>
+      <span class="sec-hint">단발이 아닌 반복 초청 — 공공·국책·대학·AC가 다시 찾은 검증 강사</span>
     </div>
     <p class="guide-empathy">저도 현장에서 수업을 만들고, 데이터를 다루고, 결과물이 안 나오는 밤을 수없이 봤습니다. 그래서 <b>‘잘 가르치는 법’보다 <span class="hl">‘수강생 손에 결과물이 남게 만드는 법’</span></b>만 파고들었습니다. 과정을 운영하는 담당자님의 입장도 압니다. <b><span class="hl">수업의 운영 기준은 강사가 아니라, 운영 주최 측이 정합니다.</span></b></p>
     <p class="guide-empathy">주최 측이 정한 <b>운영 가이드·일정·행정 절차를 정확히 지키고</b>, 기관이 원하는 <b>강의자료 양식과 교수법(이론·실습·프로젝트·코칭 비중)에 최대한 유연하게 맞춰 드립니다.</b> 제 커리큘럼만 고집하기보다 기관의 과정 운영을 먼저 이해하고, 그 틀 안에서 가장 좋은 결과가 나오도록 설계합니다. 그래서 공공·국책·대학·액셀러레이터 등 <b>다수의 기관이 다음 기수에도 강의와 멘토링을 반복적으로 다시 찾아 주십니다.</b> 한 번 쓰고 끝나는 강사가 아니라, 담당자님이 가장 편하고 믿음직하게 맡길 수 있는 실무 파트너로 남겠습니다. <b>퍼포먼스 마케팅·ROAS 개선·광고 효율 개선 컨설팅</b>도 같은 원칙으로 합니다.</p>
-    <div class="guide-line"><span class="g-first"><span class="hl hl-dark">글로벌 투자사 모건스탠리 PE가 선택한 마케터·비즈니스 실전 전문가</span></span> — IGM세계경영연구원 2회 초청(Scale up CEO Club · 선진 Young MBA) · 서울대 창업지원센터 · CJ 주강사 · 3M · LG유플러스 · OpenAI·카카오벤처스 후원 해커톤 1등 방법론 적용</div>
+    <div class="guide-line"><span class="g-first">글로벌 투자사 모건스탠리 PE가 선택한 마케터·비즈니스 실전 전문가</span> — IGM세계경영연구원 2회 초청(Scale up CEO Club · 선진 Young MBA) · 서울대 창업지원센터 · CJ 주강사 · 3M · LG유플러스 · OpenAI·카카오벤처스 후원 해커톤 1등 방법론 적용</div>
 
     <div class="ig-block loop-block" data-ig="loop" aria-labelledby="loop-title">
       <div class="ig-head">
-        <span class="ig-kicker">INFOGRAPHIC 07 · COLLABORATION LOOP</span>
-        <h3 class="ig-title" id="loop-title">운영 협업 사이클 — 한 번이 아니라, 재초청으로 이어지는 무한 순환</h3>
-        <p class="ig-sub">운영 주최 측의 기준을 먼저 이해하고 그 틀 안에서 설계합니다. 그래서 다음 기수에도 다시 찾아 주십니다.</p>
+        <span class="ig-kicker">INFOGRAPHIC 07 · VIRTUOUS CYCLE (FLYWHEEL)</span>
+        <h3 class="ig-title" id="loop-title">선순환 루프 — 한 번의 강의가 다음 초청을 만드는 4단계 순환</h3>
+        <p class="ig-sub">현장 문제 진단에서 성과·레퍼런스 축적, 기관 재초청까지 — 다시 ①로 돌아오는 선순환 구조로 일합니다. 반복 초청이 가장 확실한 검증입니다.</p>
       </div>
       <div class="loop-wrap">
         <div class="loop-svg-box">
-          <svg class="loop-svg" viewBox="0 0 520 520" role="img" aria-label="운영 협업 루프: 요구사항 분석 → 기관 양식 맞춤 설계 → 현장 강의·코칭 → 결과 리포트 → 재초청 순환">
+          <p class="fw-caption"><b>선순환 루프</b><span>재초청이 다음 성과를 만든다</span><em>① 진단·설계 → ② 성과 도출 → ③ 레퍼런스 → ④ 재초청 → ①</em></p>
+          <svg class="loop-svg" viewBox="0 0 560 560" role="img" aria-label="선순환 루프: 1 현장 문제 진단·커리큘럼 설계 → 2 실전 프로젝트·데이터 성과 도출 → 3 수강생·담당자 만족도와 레퍼런스 축적 → 4 기관 재초청·차기 기수 확장 → 다시 1로 순환">
           <defs>
-            <marker id="loopArrow" viewBox="0 0 10 10" refX="7.2" refY="5" markerWidth="6.4" markerHeight="6.4" orient="auto-start-reverse">
-              <path d="M0 0 L10 5 L0 10 z" fill="#CC0000"/>
+            <marker id="fwArrow" viewBox="0 0 10 10" refX="7.5" refY="5" markerWidth="5.6" markerHeight="5.6" orient="auto-start-reverse">
+              <path d="M0 0 L10 5 L0 10 z" fill="#0077B6"/>
             </marker>
           </defs>
-          <circle class="loop-ring" cx="260" cy="260" r="196"/>
-          <path class="loop-seg" style="--d:0ms" d="M303.9 116.6 A 150 150 0 0 1 382.9 174.0" pathLength="100" marker-end="url(#loopArrow)"/><path class="loop-seg" style="--d:190ms" d="M410.0 257.4 A 150 150 0 0 1 379.8 350.3" pathLength="100" marker-end="url(#loopArrow)"/><path class="loop-seg" style="--d:380ms" d="M308.8 401.8 A 150 150 0 0 1 211.2 401.8" pathLength="100" marker-end="url(#loopArrow)"/><path class="loop-seg" style="--d:570ms" d="M140.2 350.3 A 150 150 0 0 1 110.0 257.4" pathLength="100" marker-end="url(#loopArrow)"/><path class="loop-seg" style="--d:760ms" d="M137.1 174.0 A 150 150 0 0 1 216.1 116.6" pathLength="100" marker-end="url(#loopArrow)"/>
-          <circle class="loop-halo" cx="260" cy="260" r="92"/>
-          <circle cx="260" cy="260" r="86" fill="#FFFFFF" stroke="#E0E0E0" stroke-width="1.2"/>
-          <text class="loop-center-small" x="260" y="236" text-anchor="middle">5-STEP LOOP</text>
-          <text class="loop-center-title" x="260" y="262" text-anchor="middle">운영 협업 루프</text>
-          <text class="loop-center-sub" x="260" y="284" text-anchor="middle">재초청으로 반복 검증</text>
-          <g class="loop-node" style="--d:320ms"><circle cx="260.0" cy="110.0" r="29"/><text x="260.0" y="116.0" text-anchor="middle">1</text></g><g class="loop-node" style="--d:490ms"><circle cx="402.7" cy="213.6" r="29"/><text x="402.7" y="219.6" text-anchor="middle">2</text></g><g class="loop-node" style="--d:660ms"><circle cx="348.2" cy="381.4" r="29"/><text x="348.2" y="387.4" text-anchor="middle">3</text></g><g class="loop-node" style="--d:830ms"><circle cx="171.8" cy="381.4" r="29"/><text x="171.8" y="387.4" text-anchor="middle">4</text></g><g class="loop-node" style="--d:1000ms"><circle cx="117.3" cy="213.6" r="29"/><text x="117.3" y="219.6" text-anchor="middle">5</text></g>
+          <circle class="fw-orbit" cx="280" cy="280" r="242"/>
+          <circle class="fw-track" cx="280" cy="280" r="188"/>
+          <circle class="loop-ring" cx="280" cy="280" r="204" pathLength="100"/>
+          <path class="loop-seg" style="--d:0ms" d="M331.8 99.3 A 188 188 0 0 1 460.7 228.2" pathLength="100" marker-end="url(#fwArrow)"/>
+          <path class="loop-seg" style="--d:190ms" d="M460.7 331.8 A 188 188 0 0 1 331.8 460.7" pathLength="100" marker-end="url(#fwArrow)"/>
+          <path class="loop-seg" style="--d:380ms" d="M228.2 460.7 A 188 188 0 0 1 99.3 331.8" pathLength="100" marker-end="url(#fwArrow)"/>
+          <path class="loop-seg" style="--d:570ms" d="M99.3 228.2 A 188 188 0 0 1 228.2 99.3" pathLength="100" marker-end="url(#fwArrow)"/>
+          <circle class="fw-flow" cx="280" cy="280" r="188" pathLength="100"/>
+          <circle class="fw-flow f2" cx="280" cy="280" r="188" pathLength="100"/>
+          <circle class="loop-halo" cx="280" cy="280" r="96"/>
+          <circle cx="280" cy="280" r="92" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/>
+          <text class="fw-center-mark" x="280" y="298" text-anchor="middle">↻</text>
+          <g class="fw-center-text">
+            <text class="loop-center-title" x="280" y="261" text-anchor="middle">선순환 루프</text>
+            <text class="loop-center-sub" x="280" y="288" text-anchor="middle">재초청이 다음 성과를 만든다</text>
+            <text class="loop-center-step" x="280" y="315" text-anchor="middle">① → ② → ③ → ④ → ①</text>
+          </g>
+          <g class="loop-node" style="--d:300ms">
+            <circle class="fw-ping" cx="280" cy="92" r="36" style="--d:0ms"/>
+            <circle cx="280" cy="92" r="36"/>
+            <text class="fw-node-num" x="280" y="88" text-anchor="middle">1</text>
+            <text class="fw-node-lbl" x="280" y="106" text-anchor="middle">진단</text>
+          </g>
+          <g class="loop-node" style="--d:470ms">
+            <circle class="fw-ping" cx="468" cy="280" r="36" style="--d:1600ms"/>
+            <circle cx="468" cy="280" r="36"/>
+            <text class="fw-node-num" x="468" y="276" text-anchor="middle">2</text>
+            <text class="fw-node-lbl" x="468" y="294" text-anchor="middle">성과</text>
+          </g>
+          <g class="loop-node" style="--d:640ms">
+            <circle class="fw-ping" cx="280" cy="468" r="36" style="--d:3200ms"/>
+            <circle cx="280" cy="468" r="36"/>
+            <text class="fw-node-num" x="280" y="464" text-anchor="middle">3</text>
+            <text class="fw-node-lbl" x="280" y="482" text-anchor="middle">레퍼런스</text>
+          </g>
+          <g class="loop-node" style="--d:810ms">
+            <circle class="fw-ping" cx="92" cy="280" r="36" style="--d:4800ms"/>
+            <circle cx="92" cy="280" r="36"/>
+            <text class="fw-node-num" x="92" y="276" text-anchor="middle">4</text>
+            <text class="fw-node-lbl" x="92" y="294" text-anchor="middle">재초청</text>
+          </g>
         </svg>
         </div>
         <div class="loop-side">
           <ol class="loop-steps">
-            <li><span class="ls-num">1</span><div><b>요구사항 분석</b><p>기관·과정명·대상·일정, 운영 주최 측 가이드와 행정 절차를 먼저 확인합니다.</p></div></li>
-            <li><span class="ls-num">2</span><div><b>기관 양식 맞춤 설계</b><p>강의자료 양식·교수법(이론·실습·프로젝트·코칭 비중)에 맞춰 커리큘럼을 설계합니다.</p></div></li>
-            <li><span class="ls-num">3</span><div><b>현장 강의·코칭</b><p>실습 중심 강의, 팀별 디버깅·1:1 코칭으로 수강생 손에 결과물이 남게 합니다.</p></div></li>
-            <li><span class="ls-num">4</span><div><b>결과 리포트</b><p>산출물·배포·GitHub 저장소, 결과 보고와 행정 서류까지 정리합니다.</p></div></li>
-            <li><span class="ls-num">5</span><div><b>재초청</b><p>다음 기수·추가 과정·멘토링으로 이어지는 반복 협업.</p></div></li>
+            <li style="--sd:0ms"><span class="ls-num">1</span><div><b>현장 문제 진단 · 커리큘럼 설계</b><p>기관·과정명·대상·일정과 운영 주최 측 가이드를 먼저 확인하고, 현장의 문제를 진단해 가장 맞는 커리큘럼을 설계합니다.</p></div></li>
+            <li style="--sd:1600ms"><span class="ls-num">2</span><div><b>실전 프로젝트 · 데이터 성과 도출</b><p>첫날부터 손에 결과물이 남는 실습·프로젝트와 1:1 코칭으로 데이터·전환·매출 같은 성과를 만듭니다.</p></div></li>
+            <li style="--sd:3200ms"><span class="ls-num">3</span><div><b>수강생·담당자 만족도 &amp; 레퍼런스 축적</b><p>수료 결과물·후기·운영 리포트가 레퍼런스로 쌓이고, 담당자와의 신뢰가 다음 기수의 출발점이 됩니다.</p></div></li>
+            <li style="--sd:4800ms"><span class="ls-num">4</span><div><b>기관 재초청 · 차기 기수/과정 확장</b><p>재초청과 차기 기수·확장 과정으로 다시 ①로 순환합니다. 같은 기관에서 3년 연속 이어진 협업이 그 증거입니다.</p></div></li>
           </ol>
-          <p class="loop-proof-label">재초청으로 검증된 반복 협업</p>
-          <ul class="loop-proof">
-            <li>서울대 창업지원센터 2년 연속</li>
-            <li>서울창조경제혁신센터 3년+ 연속 협업</li>
-            <li>IGM세계경영연구원 2회 초청</li>
-            <li>(주)하이테커 5기수 이상 연속 협업</li>
-          </ul>
         </div>
+      </div>
+      <div class="repeat-band" aria-label="재초청으로 검증된 반복 협업">
+        <p class="repeat-head"><span class="repeat-badge">REPEAT INVITATION</span><b>재초청 · 연속 운영으로 검증된 반복 협업</b><span class="repeat-head-note">모두 1차 기록(메일·시트·계약·산출물)으로 확인된 숫자입니다.</span></p>
+        <ul class="repeat-grid">
+          <li style="--d:0ms"><b>인포뱅크 아이엑셀 (iAccel)</b><em>3년 연속</em><span>2024·2025·2026 — TIPS·배치 프로그램 그룹멘토링 + 기업별 1:1 멘토링</span></li>
+          <li style="--d:70ms"><b>서울창조경제혁신센터</b><em>3년+ 연속</em><span>2023~2026 — 스타트업빌리지 S클래스 · 그로스모델링 특강·애프터 코칭</span></li>
+          <li style="--d:140ms"><b>IGM세계경영연구원</b><em>2회 초청</em><span>2024.09 Scale up CEO Club · 2026.06 선진 Young MBA</span></li>
+          <li style="--d:210ms"><b>서울대 창업지원센터</b><em>2년 연속</em><span>2025 오피스아워 멘토 → 2026 AI Market Fit · AI Growth Lab 운영 총괄</span></li>
+          <li style="--d:280ms"><b>(주)하이테커</b><em>5기수+ 연속</em><span>2024 새싹 성동·구로 · 한성기업 → 2026~2027 현대홈쇼핑 H-Academy 1·2기</span></li>
+          <li style="--d:350ms"><b>현대홈쇼핑 H-Academy</b><em>1기 · 2기</em><span>2026.10 1기 → 2027.01~02 MD(상품기획) &amp; 바잉 2기 — 차기 기수로 확장</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="ig-block mx-block" data-ig="matrix" aria-labelledby="mx-title">
+      <div class="ig-head">
+        <span class="ig-kicker">INFOGRAPHIC 08 · POSITIONING MATRIX</span>
+        <h3 class="ig-title" id="mx-title">포지셔닝 2×2 — <span class="hl">현장 실전 × 장기·반복 초청</span> 영역에 서 있는 강사</h3>
+        <p class="ig-sub">가로축은 ‘이론·개념 강의 ↔ 현장 실전·산출물 구축’, 세로축은 ‘단발 특강·자문 ↔ 장기 부트캠프·반복 초청’입니다. 네 칸 모두 실제 수행 기록으로 채웠습니다.</p>
+      </div>
+      <div class="mx-wrap">
+        <div class="mx">
+          <div class="mx-y" aria-hidden="true"><span>장기 · 반복 초청</span><span>단발 특강 · 자문</span></div>
+          <div class="mx-right">
+            <div class="mx-area">
+              <div class="mx-q">
+                <span class="mx-q-axis"><i aria-hidden="true"></i>장기 · 이론</span>
+                <b>개념 중심 장기 과정</b>
+                <ul><li>교재·이론 위주 커리큘럼</li><li>수강생 산출물은 과정 종료 후 과제로</li></ul>
+              </div>
+              <div class="mx-q lead">
+                <span class="mx-pin">박기정 포지션</span>
+                <span class="mx-q-axis"><i aria-hidden="true"></i>장기 · 현장 실전</span>
+                <b>실전 구축 + 반복 초청</b>
+                <ul><li>CJ K-뉴딜 AX Native 1기(대전) 주강사 — 52일·415시간, 6개 팀 전원 배포</li><li>인포뱅크 아이엑셀 3년 연속(2024~2026) TIPS·배치 멘토링 · 서울대 창업지원센터 2년 연속 운영 총괄</li><li>현대홈쇼핑 H-Academy 1기 → MD &amp; 바잉 2기로 차기 기수 확장</li></ul>
+              </div>
+              <div class="mx-q">
+                <span class="mx-q-axis"><i aria-hidden="true"></i>단발 · 이론</span>
+                <b>개념 특강·세미나</b>
+                <ul><li>트렌드·개념 전달 중심 1회 강연</li><li>기관 양식·행정 절차는 강사 재량</li></ul>
+              </div>
+              <div class="mx-q">
+                <span class="mx-q-axis"><i aria-hidden="true"></i>단발 · 현장 실전</span>
+                <b>프로젝트 워크숍·자문</b>
+                <ul><li>LG유플러스 3개 사업단 3일·23시간 BO/PO 워크숍</li><li>3M 공식대리점 33개 중 11개 4개월 컨설팅 · 퓨처플레이 인수 서비스 태니지먼트 온라인마케팅 컨설팅</li></ul>
+              </div>
+            </div>
+            <div class="mx-x" aria-hidden="true"><span>← 이론 · 개념 강의</span><span>현장 실전 · 산출물 구축 →</span></div>
+          </div>
+        </div>
+        <p class="mx-cap">※ 우상단(스카이블루)이 이 포트폴리오의 핵심 영역입니다. 네 칸의 사례는 Gmail·Drive·산출물 1차 기록으로 확인된 범위만 적었고, 비용·개인정보 관련 수치는 넣지 않았습니다.</p>
       </div>
     </div>
 
@@ -984,10 +1105,10 @@
       <ul class="org-grid">
         <li class="org"><b>IGM세계경영연구원</b><span>2회 초청(Scale up CEO Club · 선진 Young MBA) — Scale up CEO Club「매출과 이익, 둘 다 잡을 수 있는 가격 전략」(2024.09, 스타트업 CEO·대표) · 선진 Young MBA「플랫폼 활용의 성공 포인트」(2026.06.12, 과·차장 24명) · <a href="https://blog.naver.com/igmvalue/223611404721" target="_blank" rel="noopener noreferrer">IGM 공식 블로그 후기 (2024.10.08) →</a></span></li>
         <li class="org clickable"><button class="org-btn" type="button" data-org="snu" aria-haspopup="dialog"><b>서울대 창업지원센터</b><span>AI Market Fit · AI Growth Lab 운영 총괄 (창업 10개사 · 2년 연속)</span><span class="org-more">상세 보기 ↗</span></button></li>
-        <li class="org"><b>㈜에이아이에코젠랩</b><span>서울대 농생명공학부 백명기 교수 창업회사 · 비즈니스모델 캔버스 기획·고도화·KPI·수익성 컨설팅 · 2026 오피스아워 멘토</span></li>
+        <li class="org org-feature"><span class="org-tag">서울대 교수창업팀</span><b>#그로스마케팅 컨설팅</b><span class="org-em">㈜에이아이에코젠랩 — 1개월 밀착 B2B 리드 제너레이션 · 퍼널 전환 개선 주도</span><span>서울대 농생명공학부 백명기 교수 창업회사 · 비즈니스모델 캔버스 기획·고도화·KPI·수익성 컨설팅 · 2026 오피스아워 멘토</span></li>
         <li class="org clickable"><button class="org-btn" type="button" data-org="seoulccei" aria-haspopup="dialog"><b>서울창조경제혁신센터</b><span>3년+ 연속 협업 (2023~2026) · 스타트업빌리지 S클래스 강연·멘토링 — 2023.09 · 2024.11 재초빙 연속 출강 · 2026.05 신청기업 자료 연계 · 그로스모델링 특강·애프터 코칭</span><span class="org-more">상세 보기 ↗</span></button></li>
         <li class="org clickable"><button class="org-btn" type="button" data-org="gangwonccei" aria-haspopup="dialog"><b>강원창조경제혁신센터</b><span>2026.07 생활문화혁신지원사업 발표평가 심사위원 [4분과: 홈앤리빙 및 기타] · 멘토</span><span class="org-more">상세 보기 ↗</span></button></li>
-        <li class="org clickable"><button class="org-btn" type="button" data-org="iaccel" aria-haspopup="dialog"><b>인포뱅크 아이엑셀 (iAccel)</b><span>중소벤처기업부 팁스(TIPS)·딥테크·스케일업 팁스 운영사 · 초기스타트업 수익성 검증·AI 비즈니스모델 특강 (2026.06·07) · 2024년 TIPS 유공 중기부 장관 표창 · 3년 연속 A등급 · 누적 324개사 투자·224개사 TIPS 매칭</span><span class="org-more">상세 보기 ↗</span></button></li>
+        <li class="org clickable"><button class="org-btn" type="button" data-org="iaccel" aria-haspopup="dialog"><b>인포뱅크 아이엑셀 (iAccel)</b><span>중소벤처기업부 팁스(TIPS)·딥테크·스케일업 팁스 운영사 · 3년 연속(2024~2026) TIPS·배치 프로그램 그룹멘토링 &amp; 기업별 1:1 멘토링 · 2024년 TIPS 유공 중기부 장관 표창 · 3년 연속 A등급 · 누적 324개사 투자·224개사 TIPS 매칭</span><span class="org-more">상세 보기 ↗</span></button></li>
         <li class="org clickable"><button class="org-btn" type="button" data-org="tbz" aria-haspopup="dialog"><b>TBZ 파트너스 (구 머스트액셀러레이터)</b><span>B2C 바이럴 마케팅 전략 자문 (2026.08~10)</span><span class="org-more">상세 보기 ↗</span></button></li>
         <li class="org"><b>서울경제진흥원 (SBA, 구 서울산업진흥원) 청년취업사관학교 새싹(SeSAC) 성동·구로 2개 캠퍼스</b><span>성동(2024.05~06) 「챗GPT 디지털 마케팅 전문가 양성과정」 2기 — 챗GPT 전략(5/23~24) · AI 블로그·콘텐츠 실습(6/10~11) · 유료 광고 실습(6/17) / 구로(2024.06~08) 디지털 마케팅 전문가 과정 — 디지털 마케팅 실습(6/17·19~20) · 네이버 검색광고(SA)/SEO(7/30) · CRM 전략(8/2·5)</span></li>
         <li class="org"><b>하이테커 (5기수+ 연속 협업)</b><span>(주)하이테커와 5기수 이상 연속 협업(2024 서울경제진흥원(SBA, 구 서울산업진흥원) 새싹 성동·구로 · 한성기업 서울시 중구 → 2026~2027 K-뉴딜 현대홈쇼핑 H-Academy 1기·2기) — 강의력·수강생 관리·운영 신뢰를 재계약으로 반복 검증</span></li>
@@ -1040,35 +1161,35 @@
 
     <div class="ig-block eco-hub" data-ig="eco" aria-labelledby="eco-title">
       <div class="ig-head">
-        <span class="ig-kicker">INFOGRAPHIC 06 · ECOSYSTEM HUB</span>
-        <h3 class="ig-title" id="eco-title">기관·액셀러레이터 12곳 생태계 허브 — 노드를 누르면 상세가 열립니다</h3>
+        <span class="ig-kicker">INFOGRAPHIC 06 · INSTITUTION DIRECTORY</span>
+        <h3 class="ig-title" id="eco-title">기관·액셀러레이터 12곳 — 카드를 누르면 상세가 열립니다</h3>
         <p class="ig-sub">실측 확인 기관·액셀러레이터 6곳과 글로벌 투자사·VC·AC 멘토·자문 6곳, 총 12곳. 기존 기관 상세 모달과 바로 연결됩니다.</p>
       </div>
-      <div class="eco-stage" id="ecoStage">
-        <svg class="eco-lines" id="ecoLines" aria-hidden="true"></svg>
-        <div class="eco-core">
-          <span class="eco-core-tag">HUB</span>
-          <b>박기정</b>
-          <span>운영 총괄 · 특강 · 멘토</span>
-          <em>12개 기관 연결</em>
+      <div class="eco-dir">
+        <div class="eco-col">
+          <p class="eco-col-head"><i aria-hidden="true"></i>기관·액셀러레이터 6곳</p>
+          <ul class="eco-list">
+            <li style="--d:0ms"><button class="eco-node" type="button" data-open-org="snu" aria-haspopup="dialog"><b>서울대 창업지원센터</b><em>AI Market Fit·Growth Lab</em></button></li>
+            <li style="--d:60ms"><button class="eco-node" type="button" data-open-org="seoulccei" aria-haspopup="dialog"><b>서울창조경제혁신센터</b><em>3년+ 연속 협업</em></button></li>
+            <li style="--d:120ms"><button class="eco-node" type="button" data-open-org="gangwonccei" aria-haspopup="dialog"><b>강원창조경제혁신센터</b><em>발표평가 심사위원</em></button></li>
+            <li style="--d:180ms"><button class="eco-node" type="button" data-open-org="iaccel" aria-haspopup="dialog"><b>인포뱅크 아이엑셀</b><em>3년 연속 TIPS·배치 멘토링</em></button></li>
+            <li style="--d:240ms"><button class="eco-node" type="button" data-open-org="tbz" aria-haspopup="dialog"><b>TBZ 파트너스</b><em>가격전략 코칭·자문</em></button></li>
+            <li style="--d:300ms"><button class="eco-node" type="button" data-open-org="hongneung" aria-haspopup="dialog"><b>홍릉 AI바이오센터</b><em>강소연구개발특구</em></button></li>
+          </ul>
         </div>
-        <ul class="eco-nodes">
-          <li style="--d:120ms"><button class="eco-node" type="button" data-open-org="snu" data-cat="pub" aria-haspopup="dialog"><span class="eco-pulse" aria-hidden="true" style="--pd:0ms"></span><b>서울대 창업지원센터</b><em>AI Market Fit·Growth Lab</em></button></li>
-          <li style="--d:175ms"><button class="eco-node" type="button" data-open-org="seoulccei" data-cat="pub" aria-haspopup="dialog"><span class="eco-pulse" aria-hidden="true" style="--pd:210ms"></span><b>서울창조경제혁신센터</b><em>3년+ 연속 협업</em></button></li>
-          <li style="--d:230ms"><button class="eco-node" type="button" data-open-org="gangwonccei" data-cat="pub" aria-haspopup="dialog"><span class="eco-pulse" aria-hidden="true" style="--pd:420ms"></span><b>강원창조경제혁신센터</b><em>발표평가 심사위원</em></button></li>
-          <li style="--d:285ms"><button class="eco-node" type="button" data-open-org="iaccel" data-cat="pub" aria-haspopup="dialog"><span class="eco-pulse" aria-hidden="true" style="--pd:630ms"></span><b>인포뱅크 아이엑셀</b><em>TIPS 운영사</em></button></li>
-          <li style="--d:340ms"><button class="eco-node" type="button" data-open-org="tbz" data-cat="pub" aria-haspopup="dialog"><span class="eco-pulse" aria-hidden="true" style="--pd:840ms"></span><b>TBZ 파트너스</b><em>가격전략 코칭·자문</em></button></li>
-          <li style="--d:395ms"><button class="eco-node" type="button" data-open-org="hongneung" data-cat="pub" aria-haspopup="dialog"><span class="eco-pulse" aria-hidden="true" style="--pd:1050ms"></span><b>홍릉 AI바이오센터</b><em>강소연구개발특구</em></button></li>
-          <li style="--d:450ms"><button class="eco-node" type="button" data-open-org="mspe" data-cat="vc" aria-haspopup="dialog"><span class="eco-pulse" aria-hidden="true" style="--pd:1260ms"></span><b>모건스탠리 PE</b><em>포트폴리오 자문</em></button></li>
-          <li style="--d:505ms"><button class="eco-node" type="button" data-open-org="dcamp" data-cat="vc" aria-haspopup="dialog"><span class="eco-pulse" aria-hidden="true" style="--pd:1470ms"></span><b>은행연합회 D.CAMP</b><em>스마트 프라이싱</em></button></li>
-          <li style="--d:560ms"><button class="eco-node" type="button" data-open-org="shinhanfl" data-cat="vc" aria-haspopup="dialog"><span class="eco-pulse" aria-hidden="true" style="--pd:1680ms"></span><b>신한퓨처스랩</b><em>라카이브·아이이에스지·바이오리서치</em></button></li>
-          <li style="--d:615ms"><button class="eco-node" type="button" data-open-org="bluepoint" data-cat="vc" aria-haspopup="dialog"><span class="eco-pulse" aria-hidden="true" style="--pd:1890ms"></span><b>블루포인트파트너스</b><em>행동심리 퍼널전환 KPI 전략</em></button></li>
-          <li style="--d:670ms"><button class="eco-node" type="button" data-open-org="futureplay" data-cat="vc" aria-haspopup="dialog"><span class="eco-pulse" aria-hidden="true" style="--pd:2100ms"></span><b>퓨처플레이</b><em>테니지먼트 온라인 마케팅 컨설팅</em></button></li>
-          <li style="--d:725ms"><button class="eco-node" type="button" data-open-org="orangeplanet" data-cat="vc" aria-haspopup="dialog"><span class="eco-pulse" aria-hidden="true" style="--pd:2310ms"></span><b>오렌지플래닛</b><em>트리니오·리필리 비즈니스모델·KPI</em></button></li>
-        </ul>
+        <div class="eco-col">
+          <p class="eco-col-head vc"><i aria-hidden="true"></i>글로벌 투자사·VC·AC 6곳</p>
+          <ul class="eco-list">
+            <li style="--d:90ms"><button class="eco-node" type="button" data-open-org="mspe" aria-haspopup="dialog"><b>모건스탠리 PE</b><em>포트폴리오 자문</em></button></li>
+            <li style="--d:150ms"><button class="eco-node" type="button" data-open-org="dcamp" aria-haspopup="dialog"><b>은행연합회 D.CAMP</b><em>스마트 프라이싱</em></button></li>
+            <li style="--d:210ms"><button class="eco-node" type="button" data-open-org="shinhanfl" aria-haspopup="dialog"><b>신한퓨처스랩</b><em>라카이브·아이이에스지·바이오리서치</em></button></li>
+            <li style="--d:270ms"><button class="eco-node" type="button" data-open-org="bluepoint" aria-haspopup="dialog"><b>블루포인트파트너스</b><em>행동심리 퍼널전환 KPI 전략</em></button></li>
+            <li style="--d:330ms"><button class="eco-node" type="button" data-open-org="futureplay" aria-haspopup="dialog"><b>퓨처플레이</b><em>태니지먼트 온라인마케팅 컨설팅</em></button></li>
+            <li style="--d:390ms"><button class="eco-node" type="button" data-open-org="orangeplanet" aria-haspopup="dialog"><b>오렌지플래닛</b><em>트리니오·리필리 비즈니스모델·KPI</em></button></li>
+          </ul>
+        </div>
       </div>
-      <div class="eco-legend"><span><i></i>기관·액셀러레이터 6곳</span><span><i class="vc"></i>글로벌 투자사·VC·AC 6곳</span></div>
-      <p class="ig-cap">※ 노드를 누르거나 키보드 Enter로 상세 모달을 엽니다. ESC·배경 클릭·닫기 버튼으로 닫힙니다. 상세 내용은 실제 기록으로 확인된 범위만 표시합니다.</p>
+      <p class="ig-cap">※ 기관 카드를 누르거나 키보드 Enter로 상세 모달을 엽니다. ESC·배경 클릭·닫기 버튼으로 닫힙니다. 상세 내용은 실제 기록으로 확인된 범위만 표시합니다.</p>
     </div>
 
     <div class="voice-head">
@@ -1204,7 +1325,7 @@
         <ul class="bul">
           <li><b>서울대 창업지원센터</b> — AI Market Fit·AI Growth Lab 운영 총괄. 창업 10개사, 그룹 워크숍 3회 · 1:1 컨설팅 6회(2026) · 수료 기업 공개 후기 확인.</li>
           <li><b>2025 오피스아워 멘토 → 2026 운영 총괄</b> — 서울대 창업지원센터과 2년 연속.</li>
-          <li><b>㈜에이아이에코젠랩</b> (서울대 농생명공학부 백명기 교수 창업회사) — 비즈니스모델 캔버스 기획·고도화·KPI·수익성 컨설팅(2025.07~09), ‘숨겨진 자산 50’ 분석, 2026-08 오피스아워 멘토 재선정.</li>
+          <li><b>서울대 교수창업팀 #그로스마케팅 컨설팅 — ㈜에이아이에코젠랩</b> (서울대 농생명공학부 백명기 교수 창업회사) — <b>1개월 밀착으로 B2B 리드 제너레이션·퍼널 전환 개선</b>을 주도했습니다. 이어 비즈니스모델 캔버스 기획·고도화·KPI·수익성 컨설팅(2025.07~09), ‘숨겨진 자산 50’ 분석, 2026-08 오피스아워 멘토 재선정.</li>
         </ul>
         <div class="ev-kpis">
           <div class="kpi"><b class="blue">10개사</b><span>육성 창업팀</span></div>
@@ -1312,12 +1433,31 @@
         </div>
       </article>
 
+      <!-- CARD 6 · 퓨처플레이 (인수 서비스 태니지먼트) -->
+      <article class="ev ev-wide">
+        <span class="ev-tag">06 · 퓨처플레이 (인수 서비스 태니지먼트)</span>
+        <h3>퓨처플레이 인수 서비스 「태니지먼트」 — 온라인마케팅 컨설팅 담당
+          <small>고객여정지도·고객데이터 분석 → 서비스 페이지 퍼널 전환율 고도화 · 가격구조·서비스 추가 비즈니스모델 플랜 확장</small>
+        </h3>
+        <ul class="bul">
+          <li><b>아주경제 2022.02.04 보도</b> — 퓨처플레이는 2021년 말 인재 경영 솔루션 「태니지먼트」를 개발한 태니지먼트랩을 인수하고, 인재 육성 조직 ‘휴먼 액셀러레이션 그룹’을 신설했습니다. 태니지먼트는 20~30분 테스트로 개인의 재능·잠재력을 진단해 조직의 직무 배치를 돕는 솔루션입니다. <a href="https://www.ajunews.com/view/20220203175707624" target="_blank" rel="noopener noreferrer">아주경제 기사로 확인 →</a></li>
+          <li><b>온라인마케팅 컨설팅 담당</b> — 고객여정지도와 고객데이터 분석을 바탕으로 <b>서비스 페이지 퍼널 전환율 고도화</b>, <b>가격구조 개선</b>, <b>서비스 추가·비즈니스모델 플랜 확장</b>을 주도했습니다. (수행 내용은 본인 확인 기준)</li>
+          <li><b>2022.05 태니지먼트 전환 태깅·광고 전환수치 점검</b> — 구글태그매니저·리액트 태깅 개발, 구글애즈 전환수치 오류 점검 기록(Drive 시트) · 2022.07 퓨처플레이 전자발행 안내(국세청) 확인.</li>
+        </ul>
+        <div class="ev-kpis">
+          <div class="kpi"><b class="blue">2021년 말</b><span>퓨처플레이 인수</span></div>
+          <div class="kpi"><b>태니지먼트</b><span>인재 경영 솔루션</span></div>
+          <div class="kpi"><b>온라인마케팅</b><span>컨설팅 담당</span></div>
+          <div class="kpi"><b>4단계</b><span>여정 → 퍼널 → 가격 → 비즈니스모델</span></div>
+        </div>
+      </article>
+
     </div>
 
     <div class="ig-block capm-block" data-ig="capmatrix" aria-labelledby="capm-title">
       <div class="ig-head">
         <span class="ig-kicker">INFOGRAPHIC 02 · CAPABILITY MATRIX</span>
-        <h3 class="ig-title" id="capm-title">핵심 역량 <span class="hl">5개 축</span> — 커리큘럼과 실전 검증 매핑</h3>
+        <h3 class="ig-title" id="capm-title">핵심 역량 5개 축 — 커리큘럼과 실전 검증 매핑</h3>
         <p class="ig-sub">점수·퍼센트 같은 임의 지표 없이, 실제 커리큘럼 키워드와 1차 기록으로 확인된 성과·시간만 매핑했습니다.</p>
       </div>
       <div class="capm" role="table" aria-label="핵심 역량 5개 축 매핑">
@@ -1336,7 +1476,7 @@
       <div class="capm-row capm-body-row" style="--d:90ms" role="row">
         <div class="capm-axis" role="rowheader"><b>퍼포먼스 마케팅</b><span class="capm-tr">TR3</span></div>
         <div class="capm-cell" role="cell" data-label="커리큘럼">AARRR·CVR·ROAS → 유닛 이코노믹스·BEP·LTV/CAC → 광고 효율·전환율 개선</div>
-        <div class="capm-cell" role="cell" data-label="실전 검증">모건스탠리 PE 포트폴리오사 광고 효율 자문 · 3M 공식대리점 33개 중 11개 컨설팅 · 블루포인트파트너스 <b>행동심리 기반 퍼널전환 KPI 전략</b> 강연·그룹 멘토링 · 퓨처플레이 인수사 <b>테니지먼트</b> 온라인 마케팅 컨설팅</div>
+        <div class="capm-cell" role="cell" data-label="실전 검증">모건스탠리 PE 포트폴리오사 광고 효율 자문 · 3M 공식대리점 33개 중 11개 컨설팅 · 블루포인트파트너스 <b>행동심리 기반 퍼널전환 KPI 전략</b> 강연·그룹 멘토링 · 퓨처플레이 인수 서비스 <b>태니지먼트</b> 온라인마케팅 컨설팅 — 고객여정지도·고객데이터 분석 → 서비스 페이지 퍼널 전환율 고도화·가격구조·서비스 추가 비즈니스모델 플랜 확장</div>
         <div class="capm-cell capm-metric" role="cell" data-label="검증 지표"><b>3.2배</b><span>VIP 재구매 매출</span></div>
       </div>
       <div class="capm-row capm-body-row" style="--d:180ms" role="row">
@@ -1366,6 +1506,78 @@
         <li class="bar-item"><div class="bar-label"><b>K-뉴딜 × 현대홈쇼핑 MD &amp; 바잉 2기</b><span>11일</span><em>88시간</em></div><div class="bar-track"><span class="bar-fill" style="--w:21.2%;--d:220ms"></span></div></li>
         <li class="bar-item"><div class="bar-label"><b>LG유플러스 3개 사업단</b><span>3일</span><em>23시간</em></div><div class="bar-track"><span class="bar-fill" style="--w:5.5%;--d:330ms"></span></div></li>
         </ul>
+      </div>
+    </div>
+
+    <div class="ig-block bt-block" data-ig="table" aria-labelledby="bt-title">
+      <div class="ig-head">
+        <span class="ig-kicker">INFOGRAPHIC 09 · EVIDENCE TABLE</span>
+        <h3 class="ig-title" id="bt-title">기관별 반복 초청 · 운영 성과 요약 — <span class="hl">1차 기록으로 확인된 숫자만</span></h3>
+        <p class="ig-sub">과정 기간·시간·반복 횟수·성과 지표만 실측값으로 정리했습니다. 비용 관련 수치와 개인정보는 넣지 않았습니다.</p>
+      </div>
+      <div class="bt-scroll">
+        <table class="bt">
+          <caption>‘반복 · 성과’ 열의 굵은 수치가 재초청·연속 운영으로 검증된 값입니다. 모바일에서는 항목별로 세로 정리해 보여 줍니다.</caption>
+          <thead>
+            <tr><th scope="col">기관 · 과정</th><th scope="col">구분</th><th scope="col">기간 · 규모</th><th scope="col">반복 · 성과</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="기관 · 과정"><span class="bt-org">CJ올리브네트웍스 K-뉴딜 아카데미 AX Native 1기(대전)</span><span class="bt-org-note">데이원컴퍼니 발주</span></td>
+              <td data-label="구분">주강사</td>
+              <td data-label="기간 · 규모" class="bt-num">2026-10-26~2027-01-07<br>52일 · 415시간 · 6개 팀 27명</td>
+              <td data-label="반복 · 성과" class="bt-key">중도 이탈률 3.7%<br><span class="bt-badge">6개 팀 전원 배포</span></td>
+            </tr>
+            <tr>
+              <td data-label="기관 · 과정"><span class="bt-org">K-뉴딜 아카데미 × (주)현대홈쇼핑 H-Academy</span><span class="bt-org-note">운영 (주)하이테커 · 5기수+ 연속 협업</span></td>
+              <td data-label="구분">강사</td>
+              <td data-label="기간 · 규모" class="bt-num">1기 2026.10 · 112시간<br>2기 2027.01.11~02.12 · 11일 88시간</td>
+              <td data-label="반복 · 성과" class="bt-key">1기 → 2기 확장<br><span class="bt-badge">차기 기수 재초청</span></td>
+            </tr>
+            <tr>
+              <td data-label="기관 · 과정"><span class="bt-org">인포뱅크 아이엑셀 (iAccel)</span><span class="bt-org-note">중기부 팁스(TIPS)·배치 프로그램 운영사</span></td>
+              <td data-label="구분">그룹멘토링 · 1:1 멘토링</td>
+              <td data-label="기간 · 규모" class="bt-num">2024 → 2025 → 2026<br>99도씨 배치 → 초기창업패키지 → 홍릉</td>
+              <td data-label="반복 · 성과" class="bt-key">3년 연속<br><span class="bt-badge">TIPS·배치 멘토링</span></td>
+            </tr>
+            <tr>
+              <td data-label="기관 · 과정"><span class="bt-org">서울창조경제혁신센터</span><span class="bt-org-note">스타트업빌리지 S클래스</span></td>
+              <td data-label="구분">강연 · 멘토링</td>
+              <td data-label="기간 · 규모" class="bt-num">2023.09 · 2024.11 · 2026.05</td>
+              <td data-label="반복 · 성과" class="bt-key">3년+ 연속</td>
+            </tr>
+            <tr>
+              <td data-label="기관 · 과정"><span class="bt-org">IGM세계경영연구원</span><span class="bt-org-note">Scale up CEO Club · 선진 Young MBA</span></td>
+              <td data-label="구분">CEO · 임원 특강</td>
+              <td data-label="기간 · 규모" class="bt-num">2024.09 / 2026.06.12<br>과·차장 24명</td>
+              <td data-label="반복 · 성과" class="bt-key">2회 초청</td>
+            </tr>
+            <tr>
+              <td data-label="기관 · 과정"><span class="bt-org">서울대 창업지원센터</span><span class="bt-org-note">오피스아워 멘토 → AI Market Fit·AI Growth Lab 운영 총괄</span></td>
+              <td data-label="구분">운영 총괄 · 1:1 코칭</td>
+              <td data-label="기간 · 규모" class="bt-num">2025 → 2026<br>창업 10개사</td>
+              <td data-label="반복 · 성과" class="bt-key">2년 연속</td>
+            </tr>
+            <tr>
+              <td data-label="기관 · 과정"><span class="bt-org">LG유플러스 미디어·AI·디지털 3개 사업단</span><span class="bt-org-note">BO/PO 대상 워크숍</span></td>
+              <td data-label="구분">워크숍</td>
+              <td data-label="기간 · 규모" class="bt-num">2026.05 · 3일 · 23시간</td>
+              <td data-label="반복 · 성과" class="bt-key">3개 사업단<br><span class="bt-badge">Copilot·Gemini·Claude 실습</span></td>
+            </tr>
+            <tr>
+              <td data-label="기관 · 과정"><span class="bt-org">3M 코리아 공식 대리점</span><span class="bt-org-note">33개 중 11개 선발 · 4개월 컨설팅</span></td>
+              <td data-label="구분">컨설팅</td>
+              <td data-label="기간 · 규모" class="bt-num">2025.07~11<br>2025-11-03 최종 보고</td>
+              <td data-label="반복 · 성과" class="bt-key">VIP 재구매 매출 3.2배<br><span class="bt-badge dark">3배 이상 1곳 · 2배 3곳</span></td>
+            </tr>
+            <tr>
+              <td data-label="기관 · 과정"><span class="bt-org">퓨처플레이 (인수 서비스 태니지먼트)</span><span class="bt-org-note">인재 경영 솔루션 · 아주경제 2022.02.04 보도</span></td>
+              <td data-label="구분">온라인마케팅 컨설팅</td>
+              <td data-label="기간 · 규모" class="bt-num">2021년 말 인수 · 2022 컨설팅</td>
+              <td data-label="반복 · 성과" class="bt-key">퍼널 전환율 · 가격구조 · 비즈니스모델 확장</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </div>
 
@@ -1418,7 +1630,7 @@
             <ul>
               <li>은행연합회 D.CAMP OfficeHours(Group) — 「스마트 프라이싱」 2일 그룹 특강 (2022.03.24~25)</li>
 <li>블루포인트파트너스 — 「행동심리 법칙을 이용한 퍼널전환 수치 KPI 극대화 전략」 강연·그룹 멘토링</li>
-<li>퓨처플레이 — 인수 회사 테니지먼트 온라인 마케팅 컨설팅 · 프라이싱 강의·그룹코칭</li>
+<li>퓨처플레이 — 인수 서비스 태니지먼트 온라인마케팅 컨설팅 (고객여정지도·고객데이터 분석 → 서비스 페이지 퍼널 전환율 고도화 · 가격구조·서비스 추가 비즈니스모델 플랜 확장) · 프라이싱 강의·그룹코칭 <a href="https://www.ajunews.com/view/20220203175707624" target="_blank" rel="noopener noreferrer">아주경제 2022.02.04 보도 →</a></li>
             </ul>
           </div>
         </li>
@@ -1438,7 +1650,7 @@
               <li>서울경제진흥원(SBA, 구 서울산업진흥원) 청년취업사관학교 새싹(SeSAC) 성동(2024.05~06)·구로(2024.06~08) 2개 캠퍼스</li>
 <li>한성기업 신제품 개발·마케팅 실무 과정 (취업 준비생 대상 · 서울시 중구, 2024.07 · 운영 하이테커)</li>
 <li>IGM세계경영연구원 Scale up CEO Club「매출과 이익, 둘 다 잡을 수 있는 가격 전략」 (2024.09)</li>
-<li>인포뱅크 아이엑셀 99도씨 배치 특강 (2024.09.03) · 1:1 KPI 멘토링 (2024.10~11)</li>
+<li>인포뱅크 아이엑셀 — 2024 프리팁스(시드트랙) 99도씨 배치 특강 (2024.09.03) · 기업별 1:1 KPI 멘토링 (2024.10~11)</li>
             </ul>
           </div>
         </li>
@@ -1448,7 +1660,7 @@
             <ul>
               <li>서울대 창업지원센터 창업(UP) 아카데미 7회차(2025.07.03) → 오피스아워 1:1 멘토링(2025.11·12)</li>
 <li>3M 공식대리점 33개 중 11개 선발 → 4개월 컨설팅 → 2025-11-03 최종 보고 (VIP 재구매 매출 3.2배)</li>
-<li>홍릉특구 GRaND-K 창업학교 공통교육 (2025.07.02) · ㈜에이아이에코젠랩 비즈니스모델 캔버스·KPI·수익성 컨설팅 (2025.07~09)</li>
+<li>홍릉특구 GRaND-K 창업학교 공통교육 (2025.07.02 · 운영 인포뱅크 아이엑셀) · 인포뱅크 초기창업패키지(민간투자매칭형) KPI 1:1 컨설팅 (2025.10~11) · ㈜에이아이에코젠랩(서울대 교수창업팀) #그로스마케팅 컨설팅 — 1개월 밀착 B2B 리드 제너레이션·퍼널 전환 개선 + 비즈니스모델 캔버스·KPI·수익성 (2025.07~09)</li>
 <li>오렌지플래닛 역삼 — 비즈니스모델·KPI 멘토링 프로그램 멘토 (2025.12~2026.01) · 트리니오·리필리</li>
 <li>TBZ 파트너스 신한 스퀘어브릿지 인천 — 기업 가격전략 코칭 (2025.12)</li>
             </ul>
@@ -1462,7 +1674,7 @@
 <li>LG유플러스 미디어·AI·디지털 3개 사업단 BO/PO — 3일·23시간 (2026.05 · 5/15·18·20)</li>
 <li>충북기업진흥원(온충북) 청주·제천·옥천 3개 지역 순회 가격전략 특강 (2026.05~06)</li>
 <li>IGM세계경영연구원 × 선진 Young MBA「플랫폼 활용의 성공 포인트」 — 과·차장 24명 (2026.06.12)</li>
-<li>인포뱅크 아이엑셀·홍릉 AI바이오센터 — GRaND-K 창업학교 (2026.06.17) · 수익성 검증·KPI 특강 (2026.06~07)</li>
+<li>인포뱅크 아이엑셀(3년 연속 2024~2026) · 홍릉 AI바이오센터 — GRaND-K 창업학교 (2026.06.17) · 수익성 검증·KPI 특강 (2026.06~07)</li>
             </ul>
           </div>
         </li>
@@ -1500,10 +1712,10 @@
       <div class="pyr-layout">
         <svg class="pyr-svg" viewBox="0 0 360 280" role="img" aria-label="대상별 가치 사다리 4단 피라미드: CEO·대표, 임원·과·차장, 취준생·국비, 예비창업·액셀러레이터 12곳">
           <polygon class="pyr-outline" points="135,10 225,10 250,70 110,70 80,136 280,136 45,202 315,202 10,268 350,268 315,208 45,208 315,202 280,142 80,142 280,136 250,76 110,76 250,70 225,10" pathLength="100"/>
-          <g class="pyr-band" style="--d:0ms"><polygon points="135,10 225,10 250,70 110,70" fill="#9D1B22"/><text x="180" y="35" text-anchor="middle" font-size="9.5" letter-spacing="1.5" fill="#FFFFFF" opacity=".85">TIER 1</text><text x="180" y="52" text-anchor="middle" font-size="13.5" fill="#FFFFFF">CEO·대표</text></g>
-          <g class="pyr-band" style="--d:140ms"><polygon points="110,76 250,76 280,136 80,136" fill="#CC0000"/><text x="180" y="101" text-anchor="middle" font-size="9.5" letter-spacing="1.5" fill="#FFFFFF" opacity=".85">TIER 2</text><text x="180" y="118" text-anchor="middle" font-size="13.5" fill="#FFFFFF">임원·과·차장</text></g>
-          <g class="pyr-band" style="--d:280ms"><polygon points="80,142 280,142 315,202 45,202" fill="#FCE3E3"/><text x="180" y="167" text-anchor="middle" font-size="9.5" letter-spacing="1.5" fill="#111111" opacity=".85">TIER 3</text><text x="180" y="184" text-anchor="middle" font-size="13.5" fill="#111111">취준생·국비</text></g>
-          <g class="pyr-band" style="--d:420ms"><polygon points="45,208 315,208 350,268 10,268" fill="#F5F5F5" stroke="#D8D8D8" stroke-width="1"/><text x="180" y="233" text-anchor="middle" font-size="9.5" letter-spacing="1.5" fill="#111111" opacity=".85">TIER 4</text><text x="180" y="250" text-anchor="middle" font-size="13.5" fill="#111111">예비창업·AC 12곳</text></g>
+          <g class="pyr-band" style="--d:0ms"><polygon points="135,10 225,10 250,70 110,70" fill="#005A8C"/><text x="180" y="35" text-anchor="middle" font-size="13.5" letter-spacing="1.5" fill="#FFFFFF" opacity=".9">TIER 1</text><text x="180" y="53" text-anchor="middle" font-size="16" fill="#FFFFFF">CEO·대표</text></g>
+          <g class="pyr-band" style="--d:140ms"><polygon points="110,76 250,76 280,136 80,136" fill="#0077B6"/><text x="180" y="101" text-anchor="middle" font-size="12.5" letter-spacing="1.5" fill="#FFFFFF" opacity=".85">TIER 2</text><text x="180" y="118" text-anchor="middle" font-size="13.5" fill="#FFFFFF">임원·과·차장</text></g>
+          <g class="pyr-band" style="--d:280ms"><polygon points="80,142 280,142 315,202 45,202" fill="#DBEAFE"/><text x="180" y="167" text-anchor="middle" font-size="12.5" letter-spacing="1.5" fill="#111827" opacity=".85">TIER 3</text><text x="180" y="184" text-anchor="middle" font-size="13.5" fill="#111827">취준생·국비</text></g>
+          <g class="pyr-band" style="--d:420ms"><polygon points="45,208 315,208 350,268 10,268" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/><text x="180" y="233" text-anchor="middle" font-size="12.5" letter-spacing="1.5" fill="#111827" opacity=".85">TIER 4</text><text x="180" y="250" text-anchor="middle" font-size="13.5" fill="#111827">예비창업·AC 12곳</text></g>
         </svg>
         <ol class="pyr-list">
         <li class="pyr-item"><span class="pyr-lv">TIER 01</span><b>스타트업 CEO·대표</b><p>IGM세계경영연구원 Scale up CEO Club(2024.09) · 서울대 창업지원센터 AI Market Fit·AI Growth Lab(창업 10개사 · 2년 연속) · 글로벌 투자사 모건스탠리 PE 포트폴리오 자문 — 사모펀드·이사회 멤버, CEO·CSO·CMO 자문<br>불스원 최대주주(오너 회장)·CSO·CMO 신사업 전략 자문 · 각 부서 실무자와 실무 프로젝트 논의</p></li>
@@ -1685,7 +1897,7 @@
         <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></svg>
         kj.park4673@gmail.com
       </a>
-      <button class="copy-btn" type="button" data-target="requestText" data-label="15분 핏 체크 콜 요청 양식" style="padding:16px 22px; font-size:15px; border-radius:16px; background:rgba(255,255,255,.14);">
+      <button class="copy-btn" type="button" data-target="requestText" data-label="15분 핏 체크 콜 요청 양식" style="padding:16px 22px; font-size:15px; border-radius:16px; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.42); color:#fff;">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
         <span class="copy-label">요청 양식 복사</span>
       </button>
@@ -1842,6 +2054,7 @@
         <h3 id="orgModalMentoringTitle">박기정 멘토링 · 특강 수행 내용 &amp; 주제</h3>
         <ul class="org-modal-list org-modal-mentoring" id="orgModalMentoring"></ul>
         <p class="org-modal-note" id="orgModalNote"></p>
+        <p class="org-modal-note org-modal-src" id="orgModalSource" hidden></p>
       </section>
     </div>
     <div class="org-modal-foot">
@@ -1851,7 +2064,7 @@
   </div>
 </div>
 
-<script id="orgModalData" type="application/json">[{"id":"snu","name":"서울대 창업지원센터","short":"서울대학교의 교원·학생·동문과 초기 창업기업을 전 주기로 지원하는 대학 창업 지원 기관 — 창업보육·액셀러레이팅·IR·글로벌 진출까지","url":"https://campustown.snu.ac.kr/","biz":["창업 전 주기 지원 — 창업보육센터 8개 센터 총괄, 창업 멘토링, 경영지원(법무·노무·세금), 창업경진대회(더 비기닝·비 더 로켓)","액셀러레이팅 — SNU BIG SCALE-UP, SNU IR CLUB(IR Meet-Up·IR Day·IR OfficeHour), 동문창업네트워크·아지트(AZIT)","초기 창업기업 육성 — AI Market Fit, AI Growth Lab, 오피스아워(1:1 멘토링), START-UP 아카데미(기초 START·심화 UP), 창업(UP) 아카데미","거점 — 서울대 관악캠퍼스·관악 창업 거점과 서울바이오허브 등 서울 창업 생태계 연계"],"mentoring":[{"when":"2025.07.03","title":"창업(UP) 아카데미 7회차 — 비즈니스모델·KPI 설계 특강","detail":"초기 창업기업 대상 — 비즈니스모델 정리와 엑셀 20가지 KPI 지표 시뮬레이션으로 1년 영업이익 예측."},{"when":"2025.11.18","title":"오피스아워 1:1 멘토링","detail":"개인 SNS·퍼포먼스 마케팅 전략, 앱테크 서비스 마케팅 전략 상담 — 기업별 1page 컨설팅 요약 보고서 전달."},{"when":"2025.12","title":"오피스아워 멘토링 (온라인)","detail":"12월 오피스아워 멘토 — 온라인(Zoom) 1:1 기업 멘토링 및 멘토링 보고서 제출."},{"when":"2026.04~07","title":"AI Market Fit 운영 총괄 — 그룹 워크숍 3회 · 기업별 1:1 컨설팅 6회차","detail":"3개월 과정(창업 10개사). OT·케이스 스터디 → 그룹 워크숍 3회 → 기업별 1:1 컨설팅 6회차 → 7/24 Closing Day. 주제 — 시장 검증(PMF) 판단 기준, 수익성 검증, 비즈니스모델 설계, 가격 설계·재무 모델링 시뮬레이션."},{"when":"2026.07~10","title":"AI Growth Lab — 기업별 1:1 코칭 멘토(1~3회차)","detail":"수익성 검증·비즈니스모델·KPI·가격 설계 1:1 코칭 — 기업별 코칭 시트와 컨설팅 보고서(1~3회차) 작성."},{"when":"2026.08.26","title":"8월 오피스아워 멘토링 (3개사)","detail":"고객 확보 전략 · AI 에이전트 기반 세일즈 · 마케팅 타겟 키워드 도출 및 네이버·쿠팡 키워드 광고 세팅."}],"note":"Gmail·Drive·Slides·Sheets 1차 기록에서 확인된 내용만 표시합니다."},{"id":"seoulccei","name":"서울창조경제혁신센터","short":"서울의 공공 액셀러레이터 — 오픈이노베이션, 투자 연계, 스타트업빌리지(S.Villiage) 등 창업 공간·육성 프로그램을 운영","url":"https://ccei.creativekorea.or.kr/seoul/main.do","biz":["오픈이노베이션 — S.Stage(대·중견기업–스타트업 1:1 미팅·협업), 테크·신산업 발굴","투자·구주거래 연계 — S.Lounge(IR·구주거래마켓), 협력 투자사 연계","공간·육성 — 스타트업빌리지(S.Villiage) 입주 지원, 서울창업센터 관악(서울시 위수탁), S.Class·웰컴데이","정부·지자체 연계 — 초기창업패키지, 재도전성공패키지 등"],"mentoring":[{"when":"2023.09.21","title":"스타트업빌리지 S클래스 — BEP·영업이익 흑자 시대의 재무 KPI·수익성 지표","detail":"창업가·스타트업 경영진·투자자가 주목해야 할 재무 KPI 숫자와 수익성 그로스지표 해설(2시간)."},{"when":"2024.11.21","title":"스타트업빌리지 S클래스 강연 (재초빙)","detail":"참여기업 대상 강연 — 2023.09에 이어 2024.11 연속 출강."}],"note":"Gmail·Drive 1차 기록에서 확인된 2023.09 · 2024.11 2회 출강만 표시합니다."},{"id":"gangwonccei","name":"강원창조경제혁신센터","short":"강원특별자치도의 공공 액셀러레이터 — 창업 교육·보육·투자와 지역 특화 지원사업을 운영","url":"https://ccei.creativekorea.or.kr/gangwon/main.do","biz":["강원 BRIDGE 아카데미 — 예비·초기 창업자 실무 중심 창업 교육","공공 액셀러레이터 — 지역 창업기업 발굴·보육·투자 연계","지역 특화 지원 — 소상공인 생활문화혁신지원사업 등 지역 사업 평가·육성"],"mentoring":[{"when":"2026.06.24~25","title":"2026년 소상공인 생활문화혁신지원사업 발표평가 심사위원 — [홈앤리빙 및 기타 분과]","detail":"강원창조경제혁신센터 본원(춘천)에서 양일간 발표평가 심사 — 지역 소상공인·생활문화 혁신 과제 평가."}],"note":"Gmail 1차 기록(평가 안내·평가시트·감사 메일)에서 확인된 내용만 표시합니다."},{"id":"iaccel","name":"인포뱅크 아이엑셀 (iAccel)","short":"인포뱅크의 투자사업 부문 — 중소벤처기업부 팁스(TIPS)·딥테크 팁스·스케일업 팁스 운영사이자 초기 기술창업기업 액셀러레이터","url":"https://www.infobank.net/iAccel","biz":["투자 — AI·빅데이터·ICT·콘텐츠·뷰티·바이오·헬스케어·클린테크·소재·부품·장비 등 초기 기술기업 투자","팁스(TIPS)·딥테크 팁스·스케일업 팁스 운영사 — R&D·정부지원사업 매칭, 후속 투자 유치, 멘토링·전문가 네트워크 지원","자체 보육 — 99도씨(99°C) 배치(창업 3년 이내 초기팀 대상), 초기창업패키지(민간투자매칭형)","실적 — 누적 324개사 투자·224개사 TIPS 매칭 · 2024년 TIPS 유공 중기부 장관 표창 · 3년 연속 A등급"],"mentoring":[{"when":"2024.09.03","title":"99도씨 배치 프로그램 특강 — 「초기 스타트업의 비즈니스모델·KPI 수립/관리」","detail":"2024 프리팁스(시드트랙) 99도씨 배치 참여기업 대상 3시간 특강."},{"when":"2024.10~11","title":"99도씨 배치 참여기업 1:1 KPI 멘토링","detail":"기업별 1:1 KPI 수립 멘토링(2024.10.07~11.15) — 멘토링 최종보고서 7개사 제출."},{"when":"2025.07.02","title":"홍릉특구 GRaND-K 창업학교 공통교육 — 「초기 스타트업의 비즈니스모델 및 KPI 수립·관리」","detail":"서울바이오허브 컨퍼런스홀B · 예비 20팀·초기 20팀(바이오 30%) 대상 2시간 특강."},{"when":"2025.10~12","title":"초기창업패키지(민간투자매칭형) Officehours — KPI 1:1 컨설팅","detail":"참여기업 대상 1:1 KPI 설계 멘토링·컨설팅 일지 작성."},{"when":"2026.02~04","title":"판교·홍릉 초기스타트업 코칭 — IR·재무모델·KPI 지표 설계","detail":"판교 코칭 8개사 IR 자료(2026.02) · 가치 사다리 실습 기반 비즈니스모델·지표 파이낸셜 모델링 연습(2026.04) · AI 시대 비즈니스모델 설계 특강(2026.01)."},{"when":"2026.06~07","title":"홍릉 초기스타트업 특강 — 수익성 검증·비즈니스모델 설계·주요 KPI 설계","detail":"「AI시대 초기스타트업 PMF를 위한 수익성 판단·시장 검증, 비즈니스모델 설계와 KPI 지표 숫자 변화 예측」(2026.06) → 후속 전달용 「흑자경영을 위한 초기 비즈니스 모델설계와 KPI 지표설계」(2026.07.29 갱신) — 매출 = 트래픽 × 구매전환율 × 건당 구매액 × 재구매율 분해와 KPI 설계."}],"note":"Gmail·Drive·Slides·Sheets 1차 기록에서 확인된 내용만 표시합니다."},{"id":"tbz","name":"TBZ 파트너스 (구 머스트액셀러레이터)","short":"인천 기반 글로벌 액셀러레이터 — 바이오·헬스케어·딥테크·친환경 스타트업 발굴·투자·글로벌 진출 지원(2007년 설립, 2025년 티비지파트너스로 사명 변경)","url":"https://www.tbzpartners.co/","biz":["액셀러레이팅·투자 — 초기·스케일업·글로벌 단계별 맞춤 지원, 개인투자조합·벤처투자조합 운용, 2025.10 TIPS 운영사 선정","글로벌 오픈이노베이션 — 신한금융그룹 신한스퀘어브릿지 인천 위탁운영, 인천스타트업파크 거점","전문 분야 — 바이오·헬스케어, 딥테크, 친환경 등 기술기반 스타트업"],"mentoring":[{"when":"2025.12","title":"신한 스퀘어브릿지 인천(운영: TBZ 파트너스) — 기업 가격전략 코칭","detail":"2시간 기업 맞춤 코칭 — 가치 기반 가격(Value-Based Pricing), 구독·B2B 세일즈 구조, ICP·구매자 페르소나. 코칭계획안·결과보고서 작성."},{"when":"2026.09~10","title":"2026 G-Bio Growth Lab(경기 바이오스타트업 기술검증·사업화지원) — B2C 바이럴 마케팅 전략 자문","detail":"바이오·헬스케어 기업의 B2C 바이럴 마케팅 전략·구독 가격 책정 자문 — 멘토링 자문보고서 작성."}],"note":"Gmail·Drive 1차 기록에서 확인된 내용만 표시합니다."},{"id":"hongneung","name":"홍릉 AI바이오센터","short":"서울홍릉강소연구개발특구(서울 유일)와 서울바이오허브를 축으로 한 바이오·AI 창업 거점 — KIST·고려대·경희대가 기술핵심기관으로 참여","url":"https://www.hongneung.re.kr/","biz":["강소연구개발특구 — 과학기술정보통신부 지정(서울 유일), 서울특별시·동대문구 조성, KIST·고려대·경희대 기술핵심기관","창업 교육·보육 — GRaND-K 창업학교(예비·초기 창업팀 공통교육·멘토링), 홍릉벤처스튜디오, 이노테크 발굴·지원","성장·글로벌 — 홍릉 스케일업, 글로벌 이노베이션 브리지, 홍릉 벤처지원 플랫폼","거점 — 서울바이오허브(동대문구 회기로) 컨퍼런스홀·입주 연구·창업 공간 (seoulbiohub.kr)"],"mentoring":[{"when":"2025.07.02","title":"2025 홍릉특구 GRaND-K 창업학교 공통교육 — 「초기 스타트업의 비즈니스모델 및 KPI 수립·관리」","detail":"서울바이오허브 컨퍼런스홀B · 예비 20팀·초기 20팀(바이오 30%) 대상 2시간 특강 (운영: 인포뱅크 아이엑셀)."},{"when":"2026.06.17","title":"2026 홍릉강소특구 GRaND-K 창업학교 공통교육 — 「초기 스타트업의 비즈니스모델 및 KPI 수립·관리」","detail":"서울바이오허브 · 예비 창업자 30명·초기 창업기업 30개사 대상 2시간 특강 — 수익성 검증, 비즈니스모델 설계, KPI 지표 설계."}],"note":"Gmail·Slides 1차 기록에서 확인된 내용만 표시합니다."},{"id":"mspe","name":"글로벌 투자사 모건스탠리 PE","short":"글로벌 투자은행 모건스탠리의 사모펀드(Private Equity) 부문 — 아시아·한국 소비재·유통 기업에 성장자본 투자와 경영 자문","url":"https://www.morganstanley.com/","biz":["Private Equity — 기관·사모펀드(PE) 투자, 아시아·한국 시장 성장자본·경영권 투자","포트폴리오사 가치 제고 — 디지털·이커머스 전환, 마케팅·가격 전략, 수익성 개선 자문","글로벌 대체투자 플랫폼 — Private Equity·Private Credit·Real Assets 등 운용"],"mentoring":[{"when":"포트폴리오 자문","title":"사모펀드·이사회 멤버, CEO·CSO·CMO 자문","detail":"모건스탠리 PE 포트폴리오사에서 사모펀드·이사회 멤버와 CEO·CSO·CMO를 대상으로 온라인·이커머스 광고 효율, 채널·전환 전략, 수익성 개선 자문."},{"when":"2021.02~04","title":"포트폴리오사 온라인·이커머스 광고 효율 자문","detail":"몰별·채널별 매출·광고비 데이터 검토, 네이버 스마트스토어·오픈마켓 광고 효율(광고비율)·ROAS 진단, 이커머스 채널 전략·과제 도출."},{"when":"2021.03","title":"온라인·이커머스 전환 전략 미팅·자료 리뷰","detail":"채널·품목별 매출·영업이익 구조 점검 및 실행 과제 분류(영업 실행 가능 영역 vs 협업 필요 영역) — 포트폴리오사 온라인 성장 과제 정리."},{"when":"2026.06","title":"ROAS 시뮬레이션 시트(자문용) 작성","detail":"「모건스탠리 자문용. ROAS 시뮬레이션」 시트(Drive) 작성 — 광고 효율·수익성 시나리오 모델링."}],"note":"Gmail·Drive 1차 기록과 본인 확인 내용을 기준으로 표시합니다."},{"id":"dcamp","name":"은행연합회 D.CAMP","short":"은행권청년창업재단(디캠프) — 국내 금융기관이 공동 설립한 스타트업 인큐베이팅 재단(2012년 설립)","url":"https://dcamp.kr/","biz":["투자 — 디캠프 배치 프로그램, 데모데이, 투자 연계","공간 — 선릉·마포(프론트원) 캠퍼스, 입주·보육 프로그램","액셀러레이팅 — 성장 코칭·오피스아워, 패밀리 서비스(법무·세무·회계·특허)","글로벌 — Pre-US(미국), 일본 오픈이노베이션 등 글로벌 진출 지원 · 정책 펀드 출자"],"mentoring":[{"when":"2022.03.24~25","title":"D.CAMP OfficeHours(Group) — 「스마트 프라이싱」 2일 그룹 특강","detail":"마포 프론트원 · 입주사·패밀리사 대상 2일(1부·2부) 그룹 오피스아워 — 유닛 이코노믹스·가격 체계 진단, 프라이싱 전략, 참가팀 사전질문·사례 기반 피드백."}],"note":"Gmail 1차 기록에서 확인된 내용만 표시합니다."},{"id":"shinhanfl","name":"신한퓨처스랩","short":"신한금융그룹의 스타트업 육성 프로그램 — 금융권 최초의 스타트업 액셀러레이터(2015년 출범), 협업 트랙·육성 트랙으로 그룹사 협업과 투자를 연계","url":"https://futureslab.kr/","biz":["협업 트랙 — 신한금융그룹사와의 협업·연계 중심(핀테크·AI·블록체인·데이터 분석·콘텐츠·인슈어테크·혁신기술)","육성 트랙 — 초기 기업 투자 및 TIPS 연계, 글로벌 진출 등 스케일업 지원(청년기업 트랙 운영)","운영 — 신한금융그룹 계열 벤처투자사가 운영, 매년 정기 모집(서류·인터뷰 심사 → 웰컴데이 → 데모데이)","글로벌 — 베트남·인도네시아·일본 등 현지 거점 및 글로벌 펀드 연계"],"mentoring":[{"when":"신한퓨처스랩 프로그램","title":"스타트업 멘토링·컨설팅 — 라카이브 · 아이이에스지 · 바이오리서치 등","detail":"신한퓨처스랩 프로그램에서 라카이브 · 아이이에스지 · 바이오리서치 등 참여 스타트업 대상 멘토링·컨설팅 진행 (본인 확인 내용 기준 — 세부 일정·회차·주제는 추가 확인 필요)."}],"note":"본인 확인 내용과 기존 1차 기록을 기준으로 표시하며, 세부 일정·회차는 추가 확인이 필요합니다."},{"id":"bluepoint","name":"블루포인트파트너스","short":"초기 스타트업 전문 액셀러레이터·벤처캐피털 — Seed에서 Pre-A·Series A까지 기술기반 초기 창업기업을 발굴·투자·보육","url":"https://bluepoint.ac/","biz":["초기 투자 — Seed ~ Pre-A·Series A, 기술기반 초기 스타트업 투자","보육 — 초기 스타트업 배치 프로그램·액셀러레이팅(Blue School), 동문 네트워크","TIPS 운영사 — 기술창업 지원·정부지원사업 연계, 글로벌 진출·후속 투자 지원"],"mentoring":[{"when":"그룹 강연·멘토링","title":"「행동심리 법칙을 이용한 퍼널전환 수치 KPI 극대화 전략」 강연 · 그룹 멘토링","detail":"행동심리 법칙을 활용해 퍼널 전환 수치와 KPI를 극대화하는 전략을 주제로 강연 및 그룹 멘토링 진행 (2022.07 본인 발송 메일 기록 · 세부 일정·회차는 추가 확인 필요)."}],"note":"Gmail 1차 기록과 본인 확인 내용을 기준으로 표시합니다."},{"id":"futureplay","name":"퓨처플레이","short":"딥테크 전문 액셀러레이터·벤처캐피털 — 기술기반 초기 스타트업을 발굴·투자·보육하고 대기업 오픈이노베이션을 연계","url":"https://futureplay.co/","biz":["투자 — Seed ~ Series B, 딥테크·AI·헬스케어·콘텐츠 등 기술기반 스타트업","액셀러레이팅 — 초기 보육(Zero to One), TIPS 전 트랙 운영사","오픈이노베이션 — 대기업·중견기업과의 사업 협력·검증(PoC) 매칭"],"mentoring":[{"when":"프로그램 멘토링","title":"인수 회사「테니지먼트」 온라인 마케팅 컨설팅","detail":"퓨처플레이가 인수한 회사 테니지먼트를 대상으로 온라인 마케팅 컨설팅 수행 (본인 확인 내용 기준 — 세부 일정·기간은 추가 확인 필요)."},{"when":"2022","title":"프라이싱 강의·프라이싱 전략 그룹코칭","detail":"본인 발송 메일(2022.07) 기록 — 세부 일정·회차·강연 제목은 1차 기록에서 추가 확인되지 않음."}],"note":"Gmail 1차 기록과 본인 확인 내용을 기준으로 표시합니다."},{"id":"orangeplanet","name":"오렌지플래닛 (스마일게이트 오렌지플래닛 창업재단)","short":"스마일게이트 창업재단 — 예비·초기 창업팀을 단계별로 보육하는 국내 대표 민간 창업재단(2014년 출범, 2021년 독립법인 재단)","url":"https://www.orangeplanet.or.kr/","biz":["단계별 보육 — 오렌지가든(예비) → 오렌지팜 → 오렌지밸리 → 오렌지포트(스케일업·글로벌), 강남·부산·전주 센터 운영","온라인 인큐베이팅 — 러닝메이트(온라인 멘토링·교육), 패밀리사 네트워크(약 400개)","창업 생태계 — 창업경진대회, 데모데이, VC·대기업 협력(투자는 스마일게이트인베스트먼트 등 계열 투자사와 연계)"],"mentoring":[{"when":"2025.12~2026.01","title":"재무 시뮬레이션 기반 비즈니스모델·KPI 검증 프로그램 — 멘토 (오렌지플래닛 역삼)","detail":"참여 스타트업 — 트리니오(자연어 기반 데이터 업무 자동화 'DANA') · 리필리(친환경 종이팩 포장재) · 람다디비(AI 지식 베이스 서버리스 검색 엔진 — Kick-off 피드백 후 참여 종료). 구성 — 팀별 Kick-off 1:1(12.04~05) → 비즈니스모델·KPI 구조 워크숍(12.12, 2시간) → 1회차 1:1 멘토링(12.15~19, 팀당 1~1.5시간) → 2회차 1:1 멘토링(01.05~09, 팀당 1시간). 주제 — 후행지표에서 선행지표 KPI 재정의, 업종별 성장 요인(B2B SaaS 가격 정책·세일즈 구조 / 이커머스 원가율·마케팅 효율 / 무형자산 서비스 재구매·LTV 구조), 비즈니스모델 구조 시각화, 엑셀 기반 재무 모델링(매출·원가·인건비·CAC·LTV 핵심 변수), 가격 전략·재무 시뮬레이션 심화 멘토링."},{"when":"2026.05","title":"오렌지플래닛 역삼 — 비즈니스모델·KPI 설계 멘토링","detail":"재무 시뮬레이션 기반 비즈니스모델 검증 — 비즈니스모델·KPI 설계 강의와 기업별 코칭 시트·시뮬레이션."}],"note":"오렌지플래닛 역삼 운영 시트(프로그램 운영 계획_new·참가팀 정보·Kick-off 피드백)와 Gmail·Drive·Slides·Sheets 1차 기록에서 확인된 내용만 표시합니다. 금액·개인정보는 제외했습니다."}]</script>
+<script id="orgModalData" type="application/json">[{"id":"snu","name":"서울대 창업지원센터","short":"서울대학교의 교원·학생·동문과 초기 창업기업을 전 주기로 지원하는 대학 창업 지원 기관 — 창업보육·액셀러레이팅·IR·글로벌 진출까지","url":"https://campustown.snu.ac.kr/","biz":["창업 전 주기 지원 — 창업보육센터 8개 센터 총괄, 창업 멘토링, 경영지원(법무·노무·세금), 창업경진대회(더 비기닝·비 더 로켓)","액셀러레이팅 — SNU BIG SCALE-UP, SNU IR CLUB(IR Meet-Up·IR Day·IR OfficeHour), 동문창업네트워크·아지트(AZIT)","초기 창업기업 육성 — AI Market Fit, AI Growth Lab, 오피스아워(1:1 멘토링), START-UP 아카데미(기초 START·심화 UP), 창업(UP) 아카데미","거점 — 서울대 관악캠퍼스·관악 창업 거점과 서울바이오허브 등 서울 창업 생태계 연계"],"mentoring":[{"when":"2025.07.03","title":"창업(UP) 아카데미 7회차 — 비즈니스모델·KPI 설계 특강","detail":"초기 창업기업 대상 — 비즈니스모델 정리와 엑셀 20가지 KPI 지표 시뮬레이션으로 1년 영업이익 예측."},{"when":"2025.11.18","title":"오피스아워 1:1 멘토링","detail":"개인 SNS·퍼포먼스 마케팅 전략, 앱테크 서비스 마케팅 전략 상담 — 기업별 1page 컨설팅 요약 보고서 전달."},{"when":"2025.12","title":"오피스아워 멘토링 (온라인)","detail":"12월 오피스아워 멘토 — 온라인(Zoom) 1:1 기업 멘토링 및 멘토링 보고서 제출."},{"when":"2026.04~07","title":"AI Market Fit 운영 총괄 — 그룹 워크숍 3회 · 기업별 1:1 컨설팅 6회차","detail":"3개월 과정(창업 10개사). OT·케이스 스터디 → 그룹 워크숍 3회 → 기업별 1:1 컨설팅 6회차 → 7/24 Closing Day. 주제 — 시장 검증(PMF) 판단 기준, 수익성 검증, 비즈니스모델 설계, 가격 설계·재무 모델링 시뮬레이션."},{"when":"2026.07~10","title":"AI Growth Lab — 기업별 1:1 코칭 멘토(1~3회차)","detail":"수익성 검증·비즈니스모델·KPI·가격 설계 1:1 코칭 — 기업별 코칭 시트와 컨설팅 보고서(1~3회차) 작성."},{"when":"2026.08.26","title":"8월 오피스아워 멘토링 (3개사)","detail":"고객 확보 전략 · AI 에이전트 기반 세일즈 · 마케팅 타겟 키워드 도출 및 네이버·쿠팡 키워드 광고 세팅."}],"note":"Gmail·Drive·Slides·Sheets 1차 기록에서 확인된 내용만 표시합니다."},{"id":"seoulccei","name":"서울창조경제혁신센터","short":"서울의 공공 액셀러레이터 — 오픈이노베이션, 투자 연계, 스타트업빌리지(S.Villiage) 등 창업 공간·육성 프로그램을 운영","url":"https://ccei.creativekorea.or.kr/seoul/main.do","biz":["오픈이노베이션 — S.Stage(대·중견기업–스타트업 1:1 미팅·협업), 테크·신산업 발굴","투자·구주거래 연계 — S.Lounge(IR·구주거래마켓), 협력 투자사 연계","공간·육성 — 스타트업빌리지(S.Villiage) 입주 지원, 서울창업센터 관악(서울시 위수탁), S.Class·웰컴데이","정부·지자체 연계 — 초기창업패키지, 재도전성공패키지 등"],"mentoring":[{"when":"2023.09.21","title":"스타트업빌리지 S클래스 — BEP·영업이익 흑자 시대의 재무 KPI·수익성 지표","detail":"창업가·스타트업 경영진·투자자가 주목해야 할 재무 KPI 숫자와 수익성 그로스지표 해설(2시간)."},{"when":"2024.11.21","title":"스타트업빌리지 S클래스 강연 (재초빙)","detail":"참여기업 대상 강연 — 2023.09에 이어 2024.11 연속 출강."}],"note":"Gmail·Drive 1차 기록에서 확인된 2023.09 · 2024.11 2회 출강만 표시합니다."},{"id":"gangwonccei","name":"강원창조경제혁신센터","short":"강원특별자치도의 공공 액셀러레이터 — 창업 교육·보육·투자와 지역 특화 지원사업을 운영","url":"https://ccei.creativekorea.or.kr/gangwon/main.do","biz":["강원 BRIDGE 아카데미 — 예비·초기 창업자 실무 중심 창업 교육","공공 액셀러레이터 — 지역 창업기업 발굴·보육·투자 연계","지역 특화 지원 — 소상공인 생활문화혁신지원사업 등 지역 사업 평가·육성"],"mentoring":[{"when":"2026.06.24~25","title":"2026년 소상공인 생활문화혁신지원사업 발표평가 심사위원 — [홈앤리빙 및 기타 분과]","detail":"강원창조경제혁신센터 본원(춘천)에서 양일간 발표평가 심사 — 지역 소상공인·생활문화 혁신 과제 평가."}],"note":"Gmail 1차 기록(평가 안내·평가시트·감사 메일)에서 확인된 내용만 표시합니다."},{"id":"iaccel","name":"인포뱅크 아이엑셀 (iAccel)","short":"인포뱅크의 투자사업 부문 — 중소벤처기업부 팁스(TIPS)·딥테크 팁스·스케일업 팁스 운영사이자 초기 기술창업기업 액셀러레이터. TIPS·배치 프로그램 멘토링 3년 연속(2024·2025·2026)","url":"https://www.infobank.net/iAccel","biz":["투자 — AI·빅데이터·ICT·콘텐츠·뷰티·바이오·헬스케어·클린테크·소재·부품·장비 등 초기 기술기업 투자","팁스(TIPS)·딥테크 팁스·스케일업 팁스 운영사 — R&D·정부지원사업 매칭, 후속 투자 유치, 멘토링·전문가 네트워크 지원","자체 보육 — 99도씨(99°C) 배치(창업 3년 이내 초기팀 대상), 초기창업패키지(민간투자매칭형)","실적 — 누적 324개사 투자·224개사 TIPS 매칭 · 2024년 TIPS 유공 중기부 장관 표창 · 3년 연속 A등급"],"mentoring":[{"when":"3년 연속 · 2024~2026","title":"인포뱅크 아이엑셀(iAccel) — TIPS·배치 프로그램 그룹멘토링 + 기업별 1:1 멘토링","detail":"2024 프리팁스(시드트랙) 99도씨 배치 프로그램 그룹 특강·기업별 1:1 멘토링 → 2025 초기창업패키지(민간투자매칭형) KPI 1:1 컨설팅 → 2026 홍릉 초기스타트업 특강·가치 사다리 실습까지 3년 연속 이어졌습니다."},{"when":"2024.09.03","title":"2024 프리팁스(시드트랙) 99도씨 배치 프로그램 그룹 특강 — 「초기 스타트업의 비즈니스모델·KPI 수립/관리」","detail":"99도씨 배치 참여기업 8개사 내외 대상 3시간 그룹 특강(인포뱅크 판교 오피스) — 고객여정지도 워크샵, KPI 설정과 비즈니스모델 설계 가이드 포함."},{"when":"2024.10~11","title":"99도씨 배치 참여기업 1:1 KPI 멘토링","detail":"기업별 1:1 KPI 수립 멘토링 — 멘토링 최종보고서 7개사 제출."},{"when":"2025.07.02","title":"홍릉특구 GRaND-K 창업학교 공통교육 — 「초기 스타트업의 비즈니스모델 및 KPI 수립·관리」","detail":"서울바이오허브 컨퍼런스홀B · 예비 20팀·초기 20팀(바이오 30%) 대상 2시간 특강 (운영: 인포뱅크 아이엑셀)."},{"when":"2025.10~11","title":"초기창업패키지(민간투자매칭형) Officehours — KPI 1:1 컨설팅","detail":"참여기업 대상 1:1 KPI 설계 멘토링·컨설팅 일지 작성 — 99도씨 배치가 초기창업패키지로 흡수된 뒤에도 재초청."},{"when":"2026.01~07","title":"홍릉·판교 초기스타트업 코칭 — AI 시대 비즈니스모델·수익성 검증·KPI 지표 설계","detail":"AI 시대 비즈니스모델 설계 특강(2026.01.13) · 판교 코칭 8개사 IR 자료(2026.02) · 가치 사다리 실습 기반 비즈니스모델·지표 파이낸셜 모델링(2026.04.14) · GRaND-K 창업학교 홍릉 초기스타트업 특강 「AI시대 초기스타트업 PMF를 위한 수익성 판단·시장 검증, 비즈니스모델 설계와 KPI 지표 숫자 변화 예측」(2026.06.17) · 후속 전달용 자료(2026.07.29 갱신)."}],"note":"Gmail·Drive·Slides·Sheets 1차 기록에서 확인된 내용만 표시합니다. 3년 연속(2024·2025·2026) — TIPS(프리팁스 시드트랙)·99도씨 배치 → 초기창업패키지(민간투자매칭형) → 홍릉 초기스타트업·GRaND-K 창업학교로 이어진 그룹멘토링·기업별 1:1 멘토링 기록입니다."},{"id":"tbz","name":"TBZ 파트너스 (구 머스트액셀러레이터)","short":"인천 기반 글로벌 액셀러레이터 — 바이오·헬스케어·딥테크·친환경 스타트업 발굴·투자·글로벌 진출 지원(2007년 설립, 2025년 티비지파트너스로 사명 변경)","url":"https://www.tbzpartners.co/","biz":["액셀러레이팅·투자 — 초기·스케일업·글로벌 단계별 맞춤 지원, 개인투자조합·벤처투자조합 운용, 2025.10 TIPS 운영사 선정","글로벌 오픈이노베이션 — 신한금융그룹 신한스퀘어브릿지 인천 위탁운영, 인천스타트업파크 거점","전문 분야 — 바이오·헬스케어, 딥테크, 친환경 등 기술기반 스타트업"],"mentoring":[{"when":"2025.12","title":"신한 스퀘어브릿지 인천(운영: TBZ 파트너스) — 기업 가격전략 코칭","detail":"2시간 기업 맞춤 코칭 — 가치 기반 가격(Value-Based Pricing), 구독·B2B 세일즈 구조, ICP·구매자 페르소나. 코칭계획안·결과보고서 작성."},{"when":"2026.09~10","title":"2026 G-Bio Growth Lab(경기 바이오스타트업 기술검증·사업화지원) — B2C 바이럴 마케팅 전략 자문","detail":"바이오·헬스케어 기업의 B2C 바이럴 마케팅 전략·구독 가격 책정 자문 — 멘토링 자문보고서 작성."}],"note":"Gmail·Drive 1차 기록에서 확인된 내용만 표시합니다."},{"id":"hongneung","name":"홍릉 AI바이오센터","short":"서울홍릉강소연구개발특구(서울 유일)와 서울바이오허브를 축으로 한 바이오·AI 창업 거점 — KIST·고려대·경희대가 기술핵심기관으로 참여","url":"https://www.hongneung.re.kr/","biz":["강소연구개발특구 — 과학기술정보통신부 지정(서울 유일), 서울특별시·동대문구 조성, KIST·고려대·경희대 기술핵심기관","창업 교육·보육 — GRaND-K 창업학교(예비·초기 창업팀 공통교육·멘토링), 홍릉벤처스튜디오, 이노테크 발굴·지원","성장·글로벌 — 홍릉 스케일업, 글로벌 이노베이션 브리지, 홍릉 벤처지원 플랫폼","거점 — 서울바이오허브(동대문구 회기로) 컨퍼런스홀·입주 연구·창업 공간 (seoulbiohub.kr)"],"mentoring":[{"when":"2025.07.02","title":"2025 홍릉특구 GRaND-K 창업학교 공통교육 — 「초기 스타트업의 비즈니스모델 및 KPI 수립·관리」","detail":"서울바이오허브 컨퍼런스홀B · 예비 20팀·초기 20팀(바이오 30%) 대상 2시간 특강 (운영: 인포뱅크 아이엑셀)."},{"when":"2026.06.17","title":"2026 홍릉강소특구 GRaND-K 창업학교 공통교육 — 「초기 스타트업의 비즈니스모델 및 KPI 수립·관리」","detail":"서울바이오허브 · 예비 창업자 30명·초기 창업기업 30개사 대상 2시간 특강 — 수익성 검증, 비즈니스모델 설계, KPI 지표 설계."}],"note":"Gmail·Slides 1차 기록에서 확인된 내용만 표시합니다."},{"id":"mspe","name":"글로벌 투자사 모건스탠리 PE","short":"글로벌 투자은행 모건스탠리의 사모펀드(Private Equity) 부문 — 아시아·한국 소비재·유통 기업에 성장자본 투자와 경영 자문","url":"https://www.morganstanley.com/","biz":["Private Equity — 기관·사모펀드(PE) 투자, 아시아·한국 시장 성장자본·경영권 투자","포트폴리오사 가치 제고 — 디지털·이커머스 전환, 마케팅·가격 전략, 수익성 개선 자문","글로벌 대체투자 플랫폼 — Private Equity·Private Credit·Real Assets 등 운용"],"mentoring":[{"when":"포트폴리오 자문","title":"사모펀드·이사회 멤버, CEO·CSO·CMO 자문","detail":"모건스탠리 PE 포트폴리오사에서 사모펀드·이사회 멤버와 CEO·CSO·CMO를 대상으로 온라인·이커머스 광고 효율, 채널·전환 전략, 수익성 개선 자문."},{"when":"2021.02~04","title":"포트폴리오사 온라인·이커머스 광고 효율 자문","detail":"몰별·채널별 매출·광고비 데이터 검토, 네이버 스마트스토어·오픈마켓 광고 효율(광고비율)·ROAS 진단, 이커머스 채널 전략·과제 도출."},{"when":"2021.03","title":"온라인·이커머스 전환 전략 미팅·자료 리뷰","detail":"채널·품목별 매출·영업이익 구조 점검 및 실행 과제 분류(영업 실행 가능 영역 vs 협업 필요 영역) — 포트폴리오사 온라인 성장 과제 정리."},{"when":"2026.06","title":"ROAS 시뮬레이션 시트(자문용) 작성","detail":"「모건스탠리 자문용. ROAS 시뮬레이션」 시트(Drive) 작성 — 광고 효율·수익성 시나리오 모델링."}],"note":"Gmail·Drive 1차 기록과 본인 확인 내용을 기준으로 표시합니다."},{"id":"dcamp","name":"은행연합회 D.CAMP","short":"은행권청년창업재단(디캠프) — 국내 금융기관이 공동 설립한 스타트업 인큐베이팅 재단(2012년 설립)","url":"https://dcamp.kr/","biz":["투자 — 디캠프 배치 프로그램, 데모데이, 투자 연계","공간 — 선릉·마포(프론트원) 캠퍼스, 입주·보육 프로그램","액셀러레이팅 — 성장 코칭·오피스아워, 패밀리 서비스(법무·세무·회계·특허)","글로벌 — Pre-US(미국), 일본 오픈이노베이션 등 글로벌 진출 지원 · 정책 펀드 출자"],"mentoring":[{"when":"2022.03.24~25","title":"D.CAMP OfficeHours(Group) — 「스마트 프라이싱」 2일 그룹 특강","detail":"마포 프론트원 · 입주사·패밀리사 대상 2일(1부·2부) 그룹 오피스아워 — 유닛 이코노믹스·가격 체계 진단, 프라이싱 전략, 참가팀 사전질문·사례 기반 피드백."}],"note":"Gmail 1차 기록에서 확인된 내용만 표시합니다."},{"id":"shinhanfl","name":"신한퓨처스랩","short":"신한금융그룹의 스타트업 육성 프로그램 — 금융권 최초의 스타트업 액셀러레이터(2015년 출범), 협업 트랙·육성 트랙으로 그룹사 협업과 투자를 연계","url":"https://futureslab.kr/","biz":["협업 트랙 — 신한금융그룹사와의 협업·연계 중심(핀테크·AI·블록체인·데이터 분석·콘텐츠·인슈어테크·혁신기술)","육성 트랙 — 초기 기업 투자 및 TIPS 연계, 글로벌 진출 등 스케일업 지원(청년기업 트랙 운영)","운영 — 신한금융그룹 계열 벤처투자사가 운영, 매년 정기 모집(서류·인터뷰 심사 → 웰컴데이 → 데모데이)","글로벌 — 베트남·인도네시아·일본 등 현지 거점 및 글로벌 펀드 연계"],"mentoring":[{"when":"신한퓨처스랩 프로그램","title":"스타트업 멘토링·컨설팅 — 라카이브 · 아이이에스지 · 바이오리서치 등","detail":"신한퓨처스랩 프로그램에서 라카이브 · 아이이에스지 · 바이오리서치 등 참여 스타트업 대상 멘토링·컨설팅 진행 (본인 확인 내용 기준 — 세부 일정·회차·주제는 추가 확인 필요)."}],"note":"본인 확인 내용과 기존 1차 기록을 기준으로 표시하며, 세부 일정·회차는 추가 확인이 필요합니다."},{"id":"bluepoint","name":"블루포인트파트너스","short":"초기 스타트업 전문 액셀러레이터·벤처캐피털 — Seed에서 Pre-A·Series A까지 기술기반 초기 창업기업을 발굴·투자·보육","url":"https://bluepoint.ac/","biz":["초기 투자 — Seed ~ Pre-A·Series A, 기술기반 초기 스타트업 투자","보육 — 초기 스타트업 배치 프로그램·액셀러레이팅(Blue School), 동문 네트워크","TIPS 운영사 — 기술창업 지원·정부지원사업 연계, 글로벌 진출·후속 투자 지원"],"mentoring":[{"when":"그룹 강연·멘토링","title":"「행동심리 법칙을 이용한 퍼널전환 수치 KPI 극대화 전략」 강연 · 그룹 멘토링","detail":"행동심리 법칙을 활용해 퍼널 전환 수치와 KPI를 극대화하는 전략을 주제로 강연 및 그룹 멘토링 진행 (2022.07 본인 발송 메일 기록 · 세부 일정·회차는 추가 확인 필요)."}],"note":"Gmail 1차 기록과 본인 확인 내용을 기준으로 표시합니다."},{"id":"futureplay","name":"퓨처플레이","short":"딥테크 전문 액셀러레이터·벤처캐피털 — 기술기반 초기 스타트업을 발굴·투자·보육하고 대기업 오픈이노베이션을 연계","url":"https://futureplay.co/","biz":["투자 — Seed ~ Series B, 딥테크·AI·헬스케어·콘텐츠 등 기술기반 스타트업","액셀러레이팅 — 초기 보육(Zero to One), TIPS 전 트랙 운영사","오픈이노베이션 — 대기업·중견기업과의 사업 협력·검증(PoC) 매칭","인재 육성 — 2021년 말 인재 경영 솔루션 「태니지먼트」(태니지먼트랩) 인수, 휴먼 액셀러레이션 그룹(Human Acceleration Group) 신설"],"mentoring":[{"when":"온라인마케팅 컨설팅","title":"인수 서비스 「태니지먼트」 온라인마케팅 컨설팅 담당","detail":"고객여정지도·고객데이터 분석을 바탕으로 서비스 페이지 퍼널 전환율 고도화, 가격구조 개선, 서비스 추가·비즈니스모델 플랜 확장을 주도했습니다(수행 내용 본인 확인 기준). 2022.05 태니지먼트 전환 태깅·광고 전환수치 점검 시트(구글태그매니저·리액트 태깅, 구글애즈 전환수치 오류 점검)와 2022.07 퓨처플레이 전자발행 기록이 남아 있습니다."},{"when":"2022","title":"프라이싱 강의·프라이싱 전략 그룹코칭","detail":"본인 발송 메일(2022.07) 기록 — 세부 일정·회차·강연 제목은 1차 기록에서 추가 확인되지 않음."}],"note":"아주경제 보도(2022.02.04)·Gmail·Drive 1차 기록과 본인 확인 내용을 기준으로 표시합니다. 온라인마케팅 컨설팅의 세부 수행 내용은 본인 확인 기준입니다.","sources":[{"label":"아주경제 2022.02.04 보도 — 퓨처플레이, 태니지먼트랩(태니지먼트) 인수·휴먼 액셀러레이션 그룹 신설","url":"https://www.ajunews.com/view/20220203175707624"}]},{"id":"orangeplanet","name":"오렌지플래닛 (스마일게이트 오렌지플래닛 창업재단)","short":"스마일게이트 창업재단 — 예비·초기 창업팀을 단계별로 보육하는 국내 대표 민간 창업재단(2014년 출범, 2021년 독립법인 재단)","url":"https://www.orangeplanet.or.kr/","biz":["단계별 보육 — 오렌지가든(예비) → 오렌지팜 → 오렌지밸리 → 오렌지포트(스케일업·글로벌), 강남·부산·전주 센터 운영","온라인 인큐베이팅 — 러닝메이트(온라인 멘토링·교육), 패밀리사 네트워크(약 400개)","창업 생태계 — 창업경진대회, 데모데이, VC·대기업 협력(투자는 스마일게이트인베스트먼트 등 계열 투자사와 연계)"],"mentoring":[{"when":"2025.12~2026.01","title":"재무 시뮬레이션 기반 비즈니스모델·KPI 검증 프로그램 — 멘토 (오렌지플래닛 역삼)","detail":"참여 스타트업 — 트리니오(자연어 기반 데이터 업무 자동화 'DANA') · 리필리(친환경 종이팩 포장재) · 람다디비(AI 지식 베이스 서버리스 검색 엔진 — Kick-off 피드백 후 참여 종료). 구성 — 팀별 Kick-off 1:1(12.04~05) → 비즈니스모델·KPI 구조 워크숍(12.12, 2시간) → 1회차 1:1 멘토링(12.15~19, 팀당 1~1.5시간) → 2회차 1:1 멘토링(01.05~09, 팀당 1시간). 주제 — 후행지표에서 선행지표 KPI 재정의, 업종별 성장 요인(B2B SaaS 가격 정책·세일즈 구조 / 이커머스 원가율·마케팅 효율 / 무형자산 서비스 재구매·LTV 구조), 비즈니스모델 구조 시각화, 엑셀 기반 재무 모델링(매출·원가·인건비·CAC·LTV 핵심 변수), 가격 전략·재무 시뮬레이션 심화 멘토링."},{"when":"2026.05","title":"오렌지플래닛 역삼 — 비즈니스모델·KPI 설계 멘토링","detail":"재무 시뮬레이션 기반 비즈니스모델 검증 — 비즈니스모델·KPI 설계 강의와 기업별 코칭 시트·시뮬레이션."}],"note":"오렌지플래닛 역삼 운영 시트(프로그램 운영 계획_new·참가팀 정보·Kick-off 피드백)와 Gmail·Drive·Slides·Sheets 1차 기록에서 확인된 내용만 표시합니다. 금액·개인정보는 제외했습니다."}]</script>
 <script>
 (function(){
   var DATA = {};
@@ -1885,6 +2098,16 @@
     var note = document.getElementById('orgModalNote');
     note.textContent = d.note || '';
     note.hidden = !d.note;
+    var srcEl = document.getElementById('orgModalSource');
+    if (d.sources && d.sources.length) {
+      srcEl.innerHTML = '출처 · ' + d.sources.map(function(sc){
+        return '<a href="' + esc(sc.url) + '" target="_blank" rel="noopener noreferrer">' + esc(sc.label) + '</a>';
+      }).join(' · ');
+      srcEl.hidden = false;
+    } else {
+      srcEl.innerHTML = '';
+      srcEl.hidden = true;
+    }
   }
   function openModal(id, trigger){
     var d = DATA[id];
@@ -1933,9 +2156,8 @@
   if (reduce) docEl.classList.add('reduce-motion');
   docEl.classList.add('motion-ready');
 
-  /* ---------- scroll progress bar + hero parallax + timeline rail ---------- */
+  /* ---------- scroll progress bar + timeline rail ---------- */
   var bar = document.getElementById('scrollProgressBar');
-  var heroBg = document.querySelector('.hero-bg');
   var tl = document.querySelector('.tl');
   var tlPath = document.querySelector('.tl-path');
   var ticking = false;
@@ -1956,10 +2178,6 @@
     var top = window.pageYOffset || docEl.scrollTop || 0;
     var p = max > 0 ? clamp01(top / max) : 0;
     if (bar) bar.style.transform = 'scaleX(' + p.toFixed(4) + ')';
-    if (heroBg && !reduce) {
-      var hy = Math.min(top * 0.14, 96);
-      heroBg.style.transform = 'translate3d(0,' + hy.toFixed(1) + 'px,0)';
-    }
     if (!reduce) updateTimeline();
   }
   function onScroll(){
@@ -2014,72 +2232,6 @@
       if (hk) cio.observe(hk); else runCounters();
     } else { runCounters(); }
   }
-
-  /* ---------- eco hub connector lines (SVG) ---------- */
-  var ecoStage = document.getElementById('ecoStage');
-  var ecoSvg = document.getElementById('ecoLines');
-  var ecoCore = ecoStage ? ecoStage.querySelector('.eco-core') : null;
-  var ecoNodes = ecoStage ? Array.prototype.slice.call(ecoStage.querySelectorAll('.eco-node')) : [];
-  function ensureEcoPaths(){
-    if (!ecoSvg) return [];
-    var NS = 'http://www.w3.org/2000/svg';
-    while (ecoSvg.children.length < ecoNodes.length) {
-      var pth = document.createElementNS(NS, 'path');
-      pth.setAttribute('pathLength', '100');
-      ecoSvg.appendChild(pth);
-    }
-    return Array.prototype.slice.call(ecoSvg.children);
-  }
-  function drawEcoLines(){
-    if (!ecoStage || !ecoSvg || !ecoCore || !ecoNodes.length) return;
-    var paths = ensureEcoPaths();
-    var sr = ecoStage.getBoundingClientRect();
-    ecoSvg.setAttribute('width', Math.max(1, Math.round(sr.width)));
-    ecoSvg.setAttribute('height', Math.max(1, Math.round(sr.height)));
-    ecoSvg.setAttribute('viewBox', '0 0 ' + Math.max(1, Math.round(sr.width)) + ' ' + Math.max(1, Math.round(sr.height)));
-    var cr = ecoCore.getBoundingClientRect();
-    var stacked = window.innerWidth <= 900;
-    ecoNodes.forEach(function(btn, i){
-      var r = btn.getBoundingClientRect();
-      var x1, y1, x2, y2, d;
-      if (stacked) {
-        x1 = cr.left + cr.width / 2 - sr.left;
-        y1 = cr.bottom - sr.top + 2;
-        x2 = r.left + r.width / 2 - sr.left;
-        y2 = r.top - sr.top - 3;
-        var dy = Math.max(12, y2 - y1);
-        d = 'M' + x1.toFixed(1) + ' ' + y1.toFixed(1) +
-            ' C ' + x1.toFixed(1) + ' ' + (y1 + dy * 0.55).toFixed(1) + ', ' +
-            x2.toFixed(1) + ' ' + (y2 - dy * 0.55).toFixed(1) + ', ' +
-            x2.toFixed(1) + ' ' + y2.toFixed(1);
-      } else {
-        x1 = cr.right - sr.left + 3;
-        y1 = cr.top + cr.height / 2 - sr.top;
-        x2 = r.left - sr.left - 3;
-        y2 = r.top + r.height / 2 - sr.top;
-        var dx = Math.max(16, x2 - x1);
-        d = 'M' + x1.toFixed(1) + ' ' + y1.toFixed(1) +
-            ' C ' + (x1 + dx * 0.55).toFixed(1) + ' ' + y1.toFixed(1) + ', ' +
-            (x2 - dx * 0.55).toFixed(1) + ' ' + y2.toFixed(1) + ', ' +
-            x2.toFixed(1) + ' ' + y2.toFixed(1);
-      }
-      var pth = paths[i];
-      if (pth) {
-        pth.setAttribute('d', d);
-        pth.style.setProperty('--d', (i * 42) + 'ms');
-      }
-    });
-  }
-  drawEcoLines();
-  if (document.fonts && document.fonts.ready && document.fonts.ready.then) {
-    document.fonts.ready.then(function(){ window.requestAnimationFrame(drawEcoLines); });
-  }
-  var ecoResizeT = null;
-  window.addEventListener('resize', function(){
-    clearTimeout(ecoResizeT);
-    ecoResizeT = setTimeout(function(){ drawEcoLines(); }, 120);
-  });
-  window.addEventListener('load', function(){ window.requestAnimationFrame(drawEcoLines); });
 
   /* ---------- scroll reveal (IntersectionObserver) ---------- */
   var RV_SEL = '.sec-head, .sb7-tag, .lede, .prob, .bridge, .guide-empathy, .guide-line, .tier, .ncs-card, .retention-card, .method-card, .voice-head, .quote, .voice-cap, .step, .ev, .cap, .copybox, .cta > *, .appendix, .ig-head';
