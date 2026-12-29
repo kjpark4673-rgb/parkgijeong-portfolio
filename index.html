@@ -521,33 +521,60 @@
   .bt-badge{display:inline-block; font-size:13px; font-weight:800; color:var(--accent-deep); background:var(--blue-soft); border-radius:7px; padding:3px 9px; line-height:1.35; white-space:nowrap;}
   .bt-badge.dark{color:#fff; background:var(--dark-2);}
 
-  /* ---------- ⑨ 2x2 positioning matrix ---------- */
-  .mx-wrap{margin-top:16px; background:var(--surface-alt); border-radius:22px; padding:20px 20px 18px;}
-  .mx{display:grid; grid-template-columns:36px minmax(0,1fr); gap:12px;}
-  .mx-y{display:flex; flex-direction:column; align-items:center; justify-content:space-between; padding:4px 0 8px; gap:10px;}
-  .mx-y span{flex:none; writing-mode:vertical-rl; font-size:13px; font-weight:800; color:var(--mute); letter-spacing:.06em; white-space:nowrap; line-height:1.2;}
-  .mx-area{display:grid; grid-template-columns:1fr 1fr; gap:10px;}
-  .mx-q{background:#fff; border:1px solid var(--line); border-radius:16px; padding:15px 16px 14px; min-width:0; display:flex; flex-direction:column; transition:transform .3s var(--ease-expo), box-shadow .3s var(--ease-expo), border-color .25s ease;}
-  .mx-q:hover{transform:translateY(-2px); box-shadow:0 10px 24px rgba(17,17,17,.09); border-color:var(--accent);}
-  .mx-q-axis{display:inline-flex; align-items:center; gap:6px; font-size:12.5px; font-weight:800; color:var(--mute); letter-spacing:.02em;}
-  .mx-q-axis i{width:7px; height:7px; border-radius:50%; background:var(--bain-purple); display:inline-block;}
-  .mx-q b{display:block; margin:8px 0 0; font-size:16px; font-weight:800; letter-spacing:-.025em; line-height:1.35; color:var(--ink);}
-  .mx-q ul{list-style:none; margin:8px 0 0; padding:0;}
-  .mx-q li{position:relative; padding-left:13px; font-size:14px; line-height:1.6; color:var(--sub);}
-  .mx-q li + li{margin-top:5px;}
-  .mx-q li::before{content:""; position:absolute; left:0; top:9px; width:4px; height:4px; border-radius:50%; background:var(--bain-purple);}
-  .mx-q.lead{background:var(--accent); border-color:var(--accent); box-shadow:0 12px 28px rgba(204,0,0,.22);}
-  .mx-q.lead:hover{border-color:var(--accent-deep);}
-  .mx-q.lead .mx-q-axis{color:#FFEDED;}
-  .mx-q.lead .mx-q-axis i{background:var(--lav-tint);}
-  .mx-q.lead b{color:#fff;}
-  .mx-q.lead li{color:#FFFFFF;}
-  .mx-q.lead li::before{background:var(--lav-tint);}
-  .mx-pin{display:inline-flex; align-items:center; gap:6px; align-self:flex-start; margin:0 0 2px; font-size:12.5px; font-weight:800; letter-spacing:.04em; color:#111111; background:var(--lav-soft); border-radius:999px; padding:4px 10px; line-height:1.3;}
-  .mx-x{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:9px;}
-  .mx-x span{font-size:13px; font-weight:800; color:var(--mute); letter-spacing:.01em;}
-  .mx-x span:last-child{text-align:right;}
-  .mx-cap{margin:12px 0 0; font-size:13.5px; color:var(--mute); line-height:1.6;}
+  /* ---------- ⑨ 버블 2×2 포지셔닝 매트릭스 (v12) ---------- */
+  .bub{margin-top:4px;}
+  .bub-ycap{display:block; font-size:13px; font-weight:800; color:var(--mute); line-height:1.4;}
+  .bub-top{margin:0 0 7px; padding-left:42px;}
+  .bub-bot{margin:7px 0 0; padding-left:42px;}
+  .bub-frame{display:grid; grid-template-columns:30px minmax(0,1fr); gap:10px; align-items:stretch;}
+  .bub-yaxis{display:flex; align-items:center; justify-content:center;}
+  .bub-ytitle{writing-mode:vertical-rl; font-size:13px; font-weight:800; color:var(--ink); letter-spacing:-.01em; white-space:nowrap;}
+  .bub-field{position:relative; height:500px; background:#fff; border:1px solid var(--line); border-radius:18px; overflow:hidden;}
+  .bub-zones{position:absolute; inset:0; display:grid; grid-template-columns:1fr 1fr; grid-template-rows:1fr 1fr;}
+  .bub-zone{position:relative; display:flex; flex-direction:column; justify-content:flex-start; align-items:flex-start; gap:2px; padding:14px 16px; min-width:0; border-right:1px dashed var(--line); border-bottom:1px dashed var(--line);}
+  .bub-z-tr{border-right:0; align-items:flex-end; text-align:right; background:var(--blue-soft);}
+  .bub-z-bl{border-bottom:0; justify-content:flex-end;}
+  .bub-z-br{border-right:0; border-bottom:0; align-items:flex-end; text-align:right; justify-content:flex-end;}
+  .bz-name{display:block; font-size:15px; font-weight:800; letter-spacing:-.025em; line-height:1.3; color:var(--ink);}
+  .bz-desc{display:block; font-size:13px; font-weight:600; color:var(--sub); line-height:1.42;}
+  .bub-zone.lead .bz-name{color:var(--bain-red); font-size:16px;}
+  .bub-zone.lead .bz-desc{color:var(--bain-red-deep); font-weight:800;}
+  .bub-dot{position:absolute; left:var(--x); top:var(--y); transform:translate(-50%,-50%); width:var(--s,92px); height:var(--s,92px); border-radius:50%; border:0; margin:0; padding:6px; display:flex; align-items:center; justify-content:center; text-align:center; font-family:inherit; font-size:13px; font-weight:800; line-height:1.2; letter-spacing:-.02em; word-break:keep-all; color:var(--ink); cursor:default; z-index:2; transition:transform .25s var(--ease-expo), box-shadow .25s ease;}
+  .bub-dot.c-lav{background:var(--lav-soft); box-shadow:0 0 0 1.5px var(--lav-line) inset;}
+  .bub-dot.c-plum{background:var(--bain-plum-soft);}
+  .bub-dot.c-purple{background:var(--bain-purple);}
+  .bub-dot.me{background:var(--bain-red); color:#fff; font-size:18px; letter-spacing:-.03em; box-shadow:0 14px 30px rgba(204,0,0,.28); cursor:pointer;}
+  .bub-dot.me::after{content:""; position:absolute; inset:-8px; border-radius:50%; border:1.5px solid var(--bain-red); opacity:.35;}
+  .bub-dot:hover, .bub-dot:focus-visible{transform:translate(-50%,-50%) scale(1.06); z-index:4;}
+  .bub-dot:focus-visible{outline:2px solid var(--focus-ring); outline-offset:3px;}
+  .bub-dot.c-lav:hover{box-shadow:0 0 0 1.5px var(--lav-line) inset, 0 10px 22px rgba(17,17,17,.14);}
+  .bub-dot.c-plum:hover, .bub-dot.c-purple:hover{box-shadow:0 10px 22px rgba(17,17,17,.16);}
+  .bub-tip{position:absolute; left:50%; top:50%; transform:translate(-50%, calc(-100% - 12px)); background:var(--ink); color:#fff; font-size:13px; font-weight:700; line-height:1.4; padding:8px 12px; border-radius:10px; white-space:nowrap; opacity:0; pointer-events:none; transition:opacity .15s ease; z-index:6; box-shadow:0 10px 24px rgba(0,0,0,.24);}
+  .bub-tip.is-on{opacity:1;}
+  .bub-tip.tip-l{transform:translate(-10%, calc(-100% - 12px));}
+  .bub-tip.tip-r{transform:translate(-90%, calc(-100% - 12px));}
+  .bub-xaxis{margin:10px 0 0; padding-left:42px;}
+  .bub-xtitle{font-size:14px; font-weight:800; color:var(--ink); text-align:center; line-height:1.4;}
+  .bub-xends{display:flex; justify-content:space-between; gap:12px; margin-top:4px; font-size:13px; font-weight:700; color:var(--mute);}
+  .bub-legend{list-style:none; margin:12px 0 0; padding:0; display:flex; flex-wrap:wrap; gap:6px 16px;}
+  .bub-legend li{display:inline-flex; align-items:center; gap:6px; font-size:13px; font-weight:700; color:var(--sub); line-height:1.4;}
+  .bub-legend i{width:12px; height:12px; border-radius:50%; display:inline-block; flex:none;}
+  .bub-legend .lg-me{background:var(--bain-red);}
+  .bub-legend .lg-plum{background:var(--bain-plum-soft);}
+  .bub-legend .lg-purple{background:var(--bain-purple);}
+  .bub-legend .lg-lav{background:var(--lav-soft); box-shadow:0 0 0 1.5px var(--lav-line) inset;}
+  .bub-mcard{display:flex; flex-direction:column; gap:3px; background:var(--bg); border-radius:16px; padding:14px 16px; border-left:4px solid var(--bain-purple);}
+  .bub-mcard + .bub-mcard{margin-top:8px;}
+  .bub-mcard.lead{background:var(--blue-soft); border:1px solid var(--bain-line); border-left:4px solid var(--bain-red);}
+  .bub-mk{display:inline-block; align-self:flex-start; font-size:12.5px; font-weight:800; color:#fff; background:var(--bain-red); border-radius:999px; padding:3px 9px; line-height:1.3; margin-bottom:4px;}
+  .bub-mcard b{font-size:16px; font-weight:800; letter-spacing:-.025em; line-height:1.3; color:var(--ink);}
+  .bub-mcard.lead b{color:var(--bain-red);}
+  .bub-mdesc{font-size:13.5px; color:var(--sub); font-weight:600; line-height:1.5;}
+  .bub-mcard.lead .bub-mdesc{color:var(--bain-red-deep); font-weight:700;}
+  .bub-maxis{margin-top:10px; padding:12px 14px; background:#fff; border:1px solid var(--line); border-radius:14px; font-size:13px; color:var(--sub); font-weight:600; line-height:1.6;}
+  .bub-maxis b{display:block; color:var(--ink); font-weight:800; margin-bottom:1px;}
+  .bub-maxis p{margin:0 0 8px;}
+  .bub-maxis p:last-child{margin-bottom:0;}
 
   /* ---------- ⑥ institution directory (clean card grid — no connector lines/nodes) ---------- */
   .eco-dir{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin-top:18px;}
@@ -610,18 +637,7 @@
   .capm-metric{background:var(--bg); border-radius:12px; padding:8px 10px; text-align:center;}
   .capm-metric b{display:block; font-size:17px; font-weight:800; letter-spacing:-.035em; color:var(--accent); line-height:1.15; font-variant-numeric:tabular-nums;}
   .capm-metric span{display:block; margin-top:3px; font-size:13px; color:var(--sub); font-weight:700; line-height:1.35;}
-  .capm-chart{margin-top:16px; background:var(--bg); border-radius:18px; padding:16px 18px 14px;}
-  .capm-chart h4{margin:0; font-size:15px; font-weight:800; letter-spacing:-.02em;}
-  .capm-chart h4 span{font-weight:600; color:var(--mute); font-size:13.5px; margin-left:6px;}
-  .bar-list{list-style:none; margin:12px 0 0; padding:0; display:flex; flex-direction:column; gap:10px;}
-  .bar-label{display:flex; align-items:baseline; gap:8px; font-size:13.5px; margin-bottom:4px;}
-  .bar-label b{font-weight:800; color:var(--ink); letter-spacing:-.015em;}
-  .bar-label span{color:var(--mute); font-weight:600; font-size:13px;}
-  .bar-label em{margin-left:auto; font-style:normal; font-weight:800; color:var(--accent-deep); font-size:14px; font-variant-numeric:tabular-nums; white-space:nowrap;}
-  .bar-track{height:10px; background:var(--lav-tint); border-radius:999px; overflow:hidden; border:1px solid var(--lav-line);}
-  .bar-fill{display:block; height:100%; width:var(--w,0%); border-radius:999px; background:linear-gradient(90deg, var(--accent), var(--accent-mid)); transform-origin:0 50%; transform:scaleX(0); transition:transform 1s var(--ease-expo); transition-delay:var(--d,0ms);}
-  .bar-fill.gold{background:linear-gradient(90deg, var(--bain-purple), var(--bain-plum));}
-  .ig-in .bar-fill{transform:scaleX(1);}
+  /* (v12 · #38430) 구 수평 바 차트 CSS 제거 — 운영 포맷 아키텍처 동등 4카드(.fmt-*)로 교체 */
 
   /* ---------- ③ career timeline rail ---------- */
   .tl{position:relative; padding-left:46px; margin-top:16px;}
@@ -716,13 +732,6 @@
     .tl-rail{left:1px;}
     .tl-item::before{left:-31px; top:20px;}
     .eco-list{grid-template-columns:repeat(2,minmax(0,1fr));}
-    .mx{grid-template-columns:1fr;}
-    .mx-y{display:none;}
-    .mx-area{grid-template-columns:1fr;}
-    .mx-q.lead{order:-1;}
-    .mx-x{grid-template-columns:1fr; gap:4px;}
-    .mx-x span:last-child{text-align:left;}
-    .mx-wrap{padding:16px 14px 14px;}
     table.bt{min-width:0; display:block;}
     table.bt caption{display:block; width:auto;}
     table.bt thead{display:none;}
@@ -740,7 +749,6 @@
     .loop-wrap{padding:16px 14px;}
     .repeat-band{padding:14px 12px 12px;}
     .repeat-grid{grid-template-columns:1fr;}
-    .bar-label{flex-wrap:wrap;}
   }
   @media (max-width:420px){
     .eco-list{grid-template-columns:1fr;}
@@ -816,7 +824,6 @@
     .repeat-grid li{opacity:1 !important; transform:none !important;}
     .ig-in .trk-draw, .trk-draw{stroke-dashoffset:0 !important;}
     .trk-head-a{opacity:1 !important;}
-    .bar-fill{transform:scaleX(1) !important;}
     .capm-body-row::before{transform:scaleY(1) !important;}
     .tl-path{stroke-dashoffset:0 !important;}
     .tl-item::before{transform:scale(1.2); border-color:var(--accent); background:var(--accent);}
@@ -825,6 +832,185 @@
     .stu-feat{opacity:1 !important; transform:none !important;}
   }
 
+
+  /* ============================================================
+     V12 (2026-12-29) — Bain p.2·p.5·p.6 차트 4종 + HTML 패턴 3·4·5
+     패턴 3: 3층 신뢰 캡션(.ig-hint → 차트 → .ig-src) · 패턴 4: .only-desktop/.only-mobile · 패턴 5: .zoom-btn → .cz-backdrop
+     ============================================================ */
+  .only-mobile{display:none !important;}
+  .ig-head{position:relative;}
+  .ig-head.has-zoom{padding-right:90px;}
+  .ig-hint{margin:10px 0 0; font-size:13.5px; color:var(--sub); font-weight:700; line-height:1.55;}
+  .ig-hint::before{content:""; display:inline-block; width:6px; height:6px; border-radius:50%; background:var(--bain-red); margin-right:7px; vertical-align:2px;}
+  .ig-src{margin:14px 0 0; padding-top:11px; border-top:1px solid var(--line); font-size:13px; color:var(--mute); font-weight:600; line-height:1.6;}
+  .ig-src b{color:var(--sub); font-weight:800;}
+  .zoom-btn{position:absolute; right:0; top:0; display:inline-flex; align-items:center; gap:6px; border:1px solid var(--line); background:#fff; color:var(--sub); font-family:inherit; font-size:13px; font-weight:800; padding:8px 12px; border-radius:10px; cursor:pointer; line-height:1.2; white-space:nowrap; transition:border-color .2s ease, color .2s ease, background .2s ease, transform .25s var(--ease-expo);}
+  .zoom-btn:hover{border-color:var(--bain-red); color:var(--bain-red); background:var(--blue-soft); transform:translateY(-1px);}
+  .zoom-btn:focus-visible{outline:2px solid var(--focus-ring); outline-offset:2px;}
+  .zoom-btn svg{flex:none;}
+  .ig-title .em-red{color:var(--bain-red);}
+
+  /* ---------- v12 ② Big Number 3단 KPI ---------- */
+  .bn{background:#fff; border:1px solid var(--line); border-radius:20px; margin-top:4px;}
+  .bn-grid{display:grid; grid-template-columns:repeat(3, minmax(0,1fr));}
+  .bn-cell{padding:24px 24px 22px; min-width:0; display:flex; flex-direction:column; position:relative; transition:background .2s ease;}
+  .bn-cell + .bn-cell{border-left:1px solid var(--line);}
+  .bn-cell:hover{background:var(--lav-tint);}
+  .bn-ico{width:46px; height:46px; border-radius:50%; background:var(--lav-tint); border:1px solid var(--lav-line); color:var(--bain-red); display:inline-flex; align-items:center; justify-content:center; margin-bottom:10px;}
+  .bn-num{font-size:clamp(30px, 3.6vw, 46px); font-weight:800; letter-spacing:-.05em; line-height:1.04; color:var(--bain-red); font-variant-numeric:tabular-nums;}
+  .bn-lbl{display:block; margin-top:7px; font-size:14.5px; font-weight:700; color:var(--sub); line-height:1.45;}
+
+  /* ---------- v12 ③ 12개 기관 도트 그리드 ---------- */
+  .dg{display:grid; grid-template-columns:auto minmax(0,1fr); gap:28px; align-items:center; background:#fff; border:1px solid var(--line); border-radius:20px; padding:22px 24px; margin-top:4px;}
+  .dg-grid{display:grid; grid-template-columns:repeat(6, 60px); gap:12px;}
+  .dg-dot{width:60px; height:60px; border-radius:50%; border:0; padding:0; margin:0; cursor:pointer; transition:transform .22s var(--ease-expo), box-shadow .22s ease;}
+  .dg-dot.dg-red{background:var(--bain-red);}
+  .dg-dot.dg-purple{background:var(--bain-purple);}
+  .dg-dot.dg-lav{background:var(--lav-soft); box-shadow:0 0 0 1.5px var(--lav-line) inset;}
+  .dg-dot:hover, .dg-dot:focus-visible{transform:translateY(-3px) scale(1.05);}
+  .dg-dot.dg-red:hover, .dg-dot.dg-red:focus-visible{box-shadow:0 12px 22px rgba(204,0,0,.28);}
+  .dg-dot.dg-purple:hover, .dg-dot.dg-purple:focus-visible{box-shadow:0 12px 22px rgba(156,140,236,.38);}
+  .dg-dot.dg-lav:hover, .dg-dot.dg-lav:focus-visible{box-shadow:0 0 0 1.5px var(--lav-line) inset, 0 12px 22px rgba(17,17,17,.12);}
+  .dg-dot:focus-visible{outline:2px solid var(--focus-ring); outline-offset:3px;}
+  .dg-dot.is-on{outline:3px solid var(--ink); outline-offset:3px;}
+  .dg-side{min-width:0;}
+  .dg-legend{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:8px;}
+  .dg-legend li{display:flex; align-items:flex-start; gap:9px; font-size:14px; font-weight:700; color:var(--sub); line-height:1.45;}
+  .dg-legend i{width:14px; height:14px; border-radius:50%; flex:none; display:inline-block; margin-top:3px;}
+  .dg-legend .lg-red{background:var(--bain-red);}
+  .dg-legend .lg-purple{background:var(--bain-purple);}
+  .dg-legend .lg-lav{background:var(--lav-soft); box-shadow:0 0 0 1.5px var(--lav-line) inset;}
+  .dg-legend em{font-style:normal; font-weight:800; color:var(--ink);}
+  .dg-read{margin:14px 0 0; padding:12px 14px; background:var(--bg); border-radius:14px; min-height:70px;}
+  .dg-read b{display:block; font-size:15px; font-weight:800; letter-spacing:-.02em; color:var(--ink); line-height:1.35;}
+  .dg-read span{display:block; font-size:13.5px; color:var(--sub); font-weight:600; margin-top:3px; line-height:1.45;}
+  .dg-list{list-style:none; margin:4px 0 0; padding:0;}
+  .dg-item + .dg-item{margin-top:7px;}
+  .dg-card{display:flex; align-items:center; gap:11px; width:100%; text-align:left; background:#fff; border:1px solid var(--line); border-radius:14px; padding:12px 13px; font-family:inherit; color:inherit; cursor:pointer;}
+  .dg-card > div{flex:1; min-width:0;}
+  .dg-card b{display:block; font-size:14.5px; font-weight:800; letter-spacing:-.02em; color:var(--ink); line-height:1.32;}
+  .dg-card em{display:block; font-style:normal; font-size:13px; font-weight:600; color:var(--sub); line-height:1.45; margin-top:2px;}
+  .dg-sw{width:16px; height:16px; border-radius:50%; flex:none;}
+  .dg-sw.dg-red{background:var(--bain-red);}
+  .dg-sw.dg-purple{background:var(--bain-purple);}
+  .dg-sw.dg-lav{background:var(--lav-soft); box-shadow:0 0 0 1.5px var(--lav-line) inset;}
+  .dg-go{font-size:14px; font-weight:800; color:var(--bain-red); flex:none;}
+  .dg-card.is-static{cursor:default;}
+
+  /* ---------- v12 ④ 실측 전→후 덤벨(점선) ---------- */
+  .db-rows{list-style:none; margin:6px 0 0; padding:0; display:flex; flex-direction:column; gap:10px;}
+  .db-row{display:grid; grid-template-columns:250px minmax(0,1fr); column-gap:18px; align-items:center; background:var(--bg); border-radius:16px; padding:8px 16px 6px; margin:0;}
+  .db-info{min-width:0;}
+  .db-info b{display:block; font-size:14.5px; font-weight:800; letter-spacing:-.02em; color:var(--ink); line-height:1.35;}
+  .db-info span{display:block; margin-top:4px; font-size:13px; color:var(--sub); font-weight:600; line-height:1.45;}
+  .db-svg{display:block; width:100%; height:auto; overflow:visible;}
+  .db-base{stroke:var(--line); stroke-width:2; stroke-linecap:round;}
+  .db-link{stroke:var(--lav-line); stroke-width:3; stroke-dasharray:2 7; stroke-linecap:round;}
+  .db-before{fill:var(--lav-soft); stroke:var(--lav-line); stroke-width:2.5;}
+  .db-after{fill:var(--bain-red); stroke:#fff; stroke-width:2.5;}
+  .db-txt-b{fill:var(--mute); font-size:13px; font-weight:800; font-family:inherit;}
+  .db-txt-a{fill:var(--bain-red); font-size:16px; font-weight:800; font-family:inherit;}
+  .db-sub{fill:var(--sub); font-size:13px; font-weight:600; font-family:inherit;}
+  .db-axis{display:grid; grid-template-columns:250px minmax(0,1fr); column-gap:18px; align-items:start; margin-top:2px; padding:0 16px;}
+  .db-axis-note{font-size:13px; color:var(--mute); font-weight:600; line-height:1.45;}
+  .db-axis svg{grid-column:2; display:block; width:100%; height:auto;}
+  .db-tick{stroke:var(--axis); stroke-width:1.5;}
+  .db-tick-txt{fill:var(--mute); font-size:13px; font-weight:700; font-family:inherit;}
+  .db-cards{list-style:none; margin:4px 0 0; padding:0;}
+  .db-card{background:var(--bg); border-radius:16px; padding:14px 15px 13px;}
+  .db-card + .db-card{margin-top:9px;}
+  .db-card > b{display:block; font-size:14.5px; font-weight:800; letter-spacing:-.02em; color:var(--ink); line-height:1.35;}
+  .db-nums{display:flex; align-items:baseline; flex-wrap:wrap; gap:6px 8px; margin-top:8px;}
+  .db-v-b{font-size:14px; font-weight:800; color:var(--sub);}
+  .db-arr{font-style:normal; color:var(--mute); font-weight:800;}
+  .db-v-a{font-size:22px; font-weight:800; color:var(--bain-red); letter-spacing:-.03em; line-height:1.15;}
+  .db-chip{font-style:normal; font-size:12.5px; font-weight:800; color:#fff; background:var(--bain-red); border-radius:999px; padding:3px 9px; line-height:1.3;}
+  .db-mini{position:relative; height:8px; margin:14px 6px 12px 4px; background:var(--lav-tint); border:1px solid var(--lav-line); border-radius:999px;}
+  .db-mini-fill{position:absolute; left:var(--b); width:calc(var(--a) - var(--b)); top:-1px; bottom:-1px; background:repeating-linear-gradient(90deg, var(--lav-line) 0 4px, transparent 4px 9px); border-radius:999px;}
+  .db-mini-dot{position:absolute; top:50%; width:12px; height:12px; border-radius:50%; transform:translate(-50%,-50%);}
+  .db-mini-b{left:var(--b); background:var(--lav-soft); box-shadow:0 0 0 1.5px var(--lav-line) inset;}
+  .db-mini-a{left:var(--a); width:15px; height:15px; background:var(--bain-red);}
+  .db-cnote{margin:8px 0 0; font-size:13px; color:var(--mute); font-weight:600; line-height:1.45;}
+
+  /* ---------- v12 패턴 5: 차트 확대 라이트박스 ---------- */
+  html.cz-open, html.cz-open body{overflow:hidden;}
+  .cz-backdrop{position:fixed; inset:0; z-index:90; background:rgba(17,17,17,.72); display:flex; align-items:center; justify-content:center; padding:20px;}
+  .cz-backdrop[hidden]{display:none;}
+  .cz-panel{position:relative; width:min(1080px, 100%); max-height:92vh; background:#fff; border-radius:24px; box-shadow:0 28px 80px rgba(0,0,0,.4); display:flex; flex-direction:column; outline:none; overflow:hidden;}
+  .cz-close{position:absolute; top:14px; right:14px; z-index:2; width:42px; height:42px; border:0; border-radius:50%; background:var(--bg); color:var(--ink); font-size:16px; font-weight:800; cursor:pointer; line-height:1;}
+  .cz-close:hover{background:#E0E0E0;}
+  .cz-close:focus-visible{outline:2px solid var(--focus-ring); outline-offset:2px;}
+  .cz-head{padding:22px 70px 12px 26px; border-bottom:1px solid var(--line); flex:none;}
+  .cz-kicker{display:inline-block; font-size:12.5px; font-weight:800; letter-spacing:.06em; color:var(--bain-red); background:var(--blue-soft); padding:4px 9px; border-radius:7px;}
+  .cz-title{margin:9px 0 0; font-size:22px; font-weight:800; letter-spacing:-.03em; line-height:1.3; color:var(--ink);}
+  .cz-body{padding:14px 26px 16px; overflow:auto; -webkit-overflow-scrolling:touch; flex:1;}
+  .cz-body .ig-block{margin-top:0; padding-top:0; border-top:0;}
+  .cz-body .ig-head, .cz-body .ig-hint{display:none;}
+  .cz-body .bub-field{height:522px;}
+  .cz-body .bub-dot{width:calc(var(--s) * 1.14); height:calc(var(--s) * 1.14); font-size:14.5px;}
+  .cz-body .bub-dot.me{font-size:20px;}
+  .cz-body .bz-name{font-size:16.5px;}
+  .cz-body .bub-zone.lead .bz-name{font-size:17.5px;}
+  .cz-body .bz-desc{font-size:14px;}
+  .cz-body .bub-ycap, .cz-body .bub-xends{font-size:13.5px;}
+  .cz-body .bub-xtitle{font-size:15px;}
+  .cz-body .bub-legend li{font-size:13.5px;}
+  .cz-body .bub-legend{display:none;}
+  .cz-body .bn-num{font-size:clamp(44px, 5vw, 64px);}
+  .cz-body .dg-dot{width:70px; height:70px;}
+  .cz-body .dg-grid{grid-template-columns:repeat(6, 70px);}
+  .cz-body .db-row{padding:12px 18px 8px;}
+  .cz-foot{display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 26px 16px; border-top:1px solid var(--line); flex:none; flex-wrap:wrap;}
+  .cz-note{font-size:13px; color:var(--mute); font-weight:600;}
+  .cz-dismiss{border:0; background:var(--bg); color:var(--ink); font:inherit; font-size:14px; font-weight:800; padding:10px 16px; border-radius:10px; cursor:pointer;}
+  .cz-dismiss:hover{background:#E0E0E0;}
+  .cz-dismiss:focus-visible{outline:2px solid var(--focus-ring); outline-offset:2px;}
+
+  /* ---------- v12 responsive (767px 이하 = 모바일 분리 뷰) ---------- */
+  @media (max-width:767px){
+    .only-desktop{display:none !important;}
+    .only-mobile{display:block !important;}
+    .only-mobile.grid{display:grid !important;}
+    .ig-head.has-zoom{padding-right:0;}
+    .ig-head .zoom-btn{position:static; margin-top:10px;}
+    .bn-grid{grid-template-columns:1fr;}
+    .bn-cell{padding:18px 18px 16px;}
+    .bn-cell + .bn-cell{border-left:0; border-top:1px solid var(--line);}
+    .dg{padding:16px 14px;}
+    .bub-legend{gap:6px 12px;}
+    .bub-xends{flex-wrap:wrap;}
+    .cz-backdrop{padding:10px; align-items:flex-end;}
+    .cz-panel{width:100%; max-height:90vh; border-radius:20px 20px 14px 14px;}
+    .cz-head{padding:18px 56px 10px 18px;}
+    .cz-title{font-size:18px;}
+    .cz-body{padding:14px 16px 16px;}
+    .cz-foot{padding:10px 18px 14px;}
+  }
+
+  /* ---------- v12 ⑤ 운영 포맷(Engagement Format) 아키텍처 — 동등 비중 4카드 (수평 바 비교 없음) ---------- */
+  .fmt{margin-top:4px;}
+  .fmt-grid{display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:12px; align-items:stretch;}
+  .fmt-card{position:relative; display:flex; flex-direction:column; align-items:flex-start; background:#fff; border:1px solid var(--line); border-radius:18px; padding:20px 16px 16px; min-width:0; height:100%; overflow:hidden; transition:transform .3s var(--ease-expo), box-shadow .3s var(--ease-expo);}
+  .fmt-card::before{content:""; position:absolute; left:0; top:0; right:0; height:3px; background:var(--fmt, var(--bain-red));}
+  .fmt-card.fmt-red{--fmt:var(--bain-red);}
+  .fmt-card.fmt-purple{--fmt:var(--bain-purple);}
+  .fmt-card.fmt-burgundy{--fmt:var(--bain-burgundy);}
+  .fmt-card:hover{transform:translateY(-3px); box-shadow:0 12px 26px rgba(17,17,17,.09);}
+  .fmt-badge{align-self:flex-start; display:inline-block; font-size:12.5px; font-weight:800; letter-spacing:.01em; color:#fff; background:var(--fmt, var(--bain-red)); border-radius:8px; padding:4px 9px; line-height:1.3;}
+  .fmt-card.fmt-purple .fmt-badge{color:#111111;}
+  .fmt-name{display:block; margin:11px 0 0; font-size:16px; font-weight:800; letter-spacing:-.03em; line-height:1.32; color:var(--ink);}
+  .fmt-time{display:block; margin:8px 0 0; font-size:22px; font-weight:800; letter-spacing:-.035em; line-height:1.18; color:var(--ink); font-variant-numeric:tabular-nums;}
+  .fmt-why{display:block; margin:9px 0 0; font-size:13.5px; font-weight:600; color:var(--sub); line-height:1.55;}
+  .cz-body .fmt-name{font-size:17px;}
+  .cz-body .fmt-time{font-size:26px;}
+  .cz-body .fmt-why{font-size:14.5px;}
+  @media (max-width:900px){
+    .fmt-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+  }
+  @media (max-width:600px){
+    .fmt-grid{grid-template-columns:1fr;}
+    .fmt-time{font-size:20px;}
+  }
 </style>
 </head>
 <body>
@@ -890,12 +1076,14 @@
 
   <!-- INFOGRAPHIC 01 · SB7 STORY FLOW (2026-12-28) -->
   <section class="card sec" id="journey" aria-labelledby="journey-title">
-    <div class="ig-head">
+    <div class="ig-head has-zoom">
       <span class="ig-kicker">INFOGRAPHIC 01 · SB7 STORY FLOW</span>
       <h2 class="sec-title ig-title" id="journey-title">한눈에 보는 SB7 스토리 여정 — <span class="hl">문제 → 가이드 → 3단계 실행 계획 → 검증 결과</span>까지</h2>
       <p class="ig-sub">스크롤하면 연결선이 그려지고 4개 장면이 순서대로 켜집니다. 각 카드를 누르면 해당 섹션으로 이동합니다.</p>
+      <p class="ig-hint">카드에 마우스를 올리거나 눌러 해당 섹션으로 이동해 보세요.</p>
+      <button class="zoom-btn" type="button" data-zoom-target="#journeyChart" data-zoom-title="SB7 스토리 여정 — 문제 → 가이드 → 3단계 실행 계획 → 검증 결과" aria-label="SB7 스토리 여정 차트 크게 보기"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3H3v6M15 3h6v6M9 21H3v-6M15 21h6v-6"/></svg>확대</button>
     </div>
-    <div class="journey" data-ig="journey">
+    <div class="journey" id="journeyChart" data-ig="journey">
       <svg class="journey-svg-h" viewBox="0 0 1000 68" preserveAspectRatio="none" aria-hidden="true">
         <path class="j-path-soft" d="M24 34 H976"/>
         <path class="j-path" d="M125 34 H875" pathLength="100"/>
@@ -951,6 +1139,7 @@
         </li>
       </ol>
     </div>
+    <p class="ig-src"><b>근거 · 출처:</b> 포트폴리오 4개 섹션(문제·가이드·3단계 계획·성공 모습)으로 이어지는 SB7 구조 — 모든 수치는 1차 기록(Gmail·Drive·산출물) 확인분.</p>
   </section>
 
   <!-- 01 PROBLEM -->
@@ -994,11 +1183,13 @@
     <p class="guide-empathy">주최 측이 정한 <b>운영 가이드·일정·행정 절차를 정확히 지키고</b>, 기관이 원하는 <b>강의자료 양식과 교수법(이론·실습·프로젝트·코칭 비중)에 최대한 유연하게 맞춰 드립니다.</b> 제 커리큘럼만 고집하기보다 기관의 과정 운영을 먼저 이해하고, 그 틀 안에서 가장 좋은 결과가 나오도록 설계합니다. 그래서 공공·국책·대학·액셀러레이터 등 <b>다수의 기관이 다음 기수에도 강의와 멘토링을 반복적으로 다시 찾아 주십니다.</b> 한 번 쓰고 끝나는 강사가 아니라, 담당자님이 가장 편하고 믿음직하게 맡길 수 있는 실무 파트너로 남겠습니다. <b>퍼포먼스 마케팅·ROAS 개선·광고 효율 개선 컨설팅</b>도 같은 원칙으로 합니다.</p>
     <div class="guide-line"><span class="g-first">외국계 사모펀드 모건스탠리 한국오피스가 선택한 마케터·비즈니스 실전 전문가</span> — IGM세계경영연구원 2회 초청(Scale up CEO Club · 선진 Young MBA) · 서울대 창업지원센터 · CJ 주강사 · 3M · LG유플러스 · OpenAI·카카오벤처스 후원 해커톤 1등 방법론 적용</div>
 
-    <div class="ig-block loop-block" data-ig="loop" aria-labelledby="loop-title">
-      <div class="ig-head">
+    <div class="ig-block loop-block" id="loopChart" data-ig="loop" aria-labelledby="loop-title">
+      <div class="ig-head has-zoom">
         <span class="ig-kicker">INFOGRAPHIC 07 · VIRTUOUS CYCLE (FLYWHEEL)</span>
         <h3 class="ig-title" id="loop-title">선순환 루프 — 한 번의 강의가 다음 초청을 만드는 4단계 순환</h3>
         <p class="ig-sub">현장 문제 진단에서 성과·레퍼런스 축적, 기관 재초청까지 — 다시 ①로 돌아오는 선순환 구조로 일합니다. 반복 초청이 가장 확실한 검증입니다.</p>
+        <p class="ig-hint">단계에 마우스를 올리면 순환 흐름이 강조됩니다.</p>
+        <button class="zoom-btn" type="button" data-zoom-target="#loopChart" data-zoom-title="선순환 루프 — 한 번의 강의가 다음 초청을 만드는 4단계 순환" aria-label="선순환 루프 차트 크게 보기"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3H3v6M15 3h6v6M9 21H3v-6M15 21h6v-6"/></svg>확대</button>
       </div>
       <div class="loop-wrap">
         <div class="loop-svg-box">
@@ -1072,46 +1263,99 @@
           <li style="--d:350ms"><b>현대홈쇼핑 H-Academy</b><em>1기 · 2기</em><span>2026.10 1기 → 2027.01~02 MD(상품기획) &amp; 바잉 2기 — 차기 기수로 확장</span></li>
         </ul>
       </div>
+      <p class="ig-src"><b>근거 · 출처:</b> 반복 초청 6곳 — 인포뱅크 아이엑셀 3년 연속(2024~2026) · 서울창조경제혁신센터 3년+ 연속(2023~2026) · IGM 2회 초청 · 서울대 창업지원센터 2년 연속 · (주)하이테커 5기수+ 연속 · 현대홈쇼핑 H-Academy 1기 → 2기.</p>
     </div>
 
-    <div class="ig-block mx-block" data-ig="matrix" aria-labelledby="mx-title">
-      <div class="ig-head">
-        <span class="ig-kicker">INFOGRAPHIC 08 · POSITIONING MATRIX</span>
-        <h3 class="ig-title" id="mx-title">포지셔닝 2×2 — <span class="hl">현장 실전 × 장기·반복 초청</span> 영역에 서 있는 강사</h3>
-        <p class="ig-sub">가로축은 ‘이론·개념 강의 ↔ 현장 실전·산출물 구축’, 세로축은 ‘단발 특강·자문 ↔ 장기 부트캠프·반복 초청’입니다. 네 칸 모두 실제 수행 기록으로 채웠습니다.</p>
+    <div class="ig-block bn-block" data-ig="bignum" aria-labelledby="bn-title">
+      <div class="ig-head has-zoom">
+        <span class="ig-kicker">INFOGRAPHIC 10 · BIG NUMBER</span>
+        <h3 class="ig-title" id="bn-title">큰 숫자 3개 — <span class="em-red">컨설팅 300개사+ · 누적 수강생 1,000명+ · 같은 기관 3년 연속</span></h3>
+        <p class="ig-sub">베인 보고서식 Big Number로, 포트폴리오 전체에서 같은 기준으로 센 실측 숫자만 담았습니다.</p>
+        <p class="ig-hint">숫자 카드에 마우스를 올리면 강조됩니다 — 확대 버튼으로 크게 볼 수 있습니다.</p>
+        <button class="zoom-btn" type="button" data-zoom-target="#bignumChart" data-zoom-title="큰 숫자 3개 — 300개사+ · 1,000명+ · 3년 연속" aria-label="Big Number 3단 KPI 크게 보기"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3H3v6M15 3h6v6M9 21H3v-6M15 21h6v-6"/></svg>확대</button>
       </div>
-      <div class="mx-wrap">
-        <div class="mx">
-          <div class="mx-y" aria-hidden="true"><span>장기 · 반복 초청</span><span>단발 특강 · 자문</span></div>
-          <div class="mx-right">
-            <div class="mx-area">
-              <div class="mx-q">
-                <span class="mx-q-axis"><i aria-hidden="true"></i>장기 · 이론</span>
-                <b>개념 중심 장기 과정</b>
-                <ul><li>교재·이론 위주 커리큘럼</li><li>수강생 산출물은 과정 종료 후 과제로</li></ul>
-              </div>
-              <div class="mx-q lead">
-                <span class="mx-pin">박기정 포지션</span>
-                <span class="mx-q-axis"><i aria-hidden="true"></i>장기 · 현장 실전</span>
-                <b>실전 구축 + 반복 초청</b>
-                <ul><li>CJ K-뉴딜 AX Native 1기(대전) 주강사 — 52일·415시간, 6개 팀 전원 배포</li><li>인포뱅크 아이엑셀 3년 연속(2024~2026) TIPS·배치 멘토링 · 서울대 창업지원센터 2년 연속 운영 총괄</li><li>현대홈쇼핑 H-Academy 1기 → MD &amp; 바잉 2기로 차기 기수 확장</li></ul>
-              </div>
-              <div class="mx-q">
-                <span class="mx-q-axis"><i aria-hidden="true"></i>단발 · 이론</span>
-                <b>개념 특강·세미나</b>
-                <ul><li>트렌드·개념 전달 중심 1회 강연</li><li>기관 양식·행정 절차는 강사 재량</li></ul>
-              </div>
-              <div class="mx-q">
-                <span class="mx-q-axis"><i aria-hidden="true"></i>단발 · 현장 실전</span>
-                <b>프로젝트 워크숍·자문</b>
-                <ul><li>LG유플러스 3개 사업단 3일·23시간 BO/PO 워크숍</li><li>3M 공식대리점 33개 중 11개 4개월 컨설팅 · 퓨처플레이 인수 서비스 태니지먼트 온라인마케팅 컨설팅</li></ul>
-              </div>
-            </div>
-            <div class="mx-x" aria-hidden="true"><span>← 이론 · 개념 강의</span><span>현장 실전 · 산출물 구축 →</span></div>
+      <div class="bn" id="bignumChart">
+        <div class="bn-grid">
+          <div class="bn-cell">
+            <span class="bn-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-5h6v5"/><path d="M9 10h.01M15 10h.01"/></svg></span>
+            <b class="bn-num">300개사+</b>
+            <span class="bn-lbl">스타트업·기업 컨설팅·자문</span>
+          </div>
+          <div class="bn-cell">
+            <span class="bn-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></span>
+            <b class="bn-num">1,000명+</b>
+            <span class="bn-lbl">누적 수강생·멘토링</span>
+          </div>
+          <div class="bn-cell">
+            <span class="bn-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></span>
+            <b class="bn-num">3년 연속</b>
+            <span class="bn-lbl">같은 기관 반복 재초청 (인포뱅크·서울창경 등)</span>
           </div>
         </div>
-        <p class="mx-cap">※ 우상단(베인 레드)이 이 포트폴리오의 핵심 영역입니다. 네 칸의 사례는 Gmail·Drive·산출물 1차 기록으로 확인된 범위만 적었고, 비용·개인정보 관련 수치는 넣지 않았습니다.</p>
       </div>
+      <p class="ig-src"><b>근거 · 출처:</b> 케이마케팅컴퍼니·마켓핏랩 — 컨설팅 300개사+ · 누적 강의 수강생 1,000명+ · 인포뱅크 아이엑셀 3년 연속(2024~2026) · 서울창조경제혁신센터 3년+ 연속(2023~2026).</p>
+    </div>
+
+    <div class="ig-block mx-block bub-block" id="bubbleBlock" data-ig="matrix" aria-labelledby="mx-title">
+      <div class="ig-head has-zoom">
+        <span class="ig-kicker">INFOGRAPHIC 08 · POSITIONING MATRIX</span>
+        <h3 class="ig-title" id="mx-title">포지셔닝 버블 2×2 — <span class="hl">AI·데이터로 직접 결과물을 만들고 매출·수익까지 연결하는 자리</span></h3>
+        <p class="ig-sub">가로축은 ‘AI·데이터로 직접 결과물을 만드나?’, 세로축은 ‘매출·수익까지 연결하나?’입니다. 비교군 버블은 라벤더·퍼플·플럼, 우상단 박기정 버블만 베인 레드입니다.</p>
+        <p class="ig-hint">점·버블에 마우스를 올리거나 눌러 보세요 — 각 포지션을 한 줄로 설명합니다.</p>
+        <button class="zoom-btn" type="button" data-zoom-target="#bubbleChart" data-zoom-title="포지셔닝 버블 2×2 — AI·데이터로 직접 결과물을 만드나? × 매출·수익까지 연결하나?" aria-label="포지셔닝 버블 2×2 차트 크게 보기"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3H3v6M15 3h6v6M9 21H3v-6M15 21h6v-6"/></svg>확대</button>
+      </div>
+      <div class="bub-chart" id="bubbleChart">
+        <div class="bub only-desktop" role="group" aria-label="버블 2×2 포지셔닝 매트릭스 — 가로축 AI·데이터로 직접 결과물을 만드나?, 세로축 매출·수익까지 연결하나?">
+          <div class="bub-top"><span class="bub-ycap">세로축 ↑ 높음 · 고객·가격·전환 설계까지</span></div>
+          <div class="bub-frame">
+            <div class="bub-yaxis" aria-hidden="true"><span class="bub-ytitle">세로축 · 매출·수익까지 연결하나?</span></div>
+            <div class="bub-field">
+              <div class="bub-zones" aria-hidden="true">
+                <div class="bub-zone bub-z-tl"><b class="bz-name">경영·마케팅 이론형</b><span class="bz-desc">사업 얘기는 좋은데 직접 못 만듦</span></div>
+                <div class="bub-zone bub-z-tr lead"><b class="bz-name">AI로 만들어서 매출까지 연결</b><span class="bz-desc">박기정 · 둘 다 되는 자리</span></div>
+                <div class="bub-zone bub-z-bl"><b class="bz-name">이론·소개형</b><span class="bz-desc">이론만 설명</span></div>
+                <div class="bub-zone bub-z-br"><b class="bz-name">AI·코딩 기능형</b><span class="bz-desc">잘 만드는데 어디에 써서 돈 벌지 모름</span></div>
+              </div>
+              <button class="bub-dot c-plum" type="button" style="--x:30%;--y:33%;--s:92px" data-tip="경영·마케팅 이론형 — 사업 얘기는 좋은데 직접 못 만듦" aria-label="경영·마케팅 이론형 — 사업 얘기는 좋은데 직접 못 만듦">경영·마케팅 이론</button>
+              <button class="bub-dot c-plum" type="button" style="--x:13%;--y:41%;--s:66px" data-tip="경영·마케팅 이론형 — 경영·마케팅 이론만 설명" aria-label="경영·마케팅 이론형 — 경영·마케팅 이론만 설명">경영 이론</button>
+              <button class="bub-dot c-purple" type="button" style="--x:66%;--y:62%;--s:92px" data-tip="AI·코딩 기능형 — 잘 만드는데 어디에 써서 돈 벌지 모름" aria-label="AI·코딩 기능형 — 잘 만드는데 어디에 써서 돈 벌지 모름">AI·코딩 기능</button>
+              <button class="bub-dot c-purple" type="button" style="--x:84%;--y:76%;--s:66px" data-tip="AI·코딩 기능형 — 기능·툴 사용법만" aria-label="AI·코딩 기능형 — 기능·툴 사용법만">기능 특강</button>
+              <button class="bub-dot c-lav" type="button" style="--x:26%;--y:69%;--s:92px" data-tip="이론·소개형 — 이론만 설명" aria-label="이론·소개형 — 이론만 설명">이론·소개</button>
+              <button class="bub-dot c-lav" type="button" style="--x:41%;--y:83%;--s:66px" data-tip="이론·소개형 — 이론만 소개" aria-label="이론·소개형 — 이론만 소개">소개형</button>
+              <button class="bub-dot me" type="button" style="--x:73%;--y:34%;--s:118px" data-tip="박기정 — AI로 만들어서 매출까지 연결 · 둘 다 되는 자리" aria-label="박기정 — AI로 만들어서 매출까지 연결 · 둘 다 되는 자리">박기정</button>
+              <div class="bub-tip" role="status" aria-live="polite"></div>
+            </div>
+          </div>
+          <div class="bub-bot"><span class="bub-ycap">세로축 ↓ 낮음 · 기능·툴 사용법만</span></div>
+          <div class="bub-xaxis">
+            <div class="bub-xtitle">가로축 · AI·데이터로 직접 결과물을 만드나?</div>
+            <div class="bub-xends"><span>← 낮음 · 설명·이론</span><span>높음 · 대시보드·자동화 완성 →</span></div>
+          </div>
+          <ul class="bub-legend">
+            <li><i class="lg-me"></i>박기정 — 둘 다 되는 자리</li>
+            <li><i class="lg-plum"></i>경영·마케팅 이론형</li>
+            <li><i class="lg-purple"></i>AI·코딩 기능형</li>
+            <li><i class="lg-lav"></i>이론·소개형</li>
+          </ul>
+        </div>
+        <div class="bub-m only-mobile">
+          <div class="bub-mcard lead"><span class="bub-mk">박기정 · 둘 다 되는 자리</span><b>AI로 만들어서 매출까지 연결</b><span class="bub-mdesc">AI·데이터로 직접 결과물을 만들고, 매출·수익까지 연결합니다.</span></div>
+          <div class="bub-mcard"><b>경영·마케팅 이론형</b><span class="bub-mdesc">사업 얘기는 좋은데 직접 못 만듦</span></div>
+          <div class="bub-mcard"><b>AI·코딩 기능형</b><span class="bub-mdesc">잘 만드는데 어디에 써서 돈 벌지 모름</span></div>
+          <div class="bub-mcard"><b>이론·소개형</b><span class="bub-mdesc">이론만 설명</span></div>
+          <div class="bub-maxis">
+            <p><b>가로축 · AI·데이터로 직접 결과물을 만드나?</b>← 낮음 · 설명·이론 / 높음 · 대시보드·자동화 완성 →</p>
+            <p><b>세로축 · 매출·수익까지 연결하나?</b>↓ 낮음 · 기능·툴 사용법만 / 높음 · 고객·가격·전환 설계까지 ↑</p>
+          </div>
+          <ul class="bub-legend">
+            <li><i class="lg-me"></i>박기정</li>
+            <li><i class="lg-plum"></i>경영·마케팅 이론형</li>
+            <li><i class="lg-purple"></i>AI·코딩 기능형</li>
+            <li><i class="lg-lav"></i>이론·소개형</li>
+          </ul>
+        </div>
+      </div>
+      <p class="ig-src"><b>근거 · 출처:</b> 포트폴리오 1차 기록(Gmail·Drive·산출물) 확인분 — AI·데이터 직접 구축(CJ K-뉴딜 6개 팀 배포·3M 실데이터 AI 프로젝트 자체 구축) · 매출·전환 연결(3M 공식대리점 33개 중 11개·LG유플러스 3개 사업단·모건스탠리 PE 자문).</p>
     </div>
 
     <div class="tier">
@@ -1176,11 +1420,63 @@
       <p>OpenAI·카카오벤처스 후원 해커톤 1등 · GitHub ★6,460+ 한국발 오픈소스 방법론(우로보로스)을 비개발자 수업·현업 자동화에 적용하고 있습니다. AI가 먼저 질문해 목표를 명확히 잡고, 만들고, 스스로 검사하는 구조입니다.</p>
     </div>
 
+    <div class="ig-block dot-block" data-ig="dotgrid" aria-labelledby="dg-title">
+      <div class="ig-head has-zoom">
+        <span class="ig-kicker">INFOGRAPHIC 11 · 12 INSTITUTIONS</span>
+        <h3 class="ig-title" id="dg-title">12개 기관 도트 그리드 — 점 하나가 기관 하나 (반복 재초청 6 · 주요 자문·기업 4 · 생태계·대학 2)</h3>
+        <p class="ig-sub">베인 보고서식 도트 그리드로, 포트폴리오 1차 기록에서 확인된 12개 기관을 1점 = 1기관으로 매핑했습니다.</p>
+        <p class="ig-hint">점에 마우스를 올리거나 눌러 보세요 — 연결된 점은 누르면 기관 상세가 열립니다.</p>
+        <button class="zoom-btn" type="button" data-zoom-target="#dotgridChart" data-zoom-title="12개 기관 도트 그리드 — 1점 = 1기관" aria-label="12개 기관 도트 그리드 크게 보기"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3H3v6M15 3h6v6M9 21H3v-6M15 21h6v-6"/></svg>확대</button>
+      </div>
+      <div class="dg-chart" id="dotgridChart">
+        <div class="dg only-desktop">
+          <div class="dg-grid" role="group" aria-label="12개 기관 도트 그리드 — 1점 = 1기관">
+            <button class="dg-dot dg-red" type="button" data-name="인포뱅크 아이엑셀 (iAccel)" data-role="TIPS·배치 멘토링 3년 연속 (2024~2026)" data-org-link="iaccel" aria-label="인포뱅크 아이엑셀 (iAccel) — TIPS·배치 멘토링 3년 연속 (2024~2026)"></button>
+            <button class="dg-dot dg-red" type="button" data-name="서울창조경제혁신센터" data-role="스타트업빌리지 S클래스 3년+ 연속 (2023~2026)" data-org-link="seoulccei" aria-label="서울창조경제혁신센터 — 스타트업빌리지 S클래스 3년+ 연속 (2023~2026)"></button>
+            <button class="dg-dot dg-red" type="button" data-name="IGM세계경영연구원" data-role="Scale up CEO Club·선진 Young MBA 2회 초청" aria-label="IGM세계경영연구원 — Scale up CEO Club·선진 Young MBA 2회 초청"></button>
+            <button class="dg-dot dg-red" type="button" data-name="서울대 창업지원센터" data-role="AI Market Fit·AI Growth Lab 운영 총괄 2년 연속" data-org-link="snu" aria-label="서울대 창업지원센터 — AI Market Fit·AI Growth Lab 운영 총괄 2년 연속"></button>
+            <button class="dg-dot dg-red" type="button" data-name="(주)하이테커" data-role="5기수+ 연속 협업 — 운영 파트너" aria-label="(주)하이테커 — 5기수+ 연속 협업 — 운영 파트너"></button>
+            <button class="dg-dot dg-red" type="button" data-name="현대홈쇼핑 H-Academy" data-role="1기 → MD·바잉 2기 차기 기수 재초청" aria-label="현대홈쇼핑 H-Academy — 1기 → MD·바잉 2기 차기 기수 재초청"></button>
+            <button class="dg-dot dg-purple" type="button" data-name="외국계 사모펀드 모건스탠리 PE" data-role="온라인 이커머스 전략·인수대상회사 실사·KPI 자문" data-org-link="mspe" aria-label="외국계 사모펀드 모건스탠리 PE — 온라인 이커머스 전략·인수대상회사 실사·KPI 자문"></button>
+            <button class="dg-dot dg-purple" type="button" data-name="퓨처플레이" data-role="인수 서비스 태니지먼트 온라인마케팅 컨설팅 담당" data-org-link="futureplay" aria-label="퓨처플레이 — 인수 서비스 태니지먼트 온라인마케팅 컨설팅 담당"></button>
+            <button class="dg-dot dg-purple" type="button" data-name="CJ올리브네트웍스 K-뉴딜 아카데미" data-role="AX Native 1기(대전) 주강사 · 52일·415시간" aria-label="CJ올리브네트웍스 K-뉴딜 아카데미 — AX Native 1기(대전) 주강사 · 52일·415시간"></button>
+            <button class="dg-dot dg-purple" type="button" data-name="LG유플러스" data-role="미디어·AI·디지털 3개 사업단 BO/PO 워크숍 · 3일·23시간" aria-label="LG유플러스 — 미디어·AI·디지털 3개 사업단 BO/PO 워크숍 · 3일·23시간"></button>
+            <button class="dg-dot dg-lav" type="button" data-name="강원창조경제혁신센터" data-role="생활문화혁신지원사업 발표평가 심사위원·멘토" data-org-link="gangwonccei" aria-label="강원창조경제혁신센터 — 생활문화혁신지원사업 발표평가 심사위원·멘토"></button>
+            <button class="dg-dot dg-lav" type="button" data-name="홍릉 AI바이오센터" data-role="GRaND-K 창업학교 공통교육 2회 특강" data-org-link="hongneung" aria-label="홍릉 AI바이오센터 — GRaND-K 창업학교 공통교육 2회 특강"></button>
+          </div>
+          <div class="dg-side">
+            <ul class="dg-legend">
+              <li><i class="lg-red"></i><span><em>6곳</em> 반복·다년 재초청 (인포뱅크·서울창경·IGM·서울대·하이테커·현대홈쇼핑)</span></li>
+              <li><i class="lg-purple"></i><span><em>4곳</em> 주요 자문·기업 (모건스탠리 PE·퓨처플레이·CJ·LG유플러스)</span></li>
+              <li><i class="lg-lav"></i><span><em>2곳</em> 생태계·대학·연구 기관 (강원창조경제혁신센터·홍릉 AI바이오센터)</span></li>
+            </ul>
+            <p class="dg-read" aria-live="polite"><b>점에 마우스를 올리거나 눌러 보세요</b><span>점 하나가 기관 하나 — 합계 12개 기관</span></p>
+          </div>
+        </div>
+        <ol class="dg-list only-mobile">
+          <li class="dg-item"><button class="dg-card" type="button" data-name="인포뱅크 아이엑셀 (iAccel)" data-role="TIPS·배치 멘토링 3년 연속 (2024~2026)" data-org-link="iaccel"><i class="dg-sw dg-red" aria-hidden="true"></i><div><b>인포뱅크 아이엑셀 (iAccel)</b><em>TIPS·배치 멘토링 3년 연속 (2024~2026)</em></div><span class="dg-go" aria-hidden="true">↗</span></button></li>
+          <li class="dg-item"><button class="dg-card" type="button" data-name="서울창조경제혁신센터" data-role="스타트업빌리지 S클래스 3년+ 연속 (2023~2026)" data-org-link="seoulccei"><i class="dg-sw dg-red" aria-hidden="true"></i><div><b>서울창조경제혁신센터</b><em>스타트업빌리지 S클래스 3년+ 연속 (2023~2026)</em></div><span class="dg-go" aria-hidden="true">↗</span></button></li>
+          <li class="dg-item"><div class="dg-card is-static"><i class="dg-sw dg-red" aria-hidden="true"></i><div><b>IGM세계경영연구원</b><em>Scale up CEO Club·선진 Young MBA 2회 초청</em></div></div></li>
+          <li class="dg-item"><button class="dg-card" type="button" data-name="서울대 창업지원센터" data-role="AI Market Fit·AI Growth Lab 운영 총괄 2년 연속" data-org-link="snu"><i class="dg-sw dg-red" aria-hidden="true"></i><div><b>서울대 창업지원센터</b><em>AI Market Fit·AI Growth Lab 운영 총괄 2년 연속</em></div><span class="dg-go" aria-hidden="true">↗</span></button></li>
+          <li class="dg-item"><div class="dg-card is-static"><i class="dg-sw dg-red" aria-hidden="true"></i><div><b>(주)하이테커</b><em>5기수+ 연속 협업 — 운영 파트너</em></div></div></li>
+          <li class="dg-item"><div class="dg-card is-static"><i class="dg-sw dg-red" aria-hidden="true"></i><div><b>현대홈쇼핑 H-Academy</b><em>1기 → MD·바잉 2기 차기 기수 재초청</em></div></div></li>
+          <li class="dg-item"><button class="dg-card" type="button" data-name="외국계 사모펀드 모건스탠리 PE" data-role="온라인 이커머스 전략·인수대상회사 실사·KPI 자문" data-org-link="mspe"><i class="dg-sw dg-purple" aria-hidden="true"></i><div><b>외국계 사모펀드 모건스탠리 PE</b><em>온라인 이커머스 전략·인수대상회사 실사·KPI 자문</em></div><span class="dg-go" aria-hidden="true">↗</span></button></li>
+          <li class="dg-item"><button class="dg-card" type="button" data-name="퓨처플레이" data-role="인수 서비스 태니지먼트 온라인마케팅 컨설팅 담당" data-org-link="futureplay"><i class="dg-sw dg-purple" aria-hidden="true"></i><div><b>퓨처플레이</b><em>인수 서비스 태니지먼트 온라인마케팅 컨설팅 담당</em></div><span class="dg-go" aria-hidden="true">↗</span></button></li>
+          <li class="dg-item"><div class="dg-card is-static"><i class="dg-sw dg-purple" aria-hidden="true"></i><div><b>CJ올리브네트웍스 K-뉴딜 아카데미</b><em>AX Native 1기(대전) 주강사 · 52일·415시간</em></div></div></li>
+          <li class="dg-item"><div class="dg-card is-static"><i class="dg-sw dg-purple" aria-hidden="true"></i><div><b>LG유플러스</b><em>미디어·AI·디지털 3개 사업단 BO/PO 워크숍 · 3일·23시간</em></div></div></li>
+          <li class="dg-item"><button class="dg-card" type="button" data-name="강원창조경제혁신센터" data-role="생활문화혁신지원사업 발표평가 심사위원·멘토" data-org-link="gangwonccei"><i class="dg-sw dg-lav" aria-hidden="true"></i><div><b>강원창조경제혁신센터</b><em>생활문화혁신지원사업 발표평가 심사위원·멘토</em></div><span class="dg-go" aria-hidden="true">↗</span></button></li>
+          <li class="dg-item"><button class="dg-card" type="button" data-name="홍릉 AI바이오센터" data-role="GRaND-K 창업학교 공통교육 2회 특강" data-org-link="hongneung"><i class="dg-sw dg-lav" aria-hidden="true"></i><div><b>홍릉 AI바이오센터</b><em>GRaND-K 창업학교 공통교육 2회 특강</em></div><span class="dg-go" aria-hidden="true">↗</span></button></li>
+        </ol>
+      </div>
+      <p class="ig-src"><b>근거 · 출처:</b> 각 기관 명단·역할은 포트폴리오 1차 기록(계약·메일·산출물) 확인분 — 점을 누르면 기관 상세 모달이 열립니다.</p>
+    </div>
+
     <div class="ig-block eco-hub" data-ig="eco" aria-labelledby="eco-title">
       <div class="ig-head">
         <span class="ig-kicker">INFOGRAPHIC 06 · INSTITUTION DIRECTORY</span>
         <h3 class="ig-title" id="eco-title">기관·액셀러레이터 12곳 — 카드를 누르면 상세가 열립니다</h3>
         <p class="ig-sub">실측 확인 기관·액셀러레이터 6곳과 글로벌 투자사·VC·AC 멘토·자문 6곳, 총 12곳. 기존 기관 상세 모달과 바로 연결됩니다.</p>
+        <p class="ig-hint">기관 카드를 누르면 기관 상세 모달이 열립니다.</p>
       </div>
       <div class="eco-dir">
         <div class="eco-col">
@@ -1207,6 +1503,7 @@
         </div>
       </div>
       <p class="ig-cap">※ 기관 카드를 누르거나 키보드 Enter로 상세 모달을 엽니다. ESC·배경 클릭·닫기 버튼으로 닫힙니다. 상세 내용은 실제 기록으로 확인된 범위만 표시합니다.</p>
+      <p class="ig-src"><b>근거 · 출처:</b> 각 기관의 소개·사업·박기정 멘토링·특강 이력은 포트폴리오 1차 기록(Gmail·Drive·Slides·Sheets)과 공식 홈페이지로 확인된 범위만 표시합니다.</p>
     </div>
 
     <div class="voice-head">
@@ -1252,11 +1549,13 @@
       </div>
     </div>
 
-    <div class="ig-block trk-block" data-ig="tracks" aria-labelledby="trk-title">
-      <div class="ig-head">
+    <div class="ig-block trk-block" id="tracksChart" data-ig="tracks" aria-labelledby="trk-title">
+      <div class="ig-head has-zoom">
         <span class="ig-kicker">INFOGRAPHIC 04 · TRACK ARCHITECTURE</span>
         <h3 class="ig-title" id="trk-title">강의 트랙 TR1–TR5 아키텍처 — <span class="hl">기초 → 실습 → 프로젝트 → 사업화·발표</span></h3>
         <p class="ig-sub">다섯 트랙 모두 실제 운영한 과정과 현장 기록만으로 구성했습니다. 트랙에 마우스를 올리거나 포커스하면 흐름이 강조됩니다.</p>
+        <p class="ig-hint">트랙에 마우스를 올리거나 포커스하면 흐름이 강조됩니다.</p>
+        <button class="zoom-btn" type="button" data-zoom-target="#tracksChart" data-zoom-title="강의 트랙 TR1–TR5 아키텍처 — 기초 → 실습 → 프로젝트 → 사업화·발표" aria-label="강의 트랙 아키텍처 차트 크게 보기"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3H3v6M15 3h6v6M9 21H3v-6M15 21h6v-6"/></svg>확대</button>
       </div>
       <div class="trk-list">
       <article class="trk">
@@ -1290,6 +1589,7 @@
         </ol>
       </article>
       </div>
+      <p class="ig-src"><b>근거 · 출처:</b> TR1 CJ K-뉴딜 AX Native 1기(대전 52일·415시간) · TR2 LG유플러스 3개 사업단 3일·23시간 · TR3 3M 공식대리점 33개 중 11개·모건스탠리 PE 자문 · TR4 서울대 창업지원센터·IGM 2회 초청 · TR5 3M 실데이터 AI 프로젝트 자체 구축.</p>
     </div>
   </section>
 
@@ -1471,11 +1771,103 @@
 
     </div>
 
-    <div class="ig-block capm-block" data-ig="capmatrix" aria-labelledby="capm-title">
-      <div class="ig-head">
+    <div class="ig-block db-block" data-ig="dumbbell" aria-labelledby="db-title">
+      <div class="ig-head has-zoom">
+        <span class="ig-kicker">INFOGRAPHIC 12 · BEFORE → AFTER</span>
+        <h3 class="ig-title" id="db-title">실측 전 → 후 — <span class="em-red">컨설팅·과정으로 바뀐 숫자만</span></h3>
+        <p class="ig-sub">라벤더 점은 전(기준선), 베인 레드 점은 후(실측 달성)입니다. 기준 100을 100으로 둔 지수 한눈금 위에 세 줄을 놓았습니다.</p>
+        <p class="ig-hint">점에 마우스를 올리면 수치가 보입니다 — 확대 버튼으로 크게 볼 수 있습니다.</p>
+        <button class="zoom-btn" type="button" data-zoom-target="#dumbbellChart" data-zoom-title="실측 전 → 후 — 3M VIP 재구매 매출 · 3M 평균 구매가 · CJ 배포 팀" aria-label="실측 전→후 덤벨 차트 크게 보기"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3H3v6M15 3h6v6M9 21H3v-6M15 21h6v-6"/></svg>확대</button>
+      </div>
+      <div class="db" id="dumbbellChart">
+        <ol class="db-rows only-desktop">
+          <li class="db-row">
+            <div class="db-info"><b>3M 공식대리점 · VIP 재구매 매출</b><span>기준 100(컨설팅 전) → 320(4개월 후) · 3.2배</span></div>
+            <svg class="db-svg" viewBox="0 0 600 92" role="img" aria-label="3M VIP 재구매 매출: 기준 100에서 4개월 후 320, 3.2배">
+              <line class="db-base" x1="30" y1="56" x2="570" y2="56"/>
+              <line class="db-link" x1="165" y1="56" x2="462" y2="56"/>
+              <circle class="db-before" cx="165" cy="56" r="9"><title>3M 공식대리점 · VIP 재구매 매출 · 컨설팅 전 100</title></circle>
+              <circle class="db-after" cx="462" cy="56" r="11"><title>3M 공식대리점 · VIP 재구매 매출 · 4개월 후 · 3.2배 320</title></circle>
+              <text class="db-txt-b" x="152" y="37" text-anchor="end">100</text>
+              <text class="db-sub" x="152" y="84" text-anchor="end">컨설팅 전</text>
+              <text class="db-txt-a" x="478" y="39" text-anchor="start">320</text>
+              <text class="db-sub" x="478" y="84" text-anchor="start">4개월 후 · 3.2배</text>
+            </svg>
+          </li>
+          <li class="db-row">
+            <div class="db-info"><b>3M 공식대리점 · 평균 구매가</b><span>기준 100(컨설팅 전) → 133(최종보고) · +33%</span></div>
+            <svg class="db-svg" viewBox="0 0 600 92" role="img" aria-label="3M 평균 구매가: 기준 100에서 최종보고 133, +33%">
+              <line class="db-base" x1="30" y1="56" x2="570" y2="56"/>
+              <line class="db-link" x1="165" y1="56" x2="209.6" y2="56"/>
+              <circle class="db-before" cx="165" cy="56" r="9"><title>3M 공식대리점 · 평균 구매가 · 컨설팅 전 100</title></circle>
+              <circle class="db-after" cx="209.6" cy="56" r="11"><title>3M 공식대리점 · 평균 구매가 · 최종보고 · +33% 133</title></circle>
+              <text class="db-txt-b" x="152" y="37" text-anchor="end">100</text>
+              <text class="db-sub" x="152" y="84" text-anchor="end">컨설팅 전</text>
+              <text class="db-txt-a" x="225.6" y="39" text-anchor="start">133</text>
+              <text class="db-sub" x="225.6" y="84" text-anchor="start">최종보고 · +33%</text>
+            </svg>
+          </li>
+          <li class="db-row">
+            <div class="db-info"><b>CJ K-뉴딜 1기 · 실전 배포 팀</b><span>시작 0팀 → 6개 팀 전원 배포(100%) · 중도 유지율 96.3%, 27명 중 26명</span></div>
+            <svg class="db-svg" viewBox="0 0 600 92" role="img" aria-label="CJ K-뉴딜 1기 실전 배포 팀: 시작 0팀에서 6개 팀 전원 배포, 중도 유지율 96.3%">
+              <line class="db-base" x1="30" y1="56" x2="570" y2="56"/>
+              <line class="db-link" x1="30" y1="56" x2="165" y2="56"/>
+              <circle class="db-before" cx="30" cy="56" r="9"><title>CJ K-뉴딜 1기 · 실전 배포 팀 · 시작 0팀 0팀</title></circle>
+              <circle class="db-after" cx="165" cy="56" r="11"><title>CJ K-뉴딜 1기 · 실전 배포 팀 · 100% · 중도 유지율 96.3% 6개 팀 전원 배포</title></circle>
+              <text class="db-txt-b" x="8" y="37" text-anchor="start">0팀</text>
+              <text class="db-sub" x="8" y="84" text-anchor="start">시작 0팀</text>
+              <text class="db-txt-a" x="181" y="39" text-anchor="start">6개 팀 전원 배포</text>
+              <text class="db-sub" x="181" y="84" text-anchor="start">100% · 중도 유지율 96.3%</text>
+            </svg>
+          </li>
+        </ol>
+        <div class="db-axis only-desktop">
+          <span class="db-axis-note">눈금 = 기준 100을 100으로 둔 지수<br>CJ 배포 팀은 100 = 6개 팀 전원 배포(100%)</span>
+          <svg viewBox="0 0 600 34" aria-hidden="true">
+            <line class="db-base" x1="30" y1="6" x2="570" y2="6"/>
+            <line class="db-tick" x1="30" y1="2" x2="30" y2="11"/>
+            <line class="db-tick" x1="165" y1="2" x2="165" y2="11"/>
+            <line class="db-tick" x1="300" y1="2" x2="300" y2="11"/>
+            <line class="db-tick" x1="435" y1="2" x2="435" y2="11"/>
+            <line class="db-tick" x1="570" y1="2" x2="570" y2="11"/>
+            <text class="db-tick-txt" x="30" y="27" text-anchor="middle">0</text>
+            <text class="db-tick-txt" x="165" y="27" text-anchor="middle">100</text>
+            <text class="db-tick-txt" x="300" y="27" text-anchor="middle">200</text>
+            <text class="db-tick-txt" x="435" y="27" text-anchor="middle">300</text>
+            <text class="db-tick-txt" x="570" y="27" text-anchor="middle">400</text>
+          </svg>
+        </div>
+        <ol class="db-cards only-mobile">
+          <li class="db-card">
+            <b>3M 공식대리점 · VIP 재구매 매출</b>
+            <div class="db-nums"><span class="db-v-b">기준 100</span><i class="db-arr" aria-hidden="true">→</i><span class="db-v-a">320</span><em class="db-chip">3.2배</em></div>
+            <div class="db-mini" aria-hidden="true" style="--b:31.25%;--a:100%"><span class="db-mini-fill"></span><span class="db-mini-dot db-mini-b"></span><span class="db-mini-dot db-mini-a"></span></div>
+            <p class="db-cnote">컨설팅 전 100 → 4개월 후 320 (6월 7.46 → 9월 23.85백만 원)</p>
+          </li>
+          <li class="db-card">
+            <b>3M 공식대리점 · 평균 구매가</b>
+            <div class="db-nums"><span class="db-v-b">기준 100</span><i class="db-arr" aria-hidden="true">→</i><span class="db-v-a">133</span><em class="db-chip">+33%</em></div>
+            <div class="db-mini" aria-hidden="true" style="--b:75.19%;--a:100%"><span class="db-mini-fill"></span><span class="db-mini-dot db-mini-b"></span><span class="db-mini-dot db-mini-a"></span></div>
+            <p class="db-cnote">컨설팅 전 100 → 최종보고 133 (+33%)</p>
+          </li>
+          <li class="db-card">
+            <b>CJ K-뉴딜 1기 · 실전 배포 팀</b>
+            <div class="db-nums"><span class="db-v-b">시작 0팀</span><i class="db-arr" aria-hidden="true">→</i><span class="db-v-a">6개 팀 전원 배포</span><em class="db-chip">100%</em></div>
+            <div class="db-mini" aria-hidden="true" style="--b:0%;--a:100%"><span class="db-mini-fill"></span><span class="db-mini-dot db-mini-b"></span><span class="db-mini-dot db-mini-a"></span></div>
+            <p class="db-cnote">중도 유지율 96.3% (27명 중 26명) · 12/18 최종 발표</p>
+          </li>
+        </ol>
+      </div>
+      <p class="ig-src"><b>근거 · 출처:</b> 3M 2025 컨설팅 최종보고(2025-11-03 · VIP 재구매 매출 6월 7.46 → 9월 23.85백만 원 = 3.2배, 평균 구매가 +33%) · CJ K-뉴딜 AX Native 1기(대전) 12/18 최종 발표(6개 팀 전원 배포 · 27명 중 26명 유지 = 중도 유지율 96.3%).</p>
+    </div>
+
+    <div class="ig-block capm-block" id="capmChart" data-ig="capmatrix" aria-labelledby="capm-title">
+      <div class="ig-head has-zoom">
         <span class="ig-kicker">INFOGRAPHIC 02 · CAPABILITY MATRIX</span>
         <h3 class="ig-title" id="capm-title">핵심 역량 5개 축 — 커리큘럼과 실전 검증 매핑</h3>
         <p class="ig-sub">점수·퍼센트 같은 임의 지표 없이, 실제 커리큘럼 키워드와 1차 기록으로 확인된 성과·시간만 매핑했습니다.</p>
+        <p class="ig-hint">행에 마우스를 올리면 강조 표시와 막대가 나타납니다.</p>
+        <button class="zoom-btn" type="button" data-zoom-target="#capmChart" data-zoom-title="핵심 역량 5개 축 — 커리큘럼과 실전 검증 매핑" aria-label="핵심 역량 매트릭스 차트 크게 보기"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3H3v6M15 3h6v6M9 21H3v-6M15 21h6v-6"/></svg>확대</button>
       </div>
       <div class="capm" role="table" aria-label="핵심 역량 5개 축 매핑">
         <div class="capm-row capm-headrow" role="row">
@@ -1515,22 +1907,55 @@
         <div class="capm-cell capm-metric" role="cell" data-label="검증 지표"><b>92/92</b><span>자동 점검 통과</span></div>
       </div>
       </div>
-      <div class="capm-chart">
-        <h4>실측 운영 시간<span>— 과정별 누적 시간 기준</span></h4>
-        <ul class="bar-list">
-        <li class="bar-item"><div class="bar-label"><b>CJ K-뉴딜 AX Native 1기(대전)</b><span>52일</span><em>415시간</em></div><div class="bar-track"><span class="bar-fill" style="--w:100%;--d:0ms"></span></div></li>
-        <li class="bar-item"><div class="bar-label"><b>K-뉴딜 × 현대홈쇼핑 H-Academy 1기</b><span>2026.10</span><em>112시간</em></div><div class="bar-track"><span class="bar-fill" style="--w:27%;--d:110ms"></span></div></li>
-        <li class="bar-item"><div class="bar-label"><b>K-뉴딜 × 현대홈쇼핑 MD &amp; 바잉 2기</b><span>11일</span><em>88시간</em></div><div class="bar-track"><span class="bar-fill" style="--w:21.2%;--d:220ms"></span></div></li>
-        <li class="bar-item"><div class="bar-label"><b>LG유플러스 3개 사업단</b><span>3일</span><em>23시간</em></div><div class="bar-track"><span class="bar-fill" style="--w:5.5%;--d:330ms"></span></div></li>
-        </ul>
-      </div>
+      <p class="ig-src"><b>근거 · 출처:</b> 각 역량 축의 커리큘럼·실전 검증·검증 지표는 1차 기록(계약·메일·산출물) 확인분 — 임의 점수·퍼센트는 넣지 않았습니다.</p>
     </div>
 
-    <div class="ig-block bt-block" data-ig="table" aria-labelledby="bt-title">
-      <div class="ig-head">
+    <div class="ig-block fmt-block" data-ig="formats" aria-labelledby="fmt-title">
+      <div class="ig-head has-zoom">
+        <span class="ig-kicker">INFOGRAPHIC 13 · ENGAGEMENT FORMAT</span>
+        <h3 class="ig-title" id="fmt-title">운영 포맷 아키텍처(Engagement Format) — 길이 비교가 아니라 <span class="em-red">목적이 다른 4가지 운영 방식</span></h3>
+        <p class="ig-sub">막대 길이 비교 대신 네 과정을 같은 폭·같은 높이의 카드로 나란히 놓았습니다. 장기 완주형부터 대기업 집중 스프린트형까지 모두 동등한 비중입니다.</p>
+        <p class="ig-hint">장기 완주부터 대기업 고밀도 스프린트까지, 목적에 맞춰 설계합니다</p>
+        <button class="zoom-btn" type="button" data-zoom-target="#formatsChart" data-zoom-title="운영 포맷 아키텍처 — 동일 비중 4가지 Engagement Format" aria-label="운영 포맷 아키텍처 카드 크게 보기"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3H3v6M15 3h6v6M9 21H3v-6M15 21h6v-6"/></svg>확대</button>
+      </div>
+      <div class="fmt" id="formatsChart">
+        <div class="fmt-grid">
+          <article class="fmt-card fmt-red">
+            <span class="fmt-badge">장기 풀부트캠프형</span>
+            <b class="fmt-name">CJ K-뉴딜 AX Native 1기(대전)</b>
+            <span class="fmt-time">52일 · 415시간</span>
+            <span class="fmt-why">기획→데이터→AI 에이전트→6개 팀 전원 배포까지 끝까지 책임</span>
+          </article>
+          <article class="fmt-card fmt-purple">
+            <span class="fmt-badge">직무 캠프형</span>
+            <b class="fmt-name">K-뉴딜 × 현대홈쇼핑 H-Academy 1기</b>
+            <span class="fmt-time">2026.10 · 112시간</span>
+            <span class="fmt-why">현업 커머스·AI 콘텐츠·MD 실무 전 구간 완주</span>
+          </article>
+          <article class="fmt-card fmt-burgundy">
+            <span class="fmt-badge">재초청 심화형</span>
+            <b class="fmt-name">K-뉴딜 × 현대홈쇼핑 MD &amp; 바잉 2기</b>
+            <span class="fmt-time">11일 · 88시간</span>
+            <span class="fmt-why">1기 검증 후 2기 연속 편성 — 직무 밀착 확장</span>
+          </article>
+          <article class="fmt-card fmt-red">
+            <span class="fmt-badge">대기업 집중 스프린트형</span>
+            <b class="fmt-name">LG유플러스 3개 사업단</b>
+            <span class="fmt-time">3일 · 23시간</span>
+            <span class="fmt-why">미디어·AI·디지털 3개 조직 BO/PO 대상 고밀도 실전 워크숍</span>
+          </article>
+        </div>
+      </div>
+      <p class="ig-src"><b>근거 · 출처:</b> 과정별 실제 계약·운영 기록 기준 — CJ K-뉴딜 AX Native 1기(대전) 52일·415시간 · 현대홈쇼핑 H-Academy 1기 2026.10·112시간 · MD &amp; 바잉 2기 11일·88시간 · LG유플러스 3개 사업단 3일·23시간.</p>
+    </div>
+
+    <div class="ig-block bt-block" id="tableChart" data-ig="table" aria-labelledby="bt-title">
+      <div class="ig-head has-zoom">
         <span class="ig-kicker">INFOGRAPHIC 09 · EVIDENCE TABLE</span>
         <h3 class="ig-title" id="bt-title">기관별 반복 초청 · 운영 성과 요약 — <span class="hl">1차 기록으로 확인된 숫자만</span></h3>
         <p class="ig-sub">과정 기간·시간·반복 횟수·성과 지표만 실측값으로 정리했습니다. 비용 관련 수치와 개인정보는 넣지 않았습니다.</p>
+        <p class="ig-hint">행에 마우스를 올리면 강조됩니다 — 모바일에서는 항목별로 세로 정리합니다.</p>
+        <button class="zoom-btn" type="button" data-zoom-target="#tableChart" data-zoom-title="기관별 반복 초청 · 운영 성과 요약 — 1차 기록으로 확인된 숫자만" aria-label="기관별 성과 비교표 크게 보기"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3H3v6M15 3h6v6M9 21H3v-6M15 21h6v-6"/></svg>확대</button>
       </div>
       <div class="bt-scroll">
         <table class="bt">
@@ -1602,6 +2027,7 @@
           </tbody>
         </table>
       </div>
+      <p class="ig-src"><b>근거 · 출처:</b> 기관별 반복 초청·운영 성과 요약 10행 — 기간·시간·반복 횟수·성과 지표는 1차 기록 확인분.</p>
     </div>
 
     <!-- capability strip -->
@@ -1626,11 +2052,13 @@
 
   <!-- INFOGRAPHIC 03 · CAREER RAIL + INFOGRAPHIC 05 · AUDIENCE PYRAMID (2026-12-28) -->
   <section class="card sec" id="timeline" aria-labelledby="tl-title">
-    <div class="ig-block tl-block" data-ig="timeline" style="margin-top:0; padding-top:0; border-top:0;" aria-labelledby="tl-title">
-      <div class="ig-head">
+    <div class="ig-block tl-block" id="timelineChart" data-ig="timeline" style="margin-top:0; padding-top:0; border-top:0;" aria-labelledby="tl-title">
+      <div class="ig-head has-zoom">
         <span class="ig-kicker">INFOGRAPHIC 03 · CAREER RAIL</span>
         <h2 class="sec-title ig-title" id="tl-title">대표 경력·초청 이력 — <span class="hl">2021 외국계 사모펀드 자문부터 2027 부트캠프까지</span></h2>
         <p class="ig-sub">스크롤하면 왼쪽 레일이 아래로 그려지고, 연도별 기록이 순서대로 켜집니다.</p>
+        <p class="ig-hint">연도별 카드에 마우스를 올려 보세요.</p>
+        <button class="zoom-btn" type="button" data-zoom-target="#timelineChart" data-zoom-title="대표 경력·초청 이력 — 2021 외국계 사모펀드 자문부터 2027 부트캠프까지" aria-label="대표 경력·초청 이력 차트 크게 보기"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3H3v6M15 3h6v6M9 21H3v-6M15 21h6v-6"/></svg>확대</button>
       </div>
       <div class="tl">
         <svg class="tl-rail" viewBox="0 0 24 100" preserveAspectRatio="none" aria-hidden="true">
@@ -1724,13 +2152,16 @@
         </li>
         </ol>
       </div>
+      <p class="ig-src"><b>근거 · 출처:</b> 2021~2027 대표 경력·초청 이력 — Gmail·Drive·계약·산출물 1차 기록 확인분.</p>
     </div>
 
-    <div class="ig-block pyr-block" data-ig="pyramid" aria-labelledby="pyr-title">
-      <div class="ig-head">
+    <div class="ig-block pyr-block" id="pyramidChart" data-ig="pyramid" aria-labelledby="pyr-title">
+      <div class="ig-head has-zoom">
         <span class="ig-kicker">INFOGRAPHIC 05 · AUDIENCE PYRAMID</span>
         <h3 class="ig-title" id="pyr-title"><span class="hl">대상별 가치 사다리</span> — 스타트업 CEO부터 예비창업·액셀러레이터까지</h3>
         <p class="ig-sub">같은 실전 역량을 대상의 높이에 맞춰 번역합니다. 모든 계층은 실제 운영·자문 기록으로 확인된 범위입니다.</p>
+        <p class="ig-hint">목록 항목에 마우스를 올려 보세요.</p>
+        <button class="zoom-btn" type="button" data-zoom-target="#pyramidChart" data-zoom-title="대상별 가치 사다리 — 스타트업 CEO부터 예비창업·액셀러레이터까지" aria-label="대상별 가치 사다리 차트 크게 보기"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3H3v6M15 3h6v6M9 21H3v-6M15 21h6v-6"/></svg>확대</button>
       </div>
       <div class="pyr-layout">
         <svg class="pyr-svg" viewBox="0 0 360 280" role="img" aria-label="대상별 가치 사다리 4단 피라미드: CEO·대표, 임원·과·차장, 취준생·국비, 예비창업·액셀러레이터 12곳">
@@ -1747,6 +2178,7 @@
         <li class="pyr-item"><span class="pyr-lv">TIER 04</span><b>예비창업·액셀러레이터 12곳</b><p>서울대 창업지원센터 · 서울·강원창조경제혁신센터 · 인포뱅크 아이엑셀 · TBZ 파트너스 · 홍릉 AI바이오센터 · 모건스탠리 PE · D.CAMP · 신한퓨처스랩 · 블루포인트파트너스 · 퓨처플레이 · 오렌지플래닛 등 12곳</p></li>
         </ol>
       </div>
+      <p class="ig-src"><b>근거 · 출처:</b> 대상별 운영·자문 기록 확인분 — TIER 04는 액셀러레이터·창업지원기관 12곳.</p>
     </div>
   </section>
 
@@ -1757,6 +2189,7 @@
         <span class="ig-kicker">SB7 · PROOF OF IMPACT · STUDENT ARCHIVE</span>
         <h2 class="sec-title ig-title" id="stu-title">수강생은 결과물을 들고 나갑니다 — <span class="hl">CJ K-뉴딜 AX Native 1기(대전) 공개 아카이브</span></h2>
         <p class="ig-sub">비개발자 6개 팀 27명(현원 26명)이 12/18 최종 발표에서 GitHub 저장소와 배포 서비스를 남겼습니다. 아래 링크는 2026-12-28 기준 실제 접속(HTTP 200)을 확인한 공개 URL만 담았습니다.</p>
+        <p class="ig-hint">이름·링크를 눌러 수강생 결과물을 확인해 보세요.</p>
       </div>
 
       <h3 class="stu-h" style="margin-top:14px;">대표 우수 사례 — 개인 프로젝트</h3>
@@ -1853,6 +2286,7 @@
           <p class="ig-cap">※ 개인정보 보호를 위해 이름은 성씨+○ 이니셜로 표기하고, 공개 GitHub 핸들만 함께 적었습니다. 전체 27명(현원 26명) 중 공개 GitHub 또는 배포 페이지가 확인된 20명만 수록했습니다. 로그인이 필요한 Claude 아티팩트 링크와 404·비공개 링크는 제외했습니다. 링크 상태는 2026-12-28 기준입니다.</p>
         </div>
       </details>
+      <p class="ig-src"><b>근거 · 출처:</b> CJ K-뉴딜 AX Native 1기(대전) 공개 GitHub·배포 URL — 2026-12-28 기준 HTTP 200 확인분만 수록(27명 중 공개 확인 20명).</p>
     </div>
   </section>
 
@@ -2316,5 +2750,169 @@
 })();
 
 </script>
+<!-- 차트 확대 라이트박스 (v12 패턴 5 · ESC/바깥 클릭/× 닫기) -->
+<div class="cz-backdrop" id="chartZoomBackdrop" hidden>
+  <div class="cz-panel" role="dialog" aria-modal="true" aria-labelledby="chartZoomTitle" aria-describedby="chartZoomNote" tabindex="-1" id="chartZoomPanel">
+    <button class="cz-close" type="button" aria-label="확대 창 닫기" data-cz-close>&#10005;</button>
+    <div class="cz-head">
+      <span class="cz-kicker">CHART ZOOM · 크게 보기</span>
+      <h2 class="cz-title" id="chartZoomTitle"></h2>
+    </div>
+    <div class="cz-body" id="chartZoomBody"></div>
+    <div class="cz-foot">
+      <span class="cz-note" id="chartZoomNote">ESC · 바깥 클릭 · 닫기 버튼으로 닫습니다.</span>
+      <button class="cz-dismiss" type="button" data-cz-close>닫기</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  var czBackdrop = document.getElementById('chartZoomBackdrop');
+  var czPanel = document.getElementById('chartZoomPanel');
+  var czTitle = document.getElementById('chartZoomTitle');
+  var czBody = document.getElementById('chartZoomBody');
+  var czLast = null;
+
+  function openZoom(btn){
+    var sel = btn.getAttribute('data-zoom-target');
+    var srcEl = sel ? document.querySelector(sel) : null;
+    if (!srcEl || !czBody) return;
+    var clone = srcEl.cloneNode(true);
+    clone.removeAttribute('id');
+    clone.classList.add('cz-clone');
+    clone.classList.add('ig-in');
+    var ids = clone.querySelectorAll('[id]');
+    for (var i = 0; i < ids.length; i++) ids[i].removeAttribute('id');
+    var rv = clone.querySelectorAll('.rv');
+    for (var j = 0; j < rv.length; j++) rv[j].classList.add('rv-in');
+    var hl = clone.querySelectorAll('.hl');
+    for (var k = 0; k < hl.length; k++) hl[k].classList.add('hl-in');
+    var ig = clone.querySelectorAll('[data-ig]');
+    for (var m = 0; m < ig.length; m++) ig[m].classList.add('ig-in');
+    var tl = clone.querySelectorAll('.tl-item');
+    for (var n = 0; n < tl.length; n++) tl[n].classList.add('tl-in');
+    var tlp = clone.querySelectorAll('.tl-path');
+    for (var p = 0; p < tlp.length; p++) tlp[p].style.strokeDashoffset = '0';
+    var zb = clone.querySelectorAll('.zoom-btn');
+    for (var q = 0; q < zb.length; q++) zb[q].parentNode.removeChild(zb[q]);
+    var direct = clone.querySelectorAll(':scope > .ig-head, :scope > .ig-hint');
+    for (var r = 0; r < direct.length; r++) direct[r].parentNode.removeChild(direct[r]);
+    czBody.innerHTML = '';
+    czBody.appendChild(clone);
+    czTitle.textContent = btn.getAttribute('data-zoom-title') || '차트 크게 보기';
+    czLast = btn;
+    czBackdrop.hidden = false;
+    document.documentElement.classList.add('cz-open');
+    czPanel.focus();
+  }
+  function closeZoom(){
+    if (!czBackdrop || czBackdrop.hidden) return;
+    czBackdrop.hidden = true;
+    document.documentElement.classList.remove('cz-open');
+    czBody.innerHTML = '';
+    if (czLast && czLast.focus) czLast.focus();
+    czLast = null;
+  }
+
+  /* 버블 툴팁 + 도트 그리드 안내 (이벤트 위임 — 확대 모달의 복제본에서도 동작) */
+  function bubShow(dot){
+    var field = dot.closest('.bub-field');
+    if (!field) return;
+    var tip = field.querySelector('.bub-tip');
+    if (!tip) return;
+    tip.textContent = dot.getAttribute('data-tip') || '';
+    var x = dot.style.getPropertyValue('--x') || '50%';
+    var y = dot.style.getPropertyValue('--y') || '50%';
+    tip.style.left = x;
+    tip.style.top = y;
+    tip.classList.remove('tip-l', 'tip-r');
+    var xv = parseFloat(x);
+    if (xv < 22) tip.classList.add('tip-l');
+    else if (xv > 78) tip.classList.add('tip-r');
+    tip.classList.add('is-on');
+  }
+  function bubHide(dot){
+    var field = dot.closest('.bub-field');
+    if (!field) return;
+    var tip = field.querySelector('.bub-tip');
+    if (tip) tip.classList.remove('is-on');
+  }
+  function dgRead(el){
+    var scope = el.closest('.dg');
+    if (!scope) return;
+    var read = scope.querySelector('.dg-read');
+    if (!read) return;
+    var b = read.querySelector('b'), s = read.querySelector('span');
+    if (b) b.textContent = el.getAttribute('data-name') || '';
+    if (s) s.textContent = el.getAttribute('data-role') || '';
+  }
+  function dgMark(el){
+    var scope = el.closest('.dg');
+    if (!scope) return;
+    var dots = scope.querySelectorAll('.dg-dot');
+    for (var i = 0; i < dots.length; i++) dots[i].classList.remove('is-on');
+    el.classList.add('is-on');
+  }
+  document.addEventListener('mouseover', function(e){
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var d = t.closest('.bub-dot'); if (d) bubShow(d);
+    var g = t.closest('.dg-dot'); if (g) dgRead(g);
+  });
+  document.addEventListener('mouseout', function(e){
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var d = t.closest('.bub-dot');
+    if (d && !(e.relatedTarget && d.contains(e.relatedTarget))) bubHide(d);
+  });
+  document.addEventListener('focusin', function(e){
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var d = t.closest('.bub-dot'); if (d) bubShow(d);
+    var g = t.closest('.dg-dot'); if (g) { dgRead(g); dgMark(g); }
+  });
+  document.addEventListener('focusout', function(e){
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var d = t.closest('.bub-dot'); if (d) bubHide(d);
+  });
+
+  document.addEventListener('click', function(e){
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var zb = t.closest('.zoom-btn');
+    if (zb) { e.preventDefault(); openZoom(zb); return; }
+    if (!czBackdrop.hidden) {
+      if (t.closest('[data-cz-close]')) { closeZoom(); return; }
+      if (t === czBackdrop) { closeZoom(); return; }
+    }
+    var linked = t.closest('[data-org-link]');
+    if (linked) {
+      if (linked.classList.contains('dg-dot') || linked.classList.contains('dg-card')) { dgRead(linked); dgMark(linked); }
+      var id = linked.getAttribute('data-org-link');
+      var trig = id ? document.querySelector('[data-open-org="' + id + '"]') : null;
+      if (trig) {
+        if (!czBackdrop.hidden) closeZoom();
+        trig.click();
+      }
+    }
+  });
+  document.addEventListener('keydown', function(e){
+    if (!czBackdrop || czBackdrop.hidden) return;
+    var k = e.key;
+    if (k === 'Escape' || k === 'Esc') { e.preventDefault(); closeZoom(); return; }
+    if (k === 'Tab') {
+      var f = czPanel.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])');
+      if (!f.length) return;
+      var first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && (document.activeElement === first || document.activeElement === czPanel)) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && (document.activeElement === last || document.activeElement === czPanel)) { e.preventDefault(); first.focus(); }
+    }
+  });
+})();
+</script>
+
 </body>
 </html>
